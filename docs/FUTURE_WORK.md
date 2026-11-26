@@ -1152,6 +1152,16 @@ Sans le « et la lire coûte » : cette partie-là était du bruit.
 
 ### E6 — « L'ablation FROZEN_U mesure-t-elle l'adaptativité de `u`, ou son niveau ? » ✅ FAIT (29/07/2026)
 
+> **⬇️ Redescendu dans le preprint le 26/11/2026** (avis externe de Qwen du 25/11, point A1, qui
+> redémontrait E6 sans le connaître : le savoir était resté ici, le texte publié disait l'inverse).
+> **P17 et P18 rejoués à graphe figé** (`p19_frozen_u_static_graph.py`) : ils portaient le
+> recâblage par défaut (découvert le 11/11), **actif quand u > 0,8** — donc dans FULL et « gelé
+> haut », pas dans « gelé à 0,05 ». **Les deux résultats tiennent sans lui** : gelé haut 0,015 vs
+> FULL 0,014 vs gelé bas 0,697 ; chute toujours entre u=0,30 (0,42) et u=0,45 (0,09) ; en endogène
+> aucun niveau figé ne synchronise (≤ 0,007). La variante « default » de P19 reproduit C14–C17 à
+> l'identique. Abstract, contribution (2), section Ablation, `tab:ablations` (3 lignes « frozen »),
+> Discussion §5.1 et Conclusion corrigés ; claims **C23–C29**.
+
 Née de la relecture du 28/07 (« nommer le comparateur »). Deux scripts :
 `p17_frozen_u_level_vs_dynamics.py`, `p18_polarity_threshold_both_protocols.py`.
 

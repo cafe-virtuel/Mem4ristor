@@ -253,5 +253,82 @@
     "tolerance": 0.02,
     "unit": "LZ",
     "statut": "OK"
+  },
+  "C23": {
+    "description": "tab:ablations -- synchronie u gele HAUT (u=u_bar, BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_UBAR"},
+    "colonne": "sync_mean",
+    "expected": 0.003039,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C24": {
+    "description": "tab:ablations -- LZ u gele HAUT (u=u_bar, BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_UBAR"},
+    "colonne": "lz_full_mean",
+    "expected": 1.108586,
+    "tolerance": 0.02,
+    "unit": "LZ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C25": {
+    "description": "tab:ablations -- synchronie u gele au PROFIL par noeud de FULL (BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_PROFILE"},
+    "colonne": "sync_mean",
+    "expected": -0.000685,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C26": {
+    "description": "tab:ablations -- LZ u gele au PROFIL par noeud de FULL (BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_PROFILE"},
+    "colonne": "lz_full_mean",
+    "expected": 1.112564,
+    "tolerance": 0.02,
+    "unit": "LZ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C27": {
+    "description": "legende tab:ablations -- synchronie FULL a graphe FIGE (rewire coupe)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "static", "arm": "FULL"},
+    "colonne": "sync_mean",
+    "expected": 0.013778,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C28": {
+    "description": "legende tab:ablations -- synchronie u gele HAUT a graphe FIGE (rewire coupe)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "static", "arm": "FROZ_UBAR"},
+    "colonne": "sync_mean",
+    "expected": 0.015156,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C29": {
+    "description": "legende tab:ablations -- synchronie u gele au PROFIL a graphe FIGE (rewire coupe)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "static", "arm": "FROZ_PROFILE"},
+    "colonne": "sync_mean",
+    "expected": 0.015526,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
   }
 }

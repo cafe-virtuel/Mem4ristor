@@ -114,16 +114,18 @@ Produces: `figures/p2_table1_lattice.csv` and `figures/p2_table1_sync.csv`
 | Lattice 10x10  | 4.09 +/- 0.19   | 0.036 +/- 0.013    | C01, C07b  |
 | Lattice 25x25  | 4.40 +/- 0.08   | 0.014 +/- 0.004    | C03        |
 
-### 4.2 Component Ablation (Table 3 / Claims C04, C14–C18)
+### 4.2 Component Ablation (Table 3 / Claims C04, C14–C18, C23–C29)
 
 ```bash
 python experiments/ablation_coordination.py
 python experiments/p2_sigma_social_ablation.py
 python experiments/b4_ablation_robustness.py
+python experiments/p19_frozen_u_static_graph.py   # ~4 min : bras « u gelé haut » + graphe figé
 ```
 
 Produces: `figures/ablation_coordination_summary.csv`, `figures/p2_sigma_social_ablation.csv`,
-and `figures/b4_ablation_summary.csv`.
+`figures/b4_ablation_summary.csv`, and `figures/p19_frozen_u_static_summary.csv`
+(+ `p19_frozen_u_static_raw.csv`, `p19_p18_static.csv`).
 
 Key metrics from paper Table 3 (`tab:ablations`, BA `m=3`, `N=100`, `degree_linear`, `I_stim=0.5`, 10 seeds, 3000 steps):
 
@@ -132,11 +134,18 @@ Key metrics from paper Table 3 (`tab:ablations`, BA `m=3`, `N=100`, `degree_line
 | Full model            | 0.002 +/- 0.009 | 1.096 +/- 0.022 | C14, C16 |
 | No heretics           | 0.034 +/- 0.023 | 1.154 +/- 0.026 | —        |
 | No Levitating Sigmoid | 0.003 +/- 0.008 | 1.069 +/- 0.030 | —        |
-| Frozen u              | 0.697 +/- 0.085 | 1.602 +/- 0.005 | C15, C17 |
+| Frozen u, low (0.05)  | 0.697 +/- 0.085 | 1.602 +/- 0.005 | C15, C17 |
+| Frozen u, high (ū)    | 0.003 +/- 0.012 | 1.109 +/- 0.080 | C23, C24 |
+| Frozen u, profile     | -0.001 +/- 0.007| 1.113 +/- 0.076 | C25, C26 |
 
 On the 5000-step canonical seed harness (`experiments/p2_sigma_social_ablation.py`, claim `C04`),
 pairwise synchrony moves from `0.007` (FULL) to `0.658` (FROZEN_U), with complete separation
 across 30 seeds (`Cohen's d = 9.43` on BA `m=3`, claim `C18`).
+
+**Reading (corrected 2026-11-26, external review A1):** the ablation separates two coupling
+*regimes* (strongly attractive vs. not), not "with vs. without doubt dynamics". Freezing `u`
+high, at the level the dynamics reach on their own, desynchronizes as much as the full model.
+The same holds with topological rewiring disabled (static graphs, claims `C27`–`C29`).
 
 ### 4.3 Barabasi-Albert Coupling-Degree Regime Map (Table 4 / Claim C05)
 
