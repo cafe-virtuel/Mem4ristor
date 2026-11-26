@@ -200,7 +200,7 @@ Table~\ref{tab:scaling} reports the sustained attractor entropy across network s
 
 \begin{table}[ht]
 \centering
-\caption{Scaling performance on 2D periodic lattices ($I_\mathrm{stim}=0.5$, $\eta = 0.15$, 10 seeds $\in\{42,123,777,17,256,1337,99,314,2024,888\}$, 3000 steps, last 25\% window). $H_{\text{stable}}$: 100-bin continuous spectral entropy. Mean doubt $\bar{u}$: mean of the per-node doubt variable; $\bar{u} \approx 1$ indicates fully active repulsive coupling, consistent with state-driven chimera-like behavior~\cite{abrams2004} (see Section~\ref{sec:model}); note that the mechanism here is state-driven via $u_i(t)$, mechanistically distinct from the quenched non-local coupling of the original chimera formulation~\cite{abrams2004}. All values reproduced by \texttt{experiments/verify\_table1\_preprint.py}.}
+\caption{Scaling performance on 2D periodic lattices ($I_\mathrm{stim}=0.5$, $\eta = 0.15$, 10 seeds $\in\{42,123,777,17,256,1337,99,314,2024,888\}$, 3000 steps, last 25\% window). $H_{\text{stable}}$: 100-bin continuous spectral entropy. Mean doubt $\bar{u}$: mean of the per-node doubt variable; $\bar{u} \approx 1$ indicates fully active repulsive coupling, consistent with state-driven chimera-like behavior~\cite{abrams2004} (see Section~\ref{sec:model}); note that the mechanism here is state-driven via $u_i(t)$, mechanistically distinct from the quenched non-local coupling of the original chimera formulation~\cite{abrams2004}. All values reproduced by \texttt{experiments/verify\_table1\_preprint.py}. $H_{\text{stable}}$ is the plug-in entropy of the spatial distribution of the $N$ voltages, hence bounded by $\log_2 N$ (4 bits at $N=16$) and not comparable across $N$. $H_{16}$ evaluates every lattice on 16 randomly drawn nodes per step; $\sigma_v$ is the spatial standard deviation of $v$ (\texttt{experiments/p20\_scaling\_entropy\_bias.py}).}
 \label{tab:scaling}
 \begin{tabular}{lccc}
 \toprule
@@ -208,12 +208,14 @@ Table~\ref{tab:scaling} reports the sustained attractor entropy across network s
 \midrule
 $N$                          & 16   & 100   & 625   \\
 $H_{\text{stable}}$ (bits)   & $3.21 \pm 0.12$ & $4.09 \pm 0.19$  & $4.40 \pm 0.09$  \\
+$H_{16}$ (bits, 16 nodes)    & $3.21 \pm 0.12$ & $3.22 \pm 0.10$  & $3.26 \pm 0.03$  \\
+Spatial spread $\sigma_v$    & $0.50 \pm 0.09$ & $0.48 \pm 0.02$  & $0.50 \pm 0.03$  \\
 Mean doubt $\bar{u}$          & 0.996 & 0.988 & 0.984 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The system sustains substantial voltage diversity ($H_{\text{stable}} > 3.2$ bits) across all tested scales, with entropy increasing with network size as more independent oscillatory modes emerge. Note: the initial 200--500 time steps exhibit transient entropy peaks before converging to the sustained regime. All $H_{\text{stable}}$ values in this paper use 100-bin continuous spectral entropy unless explicitly noted.
+The system sustains substantial voltage diversity at every tested scale. The rise of $H_{\text{stable}}$ with $N$ in Table~\ref{tab:scaling} is a finite-sample effect of the estimator, not evidence of additional modes: evaluated on the same number of nodes (16), the three lattices give 3.21, 3.22 and 3.26 bits, and the spatial spread of $v$ stays at 0.48--0.50; subsampling the $25\times25$ lattice to 100 nodes gives 4.16 bits, within one standard deviation of the $10\times10$ value. Diversity is therefore maintained, not amplified, as the network grows; $H_{\text{stable}}$ values are comparable only at equal $N$ and bin count. Note: the initial 200--500 time steps exhibit transient entropy peaks before converging to the sustained regime. All $H_{\text{stable}}$ values in this paper use 100-bin continuous spectral entropy unless explicitly noted.
 
 \subsection{Component Ablation}
 \label{sec:ablation}

@@ -330,5 +330,89 @@
     "unit": "sync",
     "statut": "OK",
     "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C30": {
+    "description": "tab:scaling + texte L216 -- H a N egal (16 noeuds tires) sur le 10x10",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "10x10",
+      "estimator": "h_sub16"
+    },
+    "colonne": "mean",
+    "expected": 3.220268,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C31": {
+    "description": "tab:scaling + texte L216 -- H a N egal (16 noeuds tires) sur le 25x25",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "25x25",
+      "estimator": "h_sub16"
+    },
+    "colonne": "mean",
+    "expected": 3.254953,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C32": {
+    "description": "texte L216 -- 25x25 sous-echantillonne a 100 noeuds",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "25x25",
+      "estimator": "h_sub100"
+    },
+    "colonne": "mean",
+    "expected": 4.163525,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C33": {
+    "description": "tab:scaling -- ecart-type spatial de v, 4x4",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "4x4",
+      "estimator": "v_spatial_std"
+    },
+    "colonne": "mean",
+    "expected": 0.501278,
+    "tolerance": 0.02,
+    "unit": "v",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C34": {
+    "description": "tab:scaling + texte L216 -- ecart-type spatial de v, 10x10",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "10x10",
+      "estimator": "v_spatial_std"
+    },
+    "colonne": "mean",
+    "expected": 0.475663,
+    "tolerance": 0.02,
+    "unit": "v",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C35": {
+    "description": "tab:scaling -- ecart-type spatial de v, 25x25",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "25x25",
+      "estimator": "v_spatial_std"
+    },
+    "colonne": "mean",
+    "expected": 0.502594,
+    "tolerance": 0.02,
+    "unit": "v",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
   }
 }

@@ -110,9 +110,33 @@ Produces: `figures/p2_table1_lattice.csv` and `figures/p2_table1_sync.csv`
 
 | Topology       | H_stable (bits) | Pairwise Synchrony | Claim      |
 |----------------|-----------------|--------------------|------------|
-| Lattice 4x4    | 3.21 +/- 0.14   | 0.088 +/- 0.056    | C02        |
+| Lattice 4x4    | 3.21 +/- 0.12   | 0.088 +/- 0.056    | C02        |
 | Lattice 10x10  | 4.09 +/- 0.19   | 0.036 +/- 0.013    | C01, C07b  |
-| Lattice 25x25  | 4.40 +/- 0.08   | 0.014 +/- 0.004    | C03        |
+| Lattice 25x25  | 4.40 +/- 0.09   | 0.014 +/- 0.004    | C03        |
+
+(Standard deviations corrected 2026-11-26 to match `p2_table1_lattice.csv`: they read
+0.14 and 0.08 here while the CSV and the preprint give 0.12 and 0.09.)
+
+**Equal-N rows of tab:scaling (added 2026-11-26, external review A2):**
+
+```bash
+python experiments/p20_scaling_entropy_bias.py   # ~25 s
+```
+
+Produces `figures/p20_scaling_entropy_bias.csv` (its `h_plugin` rows reproduce C01–C03 exactly):
+
+| Quantity                         | 4x4           | 10x10         | 25x25         | Claims   |
+|----------------------------------|---------------|---------------|---------------|----------|
+| H on 16 randomly drawn nodes     | 3.21 +/- 0.12 | 3.22 +/- 0.10 | 3.26 +/- 0.03 | C30, C31 |
+| Spatial std of v                 | 0.50 +/- 0.09 | 0.48 +/- 0.02 | 0.50 +/- 0.03 | C33–C35  |
+| 25x25 subsampled to 100 nodes    |               |               | 4.16 +/- 0.07 | C32      |
+
+**Reading.** H_stable is the plug-in entropy of the spatial histogram of the N voltages
+(100 bins), bounded by log2(N): 4 bits at N = 16. Its rise with N is a finite-sample
+effect of the estimator. At equal N the three lattices are indistinguishable, so diversity
+is *maintained*, not amplified, as the network grows. H_stable values are comparable only at
+equal N and bin count (this was already stated by the 2026-08-02 audit, item I5, but had not
+reached the preprint).
 
 ### 4.2 Component Ablation (Table 3 / Claims C04, C14–C18, C23–C29)
 
