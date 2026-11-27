@@ -680,5 +680,75 @@
     "unit": "iqr_x",
     "statut": "OK",
     "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C55": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, m=5, point A (eta=0.1)",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "5",
+      "point": "A"
+    },
+    "colonne": "H_mean",
+    "expected": 1.407043,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C56": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, m=5, point B (eta=0.5)",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "5",
+      "point": "B"
+    },
+    "colonne": "H_mean",
+    "expected": 4.359812,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C57": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, m=5, point C (eta=0.5, sigma_C=0.1)",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "5",
+      "point": "C"
+    },
+    "colonne": "H_mean",
+    "expected": 4.404514,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C58": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, graphe peu dense m=2, point A",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "2",
+      "point": "A"
+    },
+    "colonne": "H_mean",
+    "expected": 1.681722,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C59": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, graphe peu dense m=2, point B",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "2",
+      "point": "B"
+    },
+    "colonne": "H_mean",
+    "expected": 4.765134,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
   }
 }
