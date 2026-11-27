@@ -540,5 +540,145 @@
     "unit": "lz",
     "statut": "OK",
     "note": "Ajoute 2026-11-27 (avis Qwen A3). La figure trace lz_tail (phase_space_coordination.py:65), pas lz_full : la valeur de FROZEN_U y est 1.98, pas le 1.60 de tab:ablations."
+  },
+  "C45": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- doute moyen, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "u_mean",
+    "expected": 0.184693,
+    "tolerance": 0.02,
+    "unit": "u_mean",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C46": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- doute moyen, m=8 (sature)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "u_mean",
+    "expected": 0.999962,
+    "tolerance": 0.02,
+    "unit": "u_mean",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C47": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- amplitude temporelle de v par noeud, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "amp_t",
+    "expected": 0.150517,
+    "tolerance": 0.02,
+    "unit": "amp_t",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C48": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- amplitude temporelle de v par noeud, m=8 (trempe ~x5)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "amp_t",
+    "expected": 0.039321,
+    "tolerance": 0.02,
+    "unit": "amp_t",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C49": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- bins occupes sur 100, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "bins_occ",
+    "expected": 13.806667,
+    "tolerance": 0.2,
+    "unit": "bins_occ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C50": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- bins occupes sur 100, m=8 (amas)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "bins_occ",
+    "expected": 7.922667,
+    "tolerance": 0.2,
+    "unit": "bins_occ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C51": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- part des noeuds dans les 3 bins les plus peuples, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "top3_share",
+    "expected": 0.569733,
+    "tolerance": 0.02,
+    "unit": "top3_share",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C52": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- idem, m=8",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "top3_share",
+    "expected": 0.719307,
+    "tolerance": 0.02,
+    "unit": "top3_share",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C53": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- ecart interquartile spatial de v, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "iqr_x",
+    "expected": 0.154533,
+    "tolerance": 0.02,
+    "unit": "iqr_x",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C54": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- ecart interquartile spatial de v, m=8 (non reduit)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "iqr_x",
+    "expected": 0.513058,
+    "tolerance": 0.02,
+    "unit": "iqr_x",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
   }
 }
