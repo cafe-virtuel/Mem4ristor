@@ -414,5 +414,131 @@
     "unit": "v",
     "statut": "OK",
     "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C36": {
+    "description": "sec:traj_minimality -- C_LZ du bruit blanc gaussien a T=300 (borne basse 2.70)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "iid_gaussian"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.69993,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C37": {
+    "description": "sec:traj_minimality -- C_LZ du bruit blanc uniforme a T=300 (borne haute 2.88)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "iid_uniform"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.878907,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C38": {
+    "description": "sec:traj_minimality -- C_LZ d'une sinusoide pure a T=300",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "sine_10"
+    },
+    "colonne": "lz_mean",
+    "expected": 1.830117,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C39": {
+    "description": "sec:traj_minimality -- C_LZ d'une marche aleatoire a T=300",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "random_walk"
+    },
+    "colonne": "lz_mean",
+    "expected": 1.223214,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C40": {
+    "description": "fig:phase_space + sec:traj_minimality -- C_LZ d'une sinusoide pure sur la queue (T=75)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "75",
+      "signal": "sine_10"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.366702,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C41": {
+    "description": "fig:phase_space -- C_LZ du bruit blanc gaussien a T=75 (borne basse 2.67)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "75",
+      "signal": "iid_gaussian"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.669755,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C42": {
+    "description": "fig:phase_space -- C_LZ du bruit blanc uniforme a T=75 (borne haute 2.83)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "75",
+      "signal": "iid_uniform"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.826223,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C43": {
+    "description": "fig:lz_regime -- C_LZ d'une sinusoide pure a T=500",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "500",
+      "signal": "sine_10"
+    },
+    "colonne": "lz_mean",
+    "expected": 1.579197,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C44": {
+    "description": "fig:phase_space -- C_LZ (queue, T=75) de FROZEN_U force",
+    "csv": "ablation_coordination_summary.csv",
+    "row_filter": {
+      "regime": "FORCED",
+      "ablation": "FROZEN_U"
+    },
+    "colonne": "lz_tail_mean",
+    "expected": 1.984252,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3). La figure trace lz_tail (phase_space_coordination.py:65), pas lz_full : la valeur de FROZEN_U y est 1.98, pas le 1.60 de tab:ablations."
   }
 }

@@ -1,4 +1,4 @@
-# Mem4ristor V6: Spatiotemporal Chaos & Chimera States
+# Mem4ristor V6: Doubt-Modulated Coupling Against Synchrony in FitzHugh–Nagumo Networks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
@@ -6,7 +6,7 @@
 [![Tests](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/test.yml/badge.svg)](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/test.yml)
 [![Preprint Guardian](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/guardian.yml/badge.svg)](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/guardian.yml)
 
-**Mem4ristor V6** is a computational implementation of extended FitzHugh-Nagumo dynamics designed to investigate emergent critical states in neuromorphic networks. The model uses "Constitutional Doubt" ($u$) and "Structural Heretics" to maintain phase diversity in scale-free networks, generating robust Chimera states without requiring stochastic noise.
+**Mem4ristor V6** is a computational implementation of extended FitzHugh-Nagumo dynamics designed to investigate emergent critical states in neuromorphic networks. The model uses "Constitutional Doubt" ($u$) and "Structural Heretics" to keep networks out of synchrony: doubt drives the coupling into a regime where synchrony does not take hold, without hand-tuning. Weak noise is part of every run (it breaks the symmetry of homogeneous initial conditions). Neither chaos nor chimera states are claimed: no Lyapunov exponent and no local order-parameter map are computed in V6 (corrected 2026-11-27 after an external review).
 
 > **Status**: V6.0.0 — arXiv Ready. See `PROJECT_STATUS.md` for the current state, and
 > [`docs/CLAIMS_REGISTER.md`](docs/CLAIMS_REGISTER.md) for the claim-by-claim register
@@ -26,7 +26,7 @@
 > (`docs/papers/preprint/preprint.tex`) is **neither submitted nor published on Zenodo**.
 
 ---
-:fire: **[CLICK HERE TO REPRODUCE THE CHIMERA STATE IN 5 MINUTES](REPRODUCE_IN_5_MINUTES.md)** :fire:
+:fire: **[CLICK HERE FOR A 5-MINUTE DEMO](REPRODUCE_IN_5_MINUTES.md)** :fire:
 
 ---
 
@@ -36,7 +36,7 @@
 *   **Structural Heretics:** A subset of nodes with inverted stimulus perception. These act as causal structural walls that prevent consensus collapse.
 *   **Levitating Sigmoid Coupling:** Smooth repulsive coupling via $\tanh(\pi(0.5-u)) + \delta$, eliminating the dead zone at $u=0.5$.
 *   **Degree-Normalized Coupling:** Per-node coupling $D/\deg(i)$ prevents hub strangulation on Barabási-Albert networks.
-*   **Robust Chimera States:** Phase-locked macroscopic state coexisting with spatial diversity, validated across homogeneous and random initial conditions.
+*   **Anti-synchronization by coupling regime:** pinning doubt at its low baseline locks the network (synchrony 0.002 → 0.697), pinning it at the level the dynamics reach on their own does not — the effect is the coupling regime doubt sets, reached without hand-tuning.
 *   **Sparse CSR Backend:** Automatic `scipy.sparse` conversion for $N > 1000$, yielding massive memory reductions.
 *   **ART (Adaptive Reset Threshold):** Per-node reset threshold modulated by doubt history, preventing fatigue collapse.
 *   **Metacognitive Plasticity:** Per-node learning rate modulated by local doubt, enabling adaptive memory consolidation.
@@ -104,7 +104,7 @@ print(f"Scale-Free Entropy: {net.calculate_entropy():.4f}")
 ### Running Demos
 
 ```bash
-# Chimera demo
+# Visual demo (phase dispersion, heretics, graph)
 python experiments/demo_chimera.py
 # Produces demo_chimera_output.png
 

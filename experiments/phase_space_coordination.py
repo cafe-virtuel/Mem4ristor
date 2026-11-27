@@ -6,15 +6,15 @@ Motivation: §3novedecies showed that 4 ablations × 2 regimes produce 8 distinc
 (synchrony, LZ) clusters that naturally occupy 4 quadrants of the plane.
 This figure visualises the full coordination phase space in a single shot.
 
-Quadrant interpretation:
-  (sync ≈ 0, LZ low)  : independent structured walkers     → COGNITIVE DIVERSITY
-  (sync > 0, LZ low)  : coordinated structured trajectories → STRUCTURED CONSENSUS
-  (sync > 0, LZ high) : synchronised chaotic walks          → COHERENT CHAOS
-  (sync ≈ 0, LZ high) : independent random walks            → PURE DISORDER
-
-This figure makes a single scientific claim: only FULL_ENDOGENOUS and
-FULL_FORCED sit in the low-LZ half of the plane. Every ablation moves the
-system into either coherent chaos (FROZEN_U) or random-walker territory.
+⚠️ CORRIGÉ le 2026-11-27 (avis externe Qwen, point A3). L'interprétation d'origine des
+quadrants (« structured walkers », « COHERENT CHAOS », « PURE DISORDER ») et la
+revendication « only FULL sits in the low-LZ half » ne tiennent pas :
+  - C_LZ n'a pas d'échelle absolue (p21_lz_calibration.py) : à T = 75, une sinusoïde
+    pure vaut 2.37 et le bruit blanc 2.67-2.83 -- toutes les conditions sont en dessous ;
+  - aucun exposant de Lyapunov n'est calculé : « chaos » n'est pas établi ;
+  - à l'endogène, FULL (1.62) est à la frontière, pas en dessous.
+Les étiquettes de la figure sont désormais descriptives (sync haute/basse, C_LZ plus
+haut/plus bas) ; la seule séparation nette du plan est celle de la synchronie.
 
 Output:
   figures/coordination_phase_space.png
@@ -95,21 +95,21 @@ def main() -> int:
     all_sync = np.array([s for pts in groups.values() for s, _ in pts])
     all_lz = np.array([lz for pts in groups.values() for _, lz in pts])
     sync_split = 0.15   # visually motivated (cf. bimodality analysis piste A)
-    lz_split = 1.6      # separates structured (<1.6) from chaotic (>1.6)
+    lz_split = 1.6      # frontiere EMPIRIQUE, non etalonnee (cf. p21_lz_calibration.py :
+                        # a T=75 une sinusoide pure vaut 2.37, le bruit blanc 2.67-2.83)
 
     ax.axvline(sync_split, ls="--", color="grey", alpha=0.5, lw=1)
     ax.axhline(lz_split, ls="--", color="grey", alpha=0.5, lw=1)
 
     # Quadrant labels
     quadrants = [
-        (0.02, 1.85, "COHERENT CHAOS\n(synchronised random walks)",
-         "#fdd0a2"),
-        (0.02, 1.10, "COGNITIVE DIVERSITY\n(independent structured walkers)",
-         "#c7e9c0"),
-        (0.40, 1.85, "COORDINATED CHAOS\n(sync chaotic oscillation)",
-         "#fcbba1"),
-        (0.40, 1.10, "STRUCTURED CONSENSUS\n(coordinated structured)",
-         "#bcbddc"),
+        # Etiquettes DESCRIPTIVES (corrigees le 2026-11-27, avis Qwen A3) : les anciennes
+        # (« COHERENT CHAOS », « structured walkers »...) lisaient C_LZ sur une echelle
+        # absolue qu'il n'a pas. Aucun exposant de Lyapunov n'est calcule.
+        (0.02, 1.85, "low sync, higher $C_{LZ}$", "#fdd0a2"),
+        (0.02, 1.10, "low sync, lower $C_{LZ}$", "#c7e9c0"),
+        (0.40, 1.85, "high sync, higher $C_{LZ}$", "#fcbba1"),
+        (0.40, 1.10, "high sync, lower $C_{LZ}$", "#bcbddc"),
     ]
     for x, y, txt, bg in quadrants:
         ax.text(x, y, txt, ha="left", va="center", fontsize=9,
@@ -168,16 +168,19 @@ def main() -> int:
               framealpha=0.9)
 
     ax.set_xlabel("Pairwise synchrony (mean Pearson r)", fontsize=11)
-    ax.set_ylabel("Normalised LZ76 complexity (stable tail)", fontsize=11)
+    ax.set_ylabel("$C_{LZ}$, relative index (stable tail, T=75;\npure sinusoid = 2.37)", fontsize=11)
     ax.set_title(
-        "Coordination phase space — only FULL occupies the structured "
-        "(low-LZ) half-plane\n"
+        "Coordination phase space (boundaries empirical, not calibrated)\n"
         "(BA m=3, N=100, 10 seeds per cell, large markers = centroids)",
         fontsize=11,
     )
     ax.grid(alpha=0.3)
     ax.set_xlim(-0.05, 0.95)
-    ax.set_ylim(1.0, 2.15)
+    # Corrige le 2026-11-27 : l'ancien plafond (2.15) masquait FROZEN_U endogene (C_LZ = 2.28).
+    # Reference etalonnee (p21_lz_calibration.py, T=75) : sinusoide pure = 2.37.
+    ax.axhline(2.37, ls=":", color="black", alpha=0.6, lw=1)
+    ax.text(0.93, 2.39, "pure sinusoid (T=75)", ha="right", va="bottom", fontsize=8)
+    ax.set_ylim(1.0, 2.5)
     plt.tight_layout()
     plt.savefig(FIG_OUT, dpi=140)
     print(f"[png] {FIG_OUT}")

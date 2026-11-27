@@ -488,7 +488,7 @@ def _plot_results(df, grouped, figures_dir, D_VALUES):
 
         ax.set_xlabel('Lambda2 bin')
         ax.set_ylabel('m (BA)')
-        ax.set_title(f'Regime map D={D}\nBlue=FROZEN, Green=FUNCTIONAL, Red=CHAOTIC, Orange=SYNCED')
+        ax.set_title(f'D = {D}', fontsize=11)
         ax.set_xticks(range(0, len(pivot.columns), max(1, len(pivot.columns) // 8)))
         ax.set_xticklabels([f"{p:.1f}" for p in pivot.columns[::max(1, len(pivot.columns) // 8)]], fontsize=8)
         ax.set_yticks(range(len(pivot.index)))
@@ -496,9 +496,14 @@ def _plot_results(df, grouped, figures_dir, D_VALUES):
 
         # Add colorbar with regime labels
         cbar = plt.colorbar(im, ax=ax, ticks=[0, 1, 2, 3])
-        cbar.ax.set_yticklabels(['FROZEN', 'FUNCTIONAL', 'CHAOTIC', 'SYNCED'])
+        # Etiquettes DESCRIPTIVES (corrigees le 2026-11-27, avis Qwen A3) : les anciennes
+        # (FROZEN / FUNCTIONAL / CHAOTIC) lisaient C_LZ sur une echelle absolue qu'il n'a
+        # pas (p21_lz_calibration.py : a T=500, sinusoide pure = 1.58, bruit blanc ~2.7).
+        cbar.ax.set_yticklabels(['$C_{LZ}<0.15$', '$0.15\\leq C_{LZ}<0.85$', '$C_{LZ}\\geq 0.85$', 'sync > 0.3'])
         cbar.ax.tick_params(labelsize=8)
 
+    fig4.suptitle('Seed-averaged $C_{LZ}$ class by BA attachment $m$ and $\\lambda_2$ bin '
+                  '($I_{stim}=0.5$; thresholds empirical, not calibrated)', fontsize=11)
     fig4.tight_layout()
     fig4.savefig(os.path.join(figures_dir, 'fss_lz_regime_map.png'), dpi=150)
     print(f"Figure: fss_lz_regime_map.png")
