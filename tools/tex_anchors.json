@@ -135,10 +135,10 @@
     {"id": "bench-h-this-work", "claim": "C01", "value": "4.09", "context": "this work",
      "note": "tab:benchmarks L521, MEME LIGNE que l'ancre de synchronie ci-dessus : les deux colonnes viennent des memes runs depuis le 30/07. ANCRE AJOUTEE le 31/07, rendue possible par le repointage de C01 : jusque-la, tex_anchors listait cette valeur en 'non_ancres_connus' avec le motif « deux sources pour une meme quantite, non demelees ». Elles le sont : le preprint cite verify_table1_preprint.py, qui ecrit p2_table1_lattice.csv (lattice_10x10 = 4.086280), et c'est desormais la cible de C01. p2_delta_sweep.csv (4.157) etait l'autre source -- elle n'est publiee nulle part."},
 
-    {"id": "lz-regime-m6-lz", "claim": "C19", "value": "0.65", "context": "3.87",
+    {"id": "lz-regime-m6-lz", "claim": "C19", "value": "0.66", "context": "3.94",
      "note": "tab:lz_regime, ligne adaptative m=6 -- la valeur en gras qui porte la section (franchissement du seuil C_LZ < 0.85). ANCRE AJOUTEE le 31/07 : ce tableau n'etait couvert par AUCUN claim, son CSV vivait dans figures/scratch/ (gitignore) et a ete sorti le meme jour. Contexte '3.87' = le lambda2 de cette ligne, qui la distingue des autres."},
-    {"id": "lz-regime-m6-h",  "claim": "C22", "value": "4.23", "context": "3.87",
-     "note": "Meme ligne du tableau, colonne H_stable. Voir la reserve de count=1 dans la note de C19."},
+    {"id": "lz-regime-m6-h",  "claim": "C22", "value": "4.22", "context": "3.94",
+     "note": "Meme ligne du tableau, colonne H_stable. Reserve de count=1 levee le 2026-11-28 (B7) : moyenne des 5 graines."},
 
     {"id": "scaling-h-4x4",   "claim": "C02", "value": "3.21",   "context": "H_{\\text{stable}}",
      "note": "tab:scaling, lattice 4x4."},

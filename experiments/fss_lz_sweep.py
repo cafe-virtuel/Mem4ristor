@@ -8,6 +8,8 @@ Objectif: Desambiguer sync=0 (degenerative) via LZ76 complexity.
     sync ~0 + LZ moderee (0.2-0.8)  -> vraie diversite cognitive (functional)
     sync ~0 + LZ ~0                   -> noeuds geles (dead zone deguisee)
     sync ~0 + LZ ~1                   -> bruit chaotique pur
+  /!\ Grille d'ORIGINE (31/05), fondee sur une echelle C_LZ fausse : voir la note du
+  2026-11-28 dans classify_regime(). Le hasard ne vaut pas ~1 mais ~2.9.
 
 Metriques:
   - synchrony (PRIMAIRE, Pearson r)
@@ -145,6 +147,14 @@ def classify_regime(row):
       sync <= 0.3 and LZ < 0.15  -> FROZEN (dead zone deguisee)
       sync <= 0.3 and 0.15 <= LZ < 0.85 -> FUNCTIONAL (vraie diversite)
       sync <= 0.3 and LZ >= 0.85 -> CHAOTIC (bruit pur)
+
+    /!\ NOTE 2026-11-28 (avis Qwen A.5, B7) : ces etiquettes et ces seuils supposent une
+    echelle C_LZ dans (0, 1] ou le hasard vaut ~1. C'est FAUX : bruit blanc a 5 symboles
+    ~2.87, sinusoide pure 1.58 a T=500 (p21_lz_calibration.py, tests/test_lz_calibration.py).
+    0.15 / 0.85 ne sont que des REPERES RELATIFS ; « FUNCTIONAL » ne demontre aucune
+    diversite et « CHAOTIC » aucun bruit. Les noms internes sont gardes pour que les CSV
+    restent identiques ; la figure et le preprint utilisent des etiquettes descriptives.
+    Le tableau publie lit les moyennes par (D, m) de p26_lz_regime_by_m.py, pas les bins.
     """
     sync = row.get('synchrony', np.nan)
     lz = row.get('lz_full', np.nan)

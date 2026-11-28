@@ -193,25 +193,25 @@
 
   "C19": {
     "description": "tab:lz_regime -- LZ76 adaptatif D=0.50u a m=6 (le seuil du regime structure)",
-    "csv": "fss_lz_sweep_agg.csv",
-    "row_filter": {"m": "6", "D": "0.5", "lambda2_bin": "3.75"},
+    "csv": "fss_lz_sweep_by_m.csv",
+    "row_filter": {"m": "6", "D": "0.500000"},
     "colonne": "lz_mean",
-    "expected": 0.652171,
+    "expected": 0.661280,
     "tolerance": 0.02,
     "unit": "LZ",
     "statut": "OK",
-    "note": "C'est LA valeur en gras du tableau : le franchissement du seuil C_LZ < 0.85 a m=6, qui porte le resultat de la section. /!\\ FRAGILITE MESUREE LE 31/07, a remonter a Julien : cette cellule a count = 1 -- une seule graine sur cinq est tombee dans ce bin de lambda2. L'autre bin (4.0, count = 4) donne 0.6636, donc la CONCLUSION tient largement ; mais la legende du tableau annonce « 5 seeds », ce qui est vrai du sweep global et FAUX de cette cellule apres binning. Defaut de meme famille que ceux du 29-30/07 : la legende dit un cran de plus que la donnee."
+    "note": "[REPOINTE le 2026-11-28, B7] La reserve count=1 ci-dessous est LEVEE : le tableau publie desormais la moyenne des 5 graines par (D, m), recalculee depuis fss_lz_sweep_raw.csv par experiments/p26_lz_regime_by_m.py (0.6523 -> 0.6613 ; H 4.2323 -> 4.2235). Note d'origine : C'est LA valeur en gras du tableau : le franchissement du seuil C_LZ < 0.85 a m=6, qui porte le resultat de la section. /!\\ FRAGILITE MESUREE LE 31/07, a remonter a Julien : cette cellule a count = 1 -- une seule graine sur cinq est tombee dans ce bin de lambda2. L'autre bin (4.0, count = 4) donne 0.6636, donc la CONCLUSION tient largement ; mais la legende du tableau annonce « 5 seeds », ce qui est vrai du sweep global et FAUX de cette cellule apres binning. Defaut de meme famille que ceux du 29-30/07 : la legende dit un cran de plus que la donnee."
   },
   "C22": {
     "description": "tab:lz_regime -- H_stable adaptatif D=0.50u a m=6",
-    "csv": "fss_lz_sweep_agg.csv",
-    "row_filter": {"m": "6", "D": "0.5", "lambda2_bin": "3.75"},
+    "csv": "fss_lz_sweep_by_m.csv",
+    "row_filter": {"m": "6", "D": "0.500000"},
     "colonne": "H_cont_mean",
-    "expected": 4.232270,
+    "expected": 4.223472,
     "tolerance": 0.05,
     "unit": "bits",
     "statut": "OK",
-    "note": "Meme cellule que C19 (meme reserve de count=1). Etiquette C22 : C19 etait la premiere libre, C20 et C21 sont pris par docs/CLAIMS_REGISTER.md."
+    "note": "Meme cellule que C19 ; reserve count=1 levee le 2026-11-28 (moyenne 5 graines, p26). Etiquette C22 : C19 etait la premiere libre, C20 et C21 sont pris par docs/CLAIMS_REGISTER.md."
   },
 
   "C14": {

@@ -130,12 +130,19 @@ def calculate_temporal_lz_complexity(
     n_bins: int = 5,
 ) -> float:
     """
-    Normalized LZ76 complexity of temporal cognitive-state sequences, averaged
-    over nodes.  Low value → structured/predictable trajectories; high value
-    → random (approaching the complexity of a random sequence).
+    LZ76-type phrase count of per-node n_bins-symbol state sequences,
+    normalised by T / log2(T) and averaged over nodes.  Lower values mean
+    slower or more repetitive sequences; this alone does not distinguish
+    structure from slowness.
 
     v_history: shape (T, N) — T timesteps, N nodes.
-    Returns a float in (0, 1].  A fully random binary sequence converges to 1.
+    Returns a float >= 0 with NO absolute anchor.  CORRIGE le 2026-11-28 (avis
+    Qwen A.5) : l'ancienne docstring annoncait « (0, 1], a fully random binary
+    sequence converges to 1 » -- c'est faux.  T/log2(T) est la normalisation
+    d'un alphabet BINAIRE ; mesure (experiments/p26_lz_regime_by_m.py) :
+    i.i.d. binaire 1.67-1.96, i.i.d. 5 symboles ~2.87 (T = 75 a 2000).
+    Pour comparer des conditions a T egal seulement.  Calibration publiee :
+    experiments/p21_lz_calibration.py.  Comportement inchange.
     """
     T, N = v_history.shape
     if T < 2:
@@ -160,7 +167,7 @@ def calculate_temporal_lz_complexity(
     for j in range(N):
         seq = "".join(str(x) for x in bin_idx[:, j])
         c = _lz76_phrases(seq)
-        # Normalise so that a random sequence ≈ 1
+        # Normalisation binaire T/log2(T) : PAS ~1 pour du hasard a 5 symboles (voir docstring)
         total += c * log2_T / T
     return total / N
 

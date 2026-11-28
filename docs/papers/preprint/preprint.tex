@@ -480,7 +480,7 @@ While the Binder cumulant $U_4$ (§
 \includegraphics[width=\textwidth]{../../../figures/fss_lz_regime_map.png}
 \caption{
 \textbf{Temporal complexity across coupling protocols.}
-Three-panel map of the seed-averaged $C_{\text{LZ}}$ class (red: $\geq 0.85$; green: $0.15$--$0.85$; empirical thresholds) as a function of Barab\'asi--Albert attachment $m$ (rows) and Fiedler value $\lambda_2$ (columns), for three coupling protocols (panels): (a) $D = 0$ (uncoupled, noise-driven units, all $C_{\text{LZ}} \approx 1.10$); (b) $D = 0.15$ static (gradual decrease from $C_{\text{LZ}} \approx 0.88$ at $m=3$ to $C_{\text{LZ}} \approx 0.78$ at $m=10$); (c) $D(u) = 0.50 \cdot u$ adaptive (sharp transition at $m=6$ from $C_{\text{LZ}} = 0.88$ to $C_{\text{LZ}} = 0.65$, $-27\%$, followed by stable plateau at $C_{\text{LZ}} \approx 0.58$ through $m = 10$).
+Three-panel map of the seed-averaged $C_{\text{LZ}}$ class (red: $\geq 0.85$; green: $0.15$--$0.85$; empirical thresholds) as a function of Barab\'asi--Albert attachment $m$ (rows) and Fiedler value $\lambda_2$ (columns), for three coupling protocols (panels): (a) $D = 0$ (uncoupled, noise-driven units, all $C_{\text{LZ}} \approx 1.10$); (b) $D = 0.15$ static (gradual decrease from $C_{\text{LZ}} \approx 0.88$ at $m=3$ to $C_{\text{LZ}} \approx 0.78$ at $m=10$); (c) $D(u) = 0.50 \cdot u$ adaptive (sharp transition at $m=6$ from $C_{\text{LZ}} = 0.88$ to $C_{\text{LZ}} = 0.66$, $-25\%$ in a single step of $m$, followed by a plateau near $C_{\text{LZ}} \approx 0.58$ through $m = 10$).
 Only the adaptive protocol shows a sharp drop of $C_{\text{LZ}}$ below $0.85$ as $m$ grows. A pure sinusoid scores $1.58$ at this trace length, so the drop marks slower or more repetitive trajectories, not demonstrated temporal organisation.
 Whether this boundary reflects organisation or amplitude quenching is not resolved by $C_{\text{LZ}}$.
 Reproduced by \texttt{experiments/fss\_lz\_sweep.py} (150 simulations, 5 seeds, ~85~s).
@@ -489,27 +489,28 @@ Reproduced by \texttt{experiments/fss\_lz\_sweep.py} (150 simulations, 5 seeds, 
 \end{figure}
 
 The key finding, summarized in Table~
-\ref{tab:lz_regime}: the adaptive protocol $D(u) = 0.50 \cdot u$ undergoes a sharp transition at $m = 6$ (LZ drops from $0.88$ to $0.65$, $-27\%$), entering a regime of markedly lower temporal complexity ($C_{\text{LZ}} < 0.85$). This low-complexity regime persists up to $m = 10$ ($C_{\text{LZ}} = 0.58$), whereas the static protocol $D = 0.15$ exhibits $C_{\text{LZ}} > 0.83$ throughout and degrades monotonically.
+\ref{tab:lz_regime}: the adaptive protocol $D(u) = 0.50 \cdot u$ undergoes a sharp transition at $m = 6$ (LZ drops from $0.88$ to $0.66$, $-25\%$ in a single step of $m$), entering a regime of markedly lower temporal complexity ($C_{\text{LZ}} < 0.85$). This low-complexity regime persists up to $m = 10$ ($C_{\text{LZ}} = 0.58$). The static protocol $D = 0.15$ also falls below $0.85$, but gradually: from $0.88$ at $m=3$ to $0.86$ at $m=6$, $0.84$ at $m=7$ and $0.78$ at $m=10$, with no step comparable to the adaptive one (\texttt{figures/fss\_lz\_sweep\_by\_m.csv}).
 
 \begin{table}[ht]
 \centering
-\caption{Temporal-complexity sweep (BA attachment $m$, $N=100$, $5$ seeds, $I_{\mathrm{stim}}=0.5$, $T=2000$). $\langle C_{\mathrm{LZ}} \rangle$ and $\langle H_{\mathrm{stable}} \rangle$ are seed-averaged. The low-complexity regime ($C_{\mathrm{LZ}} < 0.85$) is reached at $m = 6$ for the adaptive protocol but never for the static protocol in the swept range.}
+\caption{Temporal-complexity sweep (BA attachment $m$, $N=100$, $5$ seeds, $I_{\mathrm{stim}}=0.5$, $T=2000$). Each row averages the $5$ seeds of its $(D, m)$ condition; $\lambda_2$ is the mean over the $5$ graphs (\texttt{experiments/p26\_lz\_regime\_by\_m.py}, \texttt{figures/fss\_lz\_sweep\_by\_m.csv}). The adaptive protocol drops below $C_{\mathrm{LZ}} = 0.85$ abruptly at $m = 6$; the static protocol crosses it gradually, at $m = 7$ ($0.84$), and reaches $0.78$ at $m = 10$.}
 \label{tab:lz_regime}
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Protocol} & $m$ & $\lambda_2$ & $\langle H_{\mathrm{stable}} \rangle$ & $\langle C_{\mathrm{LZ}} \rangle$ \\
 \midrule
 $D=0.50\cdot u$ (adaptive) & 5 & $3.01$ & $3.51$ & $0.88$ \\
-$D=0.50\cdot u$ (adaptive) & \textbf{6} & $3.87$ & $\mathbf{4.23}$ & $\mathbf{0.65}$ \\
-$D=0.50\cdot u$ (adaptive) & 7 & $4.83$ & $4.00$ & $0.63$ \\
-$D=0.50\cdot u$ (adaptive) & 10 & $7.59$ & $3.06$ & $0.58$ \\
+$D=0.50\cdot u$ (adaptive) & \textbf{6} & $3.94$ & $\mathbf{4.22}$ & $\mathbf{0.66}$ \\
+$D=0.50\cdot u$ (adaptive) & 7 & $4.94$ & $4.03$ & $0.63$ \\
+$D=0.50\cdot u$ (adaptive) & 10 & $7.66$ & $3.09$ & $0.58$ \\
 \midrule
 $D=0.15$ (static)          & 5 & $3.01$ & $3.28$ & $0.86$ \\
-$D=0.15$ (static)          & 6 & $3.96$ & $3.01$ & $0.87$ \\
-$D=0.15$ (static)          & 10 & $7.70$ & $2.58$ & $0.78$ \\
+$D=0.15$ (static)          & 6 & $3.94$ & $3.03$ & $0.86$ \\
+$D=0.15$ (static)          & 7 & $4.94$ & $2.87$ & $0.84$ \\
+$D=0.15$ (static)          & 10 & $7.66$ & $2.54$ & $0.78$ \\
 \midrule
 $D=0$ (uncoupled)          & 5 & $3.01$ & $4.75$ & $1.11$ \\
-$D=0$ (uncoupled)          & 10 & $7.59$ & $4.73$ & $1.10$ \\
+$D=0$ (uncoupled)          & 10 & $7.66$ & $4.75$ & $1.11$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -644,7 +645,7 @@ The principal negative result is that for denser networks no degree-based reweig
 \item \textbf{Heretic threshold:} The $\eta = 0.15$ value is empirically effective on 2D lattices ($k = 4$) but has not been validated as optimal across arbitrary topologies.
 \item \textbf{Entropy metric and discretization:} Two entropy metrics are used in this work and must not be conflated. (1)~$H_{\text{stable}}$ (primary metric throughout) is a 100-bin continuous spectral entropy computed on the actual voltage distribution, recalibrated from earlier discrete estimates. (2)~$H_{\text{cog}}$ is a legacy 5-state discrete entropy using physiological bins $\{v < -1.2,\; {-1.2}\text{--}{-0.4},\; {-0.4}\text{--}{0.4},\; {0.4}\text{--}{1.2},\; v > 1.2\}$ inherited from the SPICE voltage scale. Python simulations at default parameters produce voltages predominantly in $[-3.2, -1.3]$, placing all nodes in bin~1 and yielding $H_{\text{cog}} \approx 0$ regardless of actual diversity. This is a calibration artefact, not a diversity collapse: pairwise synchrony ($\text{sync}_{\text{FULL}} = 0.007$ vs.\ $\text{sync}_{\text{FROZEN}} = 0.658$, a complete separation of the two distributions) and $H_{\text{stable}}$ confirm that diversity is real and substantial. $H_{\text{cog}}$ is retained only for compatibility with SPICE benchmarks, where voltage scales match the bin design.
 \item \textbf{Doubt time-scale near the boundary:} The doubt recovery time constant $\tau_u = 10.0$ (default) was held fixed across all experiments. Near the connectivity boundary, the system's ability to sustain functional diversity may depend sensitively on $\tau_u$: a shorter $\tau_u$ could shift the effective threshold by allowing faster polarity reassignment, while a longer $\tau_u$ may produce critical-slowing-down signatures analogous to those observed near bifurcations in excitable media. The dependence of the critical coupling degree on $\tau_u$ has not been characterized and remains an open question.
-\item \textbf{Adaptive coupling protocol --- unreconciled discrepancy:} Table~\ref{tab:adaptive_D_sweep} reports $H_{\text{cont}} \to 0.00$ for $D(u) = 0.50 \cdot u$ at $m \geq 5$ ($T = 10{,}000$ steps), whereas Table~\ref{tab:lz_regime} reports $\langle H_{\mathrm{stable}}\rangle = 4.23$ at $m = 6$ for the same coupling protocol, topology and normalization ($T = 2000$ steps). The two tables differ in two ways: integration length, and drive---Table~\ref{tab:adaptive_D_sweep} is endogenous ($I_{\text{stim}} = 0$) whereas the script producing Table~\ref{tab:lz_regime} runs at $I_{\text{stim}} = 0.5$. Either may explain the opposite readings. \emph{We report the discrepancy rather than resolve it}: the script that generated Table~\ref{tab:adaptive_D_sweep} is not in the repository, so a re-run would be a reconstruction rather than a verification, and could not distinguish an error in the table from a difference in our reconstruction. Both tables are secondary to the paper's claims, which rest on the ablation (Section~\ref{sec:ablation}) and the degree-controlled experiments (Section~\ref{sec:lambda2}).
+\item \textbf{Adaptive coupling protocol --- unreconciled discrepancy:} Table~\ref{tab:adaptive_D_sweep} reports $H_{\text{cont}} \to 0.00$ for $D(u) = 0.50 \cdot u$ at $m \geq 5$ ($T = 10{,}000$ steps), whereas Table~\ref{tab:lz_regime} reports $\langle H_{\mathrm{stable}}\rangle = 4.22$ at $m = 6$ for the same coupling protocol, topology and normalization ($T = 2000$ steps). The two tables differ in two ways: integration length, and drive---Table~\ref{tab:adaptive_D_sweep} is endogenous ($I_{\text{stim}} = 0$) whereas the script producing Table~\ref{tab:lz_regime} runs at $I_{\text{stim}} = 0.5$. Either may explain the opposite readings. \emph{We report the discrepancy rather than resolve it}: the script that generated Table~\ref{tab:adaptive_D_sweep} is not in the repository, so a re-run would be a reconstruction rather than a verification, and could not distinguish an error in the table from a difference in our reconstruction. Both tables are secondary to the paper's claims, which rest on the ablation (Section~\ref{sec:ablation}) and the degree-controlled experiments (Section~\ref{sec:lambda2}).
 \item \textbf{Scale:} The model has been tested up to $N = 2500$. Behavior at $N \gg 10{,}000$ is not validated.
 \item \textbf{Connectivity regime boundary:} The boundary at $m \approx 6$ (endogenous, Cold Start Protocol) is empirically observed on $N = 100$ BA networks; it is governed by the coupling degree (Section~\ref{sec:lambda2}), and the exact critical harmonic degree ($k_{\mathrm{harm}} \approx 6$) depends on the regime metric ($H_{\mathrm{cog}}$) and may shift with parameters or at larger $N$.
 \item \textbf{Replication count:} Primary results (Table~\ref{tab:scaling}, component ablation, scale-free topology sweep) and secondary validation experiments (spatial mutual information, stochastic resonance, $\gamma$ sweep) all use $n = 10$ seeds. The regime classification of Section~\ref{sec:lambda2} uses 3 seeds per topology family (36 rows total); as noted there, these labels are assigned per topology type rather than measured per seed, so the row count overstates the number of independent decisions. The causal claim rests on the degree-controlled experiments, not on this classification.
