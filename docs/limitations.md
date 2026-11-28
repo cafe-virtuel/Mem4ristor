@@ -213,6 +213,34 @@ A 4-phase parameter sweep was conducted with 800+ parameter combinations across 
 **Reproduction**: Scripts in `experiments/entropy_sweep/` (sweep + stability analysis).
 - **Status**: INVESTIGATED. Claim MUST be revised.
 
+### [LIMIT-06] "Uniform" heretic placement leaves the tail of the index range empty — DOCUMENTED 2026-11-28
+
+`_initialize_params` (dynamics.py) places one heretic at random inside each block of
+`int(1/heretic_ratio)` consecutive indices, and stops once `int(N * heretic_ratio)` heretics
+are placed. The blocks therefore never reach the end of the index range. Measured
+(`heretic_ratio = 0.15`): on the 10x10 lattice the last row (nodes 90-99) is **never** heretic,
+for every seed; 13 tail nodes stay empty at N=64, 43 at N=400.
+
+**Why it is not fixed.** Changing the placement moves the heretics, hence every published
+number (C01, C07b, tab:ablations, ...), all of which would have to be regenerated. The bias is
+documented instead. It only matters under drive: at `I_stimulus = 0` heretics are inert
+(see README, "Heretics need a drive").
+
+- **Status**: DOCUMENTED, not fixed (audit 2026-08-02 I3, Qwen review B6).
+
+### [LIMIT-07] Changing `cfg['coupling']['D']` after construction does not set the coupling — GUARDED 2026-11-28
+
+The coupling actually applied is `model.D_eff`, fixed when the network is built. Changing
+`cfg['coupling']['D']` afterwards acts as an **on/off switch** with a non-uniform
+`coupling_norm` (0 cuts the coupling; any positive value gives back the build-time coupling,
+the magnitude cancels in the scale factors), and is **ignored entirely** with `'uniform'` and on
+the stencil lattice. Set `model.D_eff = D / sqrt(N)` to change the coupling. Since 2026-11-28
+`Mem4Network.step()` warns once when this happens. Published adaptive-D results (C19, C22,
+`experiments/fss_lz_sweep.py`) set `D_eff` explicitly and are unaffected; three May experiments
+recorded in `PROJECT_HISTORY.md` are (see the note dated 2026-11-28 there).
+
+- **Status**: GUARDED (warning + `tests/test_D_after_build_warning.py`), behaviour unchanged.
+
 ---
 
 ## V3.0 Migration Notes

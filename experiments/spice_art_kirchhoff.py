@@ -173,6 +173,14 @@ def python_warmup(adj: np.ndarray, n_steps: int, seed: int) -> tuple[np.ndarray,
     ic_v = net.model.v.copy()
     ic_w = net.model.w.copy()
     ic_u = net.model.u.copy()
+    # GRAPHE RECABLE (2026-11-28, avis Qwen B6). Le recablage par le doute (actif
+    # par defaut) modifie le graphe pendant ce prechauffage : mesure, 60 positions
+    # changees pour 54 aretes (N=20, BA m=3, seed 42). Jusqu'ici le coeur modifiait
+    # `adj` EN PLACE, si bien que la netlist et le choc Python ci-dessous tournaient
+    # sur ce graphe recable -- coherent entre eux, mais ce n'est plus un BA m=3.
+    # Le coeur copie desormais la matrice ; on recopie ici EXPLICITEMENT le graphe
+    # final pour conserver le comportement (et C11/C11b/C11c) a l'identique.
+    adj[:] = net.adjacency_matrix
     return ic_v, ic_w, ic_u, v_hist
 
 

@@ -31,7 +31,14 @@ class Mem4Network:
             self.adjacency_matrix = sp_sparse.csr_matrix(adjacency_matrix)
             self._is_sparse = True
         else:
-            self.adjacency_matrix = adjacency_matrix
+            # COPIE (2026-11-28, avis Qwen B6) : le recablage (_doubt_driven_rewire,
+            # actif par defaut) modifie cette matrice EN PLACE. Sans copie, il
+            # modifiait la matrice de l'APPELANT : mesure, 472 aretes changees apres
+            # 300 pas (BA N=100 m=5), et un second run « identique » sur la meme
+            # variable partait d'un graphe deja recable (ecart |dv| ~ 1). Le chemin
+            # creux n'etait pas touche (tolil/tocsr reconstruisent la matrice).
+            self.adjacency_matrix = (np.array(adjacency_matrix, dtype=float, copy=True)
+                                     if adjacency_matrix is not None else None)
             self._is_sparse = False
 
         if adjacency_matrix is not None:
@@ -58,6 +65,40 @@ class Mem4Network:
         self.model.cfg['coupling']['heretic_ratio'] = heretic_ratio
         self.model._initialize_params(self.N, cold_start=cold_start)
         self._compute_coupling_weights()
+        # Memoire du couplage a la construction, pour _warn_D_changed (B6/I1).
+        self._D_at_build = float(self.model.cfg['coupling']['D'])
+        self._D_eff_at_build = float(self.model.D_eff)
+        self._D_warned = False
+
+    def _warn_D_changed(self):
+        """Garde-fou (2026-11-28, avis Qwen B6 / audit 02/08 I1). Le couplage reel est
+        model.D_eff, FIGE a la construction. Modifier cfg['coupling']['D'] ensuite :
+          - en normalisation non uniforme : D n'agit que comme INTERRUPTEUR (0 coupe
+            le couplage ; toute valeur > 0 redonne exactement le D de construction,
+            sa grandeur se simplifie dans scale_factors) ;
+          - en 'uniform' et sur la grille (stencil) : D est ignore completement.
+        Mesure : des protocoles « adaptatifs » posant cfg D = 0 puis pilotant D_eff
+        ont tourne SANS couplage ; des balayages de D ont tourne a D constant.
+        On avertit (une fois) au lieu de changer le comportement, pour ne rien
+        deplacer des resultats existants."""
+        if self._D_warned:
+            return
+        D = float(self.model.cfg['coupling']['D'])
+        D_eff = float(self.model.D_eff)
+        norm_active = (not self.use_stencil) and self.coupling_norm != 'uniform'
+        msg = None
+        if D != self._D_at_build and D_eff == self._D_eff_at_build:
+            msg = (f"cfg['coupling']['D'] modifie apres construction ({self._D_at_build} -> {D}) "
+                   f"sans modifier model.D_eff : sa GRANDEUR est ignoree"
+                   + (" (seul D = 0 a un effet : il coupe le couplage)." if norm_active
+                      else " (et ici D est ignore completement).")
+                   + " Regler model.D_eff = D / sqrt(N) pour changer le couplage.")
+        elif D == 0.0 and D_eff != 0.0 and norm_active:
+            msg = (f"cfg['coupling']['D'] = 0 avec model.D_eff = {D_eff:.4g} : le couplage est "
+                   f"COUPE (normalisation '{self.coupling_norm}'), D_eff n'a aucun effet.")
+        if msg:
+            warnings.warn(msg, RuntimeWarning, stacklevel=3)
+            self._D_warned = True
 
     def _rebuild_laplacian(self):
         if self._is_sparse:
@@ -372,6 +413,7 @@ class Mem4Network:
         return output.flatten()
 
     def step(self, I_stimulus: float = 0.0, sigma_v_vec=None, sigma_social_override=None):
+        self._warn_D_changed()
         self._doubt_driven_rewire()
         if self._weights_dirty:
             self._rebuild_laplacian()

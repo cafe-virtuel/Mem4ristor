@@ -129,7 +129,7 @@
     "tolerance": 0.5,
     "unit": "pct",
     "statut": "OK",
-    "note": "delta_pct=0.0 = accord SPICE/Python sur la VALEUR ABSOLUE de H_min_post ART soft (0.8476). ATTENTION : cette colonne NE VOIT PAS le ratio ART_soft/V4 -- elle vaut 0.0 A LA FOIS avant et apres le realignement de leak_delta 0.05->0.01 (2026-08-05), pendant que le ratio SPICE passait de 1.490 a 1.134. Ce claim reste donc VRAI et UTILE, mais il ne couvre qu'une des trois affirmations numeriques de l'entree C11 du registre. Les deux autres sont ancrees par C11b (ratio SPICE) et C11c (ecart des ratios) depuis le 2026-08-06. Voir docs/CLAIMS_REGISTER.md note (**)."
+    "note": "delta_pct=0.0 = accord SPICE/Python sur la VALEUR ABSOLUE de H_min_post ART soft (0.8476). ATTENTION : cette colonne NE VOIT PAS le ratio ART_soft/V4 -- elle vaut 0.0 A LA FOIS avant et apres le realignement de leak_delta 0.05->0.01 (2026-08-05), pendant que le ratio SPICE passait de 1.490 a 1.134. Ce claim reste donc VRAI et UTILE, mais il ne couvre qu'une des trois affirmations numeriques de l'entree C11 du registre. Les deux autres sont ancrees par C11b (ratio SPICE) et C11c (ecart des ratios) depuis le 2026-08-06. Voir docs/CLAIMS_REGISTER.md note (**). | 2026-11-28 (avis Qwen B6) : le graphe n'est plus un BA m=3 au moment de la comparaison -- le recablage par le doute l'a modifie pendant le prechauffage (60 positions pour 54 aretes). SPICE et Python tournent sur CE MEME graphe recable : l'accord reste valide. Comportement conserve a l'identique apres la correction du coeur (CSV rejoue identique octet pour octet)."
   },
   "C11b": {
     "description": "ART soft/V4 ratio cote SPICE (DERIVE) : direction de l'effet ART",

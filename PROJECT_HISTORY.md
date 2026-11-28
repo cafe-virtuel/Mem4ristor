@@ -2714,6 +2714,25 @@ python adaptive_D_conclusive_test.py  # ~5 min, 10 seeds
    u eleve -> coupling NEGATIF plus FORT (pas moins).
    La formule correcte D(u) = D_max * u amplifie ce mecanisme.
 
+> **⚠️ CORRECTION 2026-11-28 (avis Qwen B6 / audit 02/08 I1 — mesuree, non rejouee).**
+> Modifier `cfg['coupling']['D']` APRES la construction ne regle pas le couplage : le couplage
+> reel est `model.D_eff`, fige a la construction. En normalisation `uniform` (le DEFAUT de
+> `Mem4Network`) D est ignore completement ; en `degree_linear` il n'agit que comme interrupteur
+> (0 coupe, toute valeur > 0 redonne le D de construction). Consequences sur cette section :
+> - **AUDIT-008 est un artefact.** `adaptive_D_conclusive_test.py` construit le reseau en
+>   `uniform` puis pose `cfg D` sans toucher `D_eff` : les protocoles A (D=0), D (D=0.15) et
+>   E (D=0.30) ont tourne au MEME couplage — d'ou leurs valeurs identiques (3.3425), et B = C.
+>   « D a un effet ZERO » ne mesure que ce defaut ; l'effet de D n'a pas ete teste ici.
+>   F et G pilotaient `D_eff` directement : ce sont de vrais effets de D_eff (AUDIT-009 tient
+>   en tant que mesure de D_eff = 0.50 u).
+> - `verify_D_effect.py` (§3quinquagies-quater, `degree_linear`, D in {0, 0.15}) mesurait un
+>   vrai interrupteur couplage/pas de couplage : son +0.48 bit n'etait pas faux, c'est sa
+>   « correction » par AUDIT-008 qui l'etait.
+> - `u_saturation_profile.py` (`degree_linear`) : la ligne D=0.50 a tourne a D=0.15 — d'ou
+>   ses valeurs identiques a la ligne D=0.15.
+> Depuis le 28/11, `Mem4Network.step()` avertit dans ce cas (docs/limitations.md [LIMIT-07]).
+> Aucun chiffre publie n'en dependait (C19/C22 posent `D_eff` explicitement).
+
 ---
 
 *Session 008 — 2026-05-30 — D(u) = D_max * u discovery + Session 007 corrections*

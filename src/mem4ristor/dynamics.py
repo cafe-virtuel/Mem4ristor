@@ -137,6 +137,12 @@ class Mem4ristorV3:
         if hr <= 0:
             self.heretic_mask = np.zeros(self.N, dtype=bool)
         elif self.cfg['coupling'].get('uniform_placement', True):
+            # BIAIS CONNU (audit 02/08 I3, avis Qwen B6, mesure 2026-11-28) : les blocs
+            # s'arretent des que int(N*hr) heretiques sont places, et n'atteignent
+            # jamais la fin des indices. Grille 10x10, hr=0.15 : la derniere rangee
+            # (noeuds 90-99) n'est JAMAIS heretique. Non corrige volontairement :
+            # deplacer les heretiques deplacerait tous les chiffres publies.
+            # Voir docs/limitations.md [LIMIT-06].
             step = max(int(1.0 / hr), 1)
             heretic_ids = []
             for i in range(0, self.N, step):
