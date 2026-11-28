@@ -525,12 +525,37 @@ class Mem4ristorV3:
 
     def solve_rk45(self, t_span, I_stimulus=0.0, adj_matrix=None):
         """
-        Adaptive RK45 Integrator.
-        
+        Adaptive RK45 Integrator — SOUS-MODELE DETERMINISTE, pas le modele de step().
+
         WARNING: Only numerically valid for Deterministic systems (sigma_v = 0).
         For Stochastic Differential Equations (SDEs), use the 'step()' method (Euler-Maruyama).
+
+        ECARTS AVEC step() (avis Qwen B3, mesures du 2026-11-28, sigma_v = 0, meme
+        operateur, meme etat initial ; step() a dt -> 0 compare a ce solveur) :
+          1. Masque d'innovation `u > 0.5` au lieu de l'HYSTERESIS (activee par
+             defaut, seuils 0.35/0.65). Des que u franchit ces seuils, step() ne
+             converge PAS vers RK45 : |dv| plafonne a ~1.33 quand dt passe de 0.05
+             a 0.0005. Ce ne sont alors plus les memes equations.
+          2. u n'est borne dans u_clamp qu'a la FIN de l'integration ; step() le
+             borne a chaque pas. Meme sans hysteresis, si la cible du doute sort de
+             [0, 1], l'ecart sur u plafonne (~1e-2) au lieu de decroitre.
+          3. Le bruit (sigma_v) est tire DANS le second membre, a chaque evaluation
+             du solveur : incoherent avec un integrateur adaptatif (avertissement).
+          4. Ignores : couplage non local, compartiments, plasticite metacognitive,
+             ART, watchdog, heretiques dynamiques, doute complexe (tous desactives
+             par defaut), stimulus vectoriel, sigma_social_override.
+          5. Plafond de surprise fixe a 5.0 (step() lit cfg['doubt']['surprise_cap'],
+             qui vaut aussi 5.0 par defaut).
+          6. Couplage : adj_matrix @ v - v, comme la branche 2D de step() — mais PAS
+             l'operateur de Mem4Network (Laplacien + normalisation par degre).
+        Domaine d'equivalence verifie : sigma_v = 0 et u qui ne franchit ni les seuils
+        d'hysteresis ni u_clamp -> step() converge vers RK45 a l'ordre 1
+        (tests/test_rk45_submodel.py). Aucun resultat publie n'utilise ce solveur.
         """
-        if self.cfg['noise'].get('sigma_v', 0.0) > 0:
+        # Meme defaut que le second membre ci-dessous (0.05) : auparavant l'alerte
+        # lisait un defaut de 0.0 et se taisait si la cle manquait, alors que le
+        # calcul tirait quand meme un bruit de 0.05 (correction du 2026-11-28).
+        if self.cfg['noise'].get('sigma_v', 0.05) > 0:
             import warnings
             warnings.warn("RK45 detected with sigma_v > 0. Standard adaptive integrators "
                           "are mathematically inconsistent with stochastic noise. "

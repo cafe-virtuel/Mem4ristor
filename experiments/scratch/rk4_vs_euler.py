@@ -305,6 +305,21 @@ def main():
     print("VERDICT GLOBAL (plasticite=ON)")
     print("=" * 70)
     max_h_delta = max(all_h_deltas)
+
+    # CSV agrege (2026-11-28, avis Qwen B3) : le preprint (sec. limitations) cite
+    # max Delta(H_cog). Ce chiffre n'etait qu'affiche : aucun Guardian ne pouvait le
+    # verrouiller. Une ligne par condition (moyenne sur graines) + une ligne 'max'.
+    agg_path = os.path.join(OUTPUT_DIR, 'rk4_vs_euler_agg.csv')
+    with open(agg_path, 'w', newline='') as f:
+        wr = csv.writer(f)
+        wr.writerow(['label', 'h_cog_euler_mean', 'h_cog_rk4_mean', 'delta_h_cog', 'n_seeds'])
+        for (label, _, _), d in zip(conditions, all_h_deltas):
+            h_e = np.mean([r['h_euler'] for r in results if r['label'] == label])
+            h_r = np.mean([r['h_rk4'] for r in results if r['label'] == label])
+            wr.writerow([label, h_e, h_r, d, N_SEEDS])
+        wr.writerow(['max', '', '', max_h_delta, N_SEEDS])
+    print("CSV agrege -> %s" % agg_path)
+
     surge_deltas = []
     for m in [3, 5]:
         full_e = np.mean([r['sy_euler'] for r in results if r['label'] == 'ba_m%d_FULL' % m])

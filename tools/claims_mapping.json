@@ -750,5 +750,18 @@
     "unit": "bits",
     "statut": "OK",
     "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C60": {
+    "description": "sec:limitations (Numerical integration) -- max sur 4 conditions BA de |H_cog Euler - H_cog RK4| (moyenne sur 5 graines), meme pas dt=0.05",
+    "csv": "rk4_vs_euler_agg.csv",
+    "row_filter": {
+      "label": "max"
+    },
+    "colonne": "delta_h_cog",
+    "expected": 0.005326,
+    "tolerance": 0.0005,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B3). Produit par experiments/scratch/rk4_vs_euler.py (replique RK4 ecrite a la main : sans hysteresis, bruit a l'echelle d'avant le 01/05 -- le texte le dit). Le preprint publiait la borne '< 0.006', affichee a l'ecran et verrouillee par rien ; remplacee par la mesure 0.005."
   }
 }
