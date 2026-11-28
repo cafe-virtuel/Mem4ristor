@@ -367,8 +367,50 @@ def audit_sources(lines: list[str], ref: str | None = None) -> list[dict]:
     return out
 
 
-def audit_producers(mapping: dict) -> list[dict]:
+IMPORT_RE = re.compile(r"^\s*(?:from\s+([A-Za-z_][\w]*)[\w.]*\s+import|import\s+([A-Za-z_][\w]*))",
+                       re.MULTILINE)
+
+
+def local_deps_untracked(script: Path, tracked: set, by_stem: dict) -> list[str]:
+    """Modules LOCAUX importes par `script` dont aucune copie n'est versionnee.
+
+    Ajout du 2026-11-28 (avis Qwen B1) — LE TROU QUE CETTE FONCTION FERME. N4
+    regardait si le producteur d'un CSV etait versionne, jamais si ce producteur
+    TOURNAIT depuis un clone. Mesure du jour : 18 scripts versionnes importaient
+    un module de experiments/scratch/ (gitignore depuis le rangement du 13/07),
+    dont p22_dead_zone_nature.py, ecrit LA VEILLE pour reproduire tab:ba_m_sweep.
+    N4 affichait « tout regenerable ».
+
+    Un import est dit LOCAL s'il existe sous experiments/ un fichier <nom>.py.
+    LIMITES, ecrites avec la regle : un import construit dynamiquement
+    (importlib, exec) est invisible ; une LECTURE de fichier non versionne
+    (pd.read_csv sur un CSV ignore) n'est pas suivie ; un homonyme versionne
+    ailleurs masque un module ignore. A lire comme une question."""
+    try:
+        txt = script.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    out = []
+    for a, b in IMPORT_RE.findall(txt):
+        name = a or b
+        cands = by_stem.get(name)
+        if cands and not any(c in tracked for c in cands):
+            out.append(cands[0])
+    return sorted(set(out))
+
+
+def audit_producers(mapping: dict, extra_csvs: tuple = (),
+                    tracked: set | None = None) -> list[dict]:
     """N4 — CHAQUE CSV DE CLAIM EST-IL REGENERABLE ? (ajoute le 2026-07-31)
+
+    Etendu le 2026-11-28 (avis Qwen B1), deux ajouts :
+      - `extra_csvs` : les CSV CITES PAR LE PREPRINT (tables) sont audites aussi,
+        pas seulement ceux du mapping. Quatre CSV de tables n'avaient aucun
+        producteur versionne et N4 ne les regardait pas.
+      - un producteur versionne qui IMPORTE un module non versionne ne compte
+        plus comme producteur (voir local_deps_untracked).
+    `tracked` : injecte un ensemble de fichiers suivis simule (self-test G8).
+
 
     L'angle mort que cet audit ferme, et il a coute cher deux fois :
     le Guardian garantit que « le chiffre publie = le chiffre du CSV ». Il ne
@@ -393,36 +435,58 @@ def audit_producers(mapping: dict) -> list[dict]:
     garde-fou qui tombe n'est pas une alerte tant qu'on n'a pas verifie ce que la
     cible affirme reellement)."""
     ecriture = re.compile(r"to_csv|csv\.writer|DictWriter|open\([^)]*['\"]w")
-    try:
-        tracked = set(subprocess.run(["git", "-C", str(MEM4_ROOT), "ls-files"],
-                                     capture_output=True, text=True,
-                                     timeout=30).stdout.split())
-    except Exception as e:                                        # pragma: no cover
-        return [{"level": "PRODUCER_UNKNOWN", "claim": "-", "msg": f"git indisponible : {e}"}]
+    if tracked is None:
+        try:
+            tracked = set(subprocess.run(["git", "-C", str(MEM4_ROOT), "ls-files"],
+                                         capture_output=True, text=True,
+                                         timeout=30).stdout.split())
+        except Exception as e:                                    # pragma: no cover
+            return [{"level": "PRODUCER_UNKNOWN", "claim": "-", "msg": f"git indisponible : {e}"}]
 
-    scripts = sorted((MEM4_ROOT / "experiments").rglob("*.py"))
-    textes = {}
+    scripts = sorted(p for p in (MEM4_ROOT / "experiments").rglob("*.py")
+                     if "__pycache__" not in p.parts)
+    textes, by_stem = {}, {}
     for s in scripts:
+        rel = s.relative_to(MEM4_ROOT).as_posix()
+        by_stem.setdefault(s.stem, []).append(rel)
         try:
             textes[s] = s.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
 
-    out, vus = [], set()
+    cibles = []
     for cid, info in mapping.items():
         csv_name = info.get("csv") if isinstance(info, dict) else None
-        if not csv_name or csv_name in vus:
+        if csv_name:
+            cibles.append((cid, csv_name))
+    cibles += [("preprint", Path(c).name) for c in extra_csvs]
+
+    out, vus = [], set()
+    for cid, csv_name in cibles:
+        if csv_name in vus:
             continue
         vus.add(csv_name)
-        versionnes, orphelins = [], []
+        versionnes, orphelins, casses = [], [], {}
         for s, txt in textes.items():
             if csv_name not in txt or not ecriture.search(txt):
                 continue
             rel = s.relative_to(MEM4_ROOT).as_posix()
-            (versionnes if rel in tracked else orphelins).append(rel)
+            if rel not in tracked:
+                orphelins.append(rel)
+                continue
+            deps = local_deps_untracked(s, tracked, by_stem)
+            if deps:
+                casses[rel] = deps
+            else:
+                versionnes.append(rel)
         if versionnes:
             out.append({"level": "OK", "claim": cid, "csv": csv_name,
                         "msg": f"produit par {versionnes[0]}"})
+        elif casses:
+            rel, deps = next(iter(casses.items()))
+            out.append({"level": "PRODUCER_DEP_UNVERSIONED", "claim": cid, "csv": csv_name,
+                        "msg": f"son producteur versionne ({rel}) importe {', '.join(deps)}, "
+                               f"NON versionne -> il ne tourne pas depuis un clone"})
         elif orphelins:
             out.append({"level": "PRODUCER_UNVERSIONED", "claim": cid, "csv": csv_name,
                         "msg": f"son seul producteur connu ({orphelins[0]}) n'est PAS "
@@ -432,6 +496,12 @@ def audit_producers(mapping: dict) -> list[dict]:
                         "msg": "aucun script du depot ne semble ecrire ce CSV "
                                "(cf. limites de l'heuristique dans la docstring)"})
     return out
+
+
+def preprint_csvs(lines: list[str]) -> tuple:
+    """Les CSV cites par le texte (tables), pour les soumettre a N4."""
+    body = "\n".join(lines).replace("\\_", "_").replace("\\", "")
+    return tuple(c for c in cited_sources(body) if c.endswith(".csv"))
 
 
 BAD = ("TEX_STALE", "ANCHOR_LOST", "NO_SOURCE", "STALE_VALUE",
@@ -463,7 +533,8 @@ def run(tex_path: Path, with_sources: bool = True,
         "docs": (scan_docs(cfg.get("valeurs_perimees", []), cfg.get("docs_scannes", []))
                  if with_sources else []),
         "sources": audit_sources(lines) if with_sources else [],
-        "producers": audit_producers(mapping) if with_sources else [],
+        "producers": audit_producers(mapping, extra_csvs=preprint_csvs(lines))
+                     if with_sources else [],
     }
     res["blocking"] = [f for grp in ("anchors", "stale", "sources") for f in res[grp]
                        if f["level"] in BAD]
@@ -539,7 +610,7 @@ def print_report(r: dict) -> None:
 
 
 def self_test() -> int:
-    """G1..G7 : prouve que le detecteur DETECTE. Un rapport vert sans ce test ne vaut rien."""
+    """G1..G8 : prouve que le detecteur DETECTE. Un rapport vert sans ce test ne vaut rien."""
     import tempfile
     tex_rel = json.loads(ANCHORS_FILE.read_text(encoding="utf-8"))["tex_file"]
     cur = MEM4_ROOT / tex_rel
@@ -599,8 +670,13 @@ def self_test() -> int:
     # construction — changer le nombre dans le .tex fait disparaitre la chaine ancree, donc
     # ce sens-la rend ANCHOR_LOST. TEX_STALE est le sens INVERSE (le CSV bouge, le texte
     # reste), qui est precisement le scenario du 29/07. Je testais le mauvais sens.
-    muted = cur.read_text(encoding="utf-8").replace(
-        "Frozen $u$ (no doubt dynamics) & $0.697", "Frozen $u$ (no doubt dynamics) & $0.690")
+    # Libelle recale le 2026-11-28 : le commit A1 (ae43463) avait renomme la ligne, la
+    # mutation ne trouvait plus sa chaine et G4a echouait A VIDE. Garde-fou ajoute : si la
+    # chaine disparait encore, le test le dit au lieu de muter du vide.
+    CIBLE4 = "strong attraction) & $0.697"
+    src4 = cur.read_text(encoding="utf-8")
+    assert CIBLE4 in src4, f"G4a : chaine a muter introuvable ({CIBLE4!r}) — recaler le test"
+    muted = src4.replace(CIBLE4, "strong attraction) & $0.690")
     with tempfile.NamedTemporaryFile("w", suffix=".tex", delete=False, encoding="utf-8") as fh:
         fh.write(muted)
         mp = Path(fh.name)
@@ -680,6 +756,38 @@ def self_test() -> int:
                      f"(attendu : lambda2_foundation) ; actuel = "
                      f"{sorted(dirs_bad(src_now)) or 'aucun'} (attendu aucun)"))
 
+    # G8 : N4 VOIT-IL UN PRODUCTEUR QUI NE TOURNE PAS DEPUIS UN CLONE ? (ajoute le
+    # 2026-11-28 avec la regle, avis Qwen B1). Temoin SIMULE : l'ensemble des fichiers
+    # suivis moins experiments/scratch/ et figures/scratch/ — exactement l'etat du depot
+    # du 13/07 au 28/11. Deux exigences opposees, comme G6/G7 :
+    #   pouvoir  : sur le temoin, tab:ba_m_sweep (limit02_regime_map_functional.csv,
+    #              producteur versionne P22 qui importe scratch) et tab:alpha_sweep
+    #              (limit02_alpha_sweep.csv, producteur dans scratch) sont signales ;
+    #   silence  : sur l'index actuel, ces deux CSV sont regenerables.
+    mapping = load_mapping(MAPPING_FILE)
+    tracked_now = set(subprocess.run(["git", "-C", str(MEM4_ROOT), "ls-files"],
+                                     capture_output=True, text=True, timeout=30).stdout.split())
+    tracked_old = {t for t in tracked_now
+                   if not t.startswith(("experiments/scratch/", "figures/scratch/"))}
+    extra = preprint_csvs(tex_now)
+    cibles8 = {"limit02_regime_map_functional.csv", "limit02_alpha_sweep.csv"}
+
+    def ko8(res):
+        return {p["csv"]: p["level"] for p in res if p["csv"] in cibles8 and p["level"] != "OK"}
+
+    old8 = ko8(audit_producers(mapping, extra_csvs=extra, tracked=tracked_old))
+    now8 = ko8(audit_producers(mapping, extra_csvs=extra, tracked=tracked_now))
+    # + la branche DEPENDANCE : p22_dead_zone_nature.csv (C45) a un producteur versionne
+    #   qui importe scratch -> PRODUCER_DEP_UNVERSIONED sur le temoin.
+    cibles8.add("p22_dead_zone_nature.csv")
+    old8 = ko8(audit_producers(mapping, extra_csvs=extra, tracked=tracked_old))
+    now8 = ko8(audit_producers(mapping, extra_csvs=extra, tracked=tracked_now))
+    g8 = (old8.get("p22_dead_zone_nature.csv") == "PRODUCER_DEP_UNVERSIONED"
+          and {"limit02_regime_map_functional.csv", "limit02_alpha_sweep.csv"} <= set(old8)
+          and not now8)
+    verdicts.append(("G8", g8, f"temoin sans scratch = {old8 or 'rien'} (attendu : les trois) ; "
+                               f"actuel = {now8 or 'rien'} (attendu rien)"))
+
     # G5 : aucune fausse alerte sur les valeurs verifiees a la main le 30/07
     sains = ["tab-ablations-sync-full", "tab-ablations-sync-frozen", "tab-ablations-lz-full",
              "tab-ablations-lz-frozen", "scaling-h-4x4", "scaling-h-25x25",
@@ -706,7 +814,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Tex Guardian — synchronisation texte publie <-> donnees")
     p.add_argument("--tex-file", type=str, help="verifier une autre version du .tex")
     p.add_argument("--sources", action="store_true", help="auditer seulement les sources citees")
-    p.add_argument("--self-test", action="store_true", help="prouver que le detecteur detecte (G1..G7)")
+    p.add_argument("--self-test", action="store_true", help="prouver que le detecteur detecte (G1..G8)")
     p.add_argument("--json", action="store_true", help="sortie machine")
     p.add_argument("--no-fail", action="store_true", help="toujours sortir 0 (mode observation)")
     args = p.parse_args()
