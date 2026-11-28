@@ -205,8 +205,10 @@ pytest tests/test_scientific_regression.py
 **Note:** On 2026-08-05, **30 scripts were moved back out of `experiments/scratch/`** (a
 gitignored directory) into `experiments/`. Until then, the paths listed below existed in
 this README but **not in a clone** — twelve versioned scripts depended on one of them.
-Everything listed here is now versioned and present after `git clone`. Purely historical
-material remains in `experiments/scratch/` and is *not* part of the repository.
+Everything listed here is now versioned and present after `git clone`. Since 2026-11-28,
+`experiments/scratch/` is **versioned too**: it holds exploratory scripts, and its archived
+outputs in `figures/scratch/` are **historical** — often produced by an earlier version of the
+core. Read `experiments/scratch/README.md` before citing a number from there.
 
 **Paper 1 experiments** (produce CSV + PNG in `figures/`):
 
