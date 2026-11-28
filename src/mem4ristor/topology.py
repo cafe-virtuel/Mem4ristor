@@ -228,9 +228,22 @@ class Mem4Network:
         if self._is_sparse and adj_lil is not None:
             self.adjacency_matrix = adj_lil.tocsr()
 
+    def _refuse_stencil_gap(self, name: str) -> None:
+        """Refus explicite sur un reseau en stencil (2026-11-28, avis Qwen B2).
+
+        Les deux fonctions de trou spectral rendaient `0.0` ici. Or une grille en
+        stencil est CONNEXE : lambda2 du tore 10x10 vaut 2(1 - cos(2*pi/10)) = 0.382.
+        Rendre 0.0, c'etait encore affirmer un graphe deconnecte. Aucun appelant du
+        depot ne passe par ce chemin (mesure du 28/11) : on refuse plutot que de
+        calculer, pour ne rien ajouter au coeur que personne n'utilise."""
+        raise NotImplementedError(
+            f"{name} : non calcule pour un reseau en stencil (grille sans matrice "
+            f"d'adjacence). La valeur n'est PAS 0 : la grille est connexe. Construire "
+            f"le reseau avec adjacency_matrix=... pour obtenir lambda2.")
+
     def get_spectral_gap(self) -> float:
         if self.use_stencil:
-            return 0.0
+            self._refuse_stencil_gap("get_spectral_gap")
         # Safety guard (2026-07-12, P5a — Planck Wall report, attack 1):
         # eigh/eigsh below ASSUME a symmetric Laplacian. On a directed graph
         # the result would be silently wrong (809% error demonstrated in
@@ -297,8 +310,8 @@ class Mem4Network:
         This accounts for the coupling normalization (e.g. 'degree_linear').
         """
         if self.use_stencil or self.L is None:
-            return 0.0
-        
+            self._refuse_stencil_gap("get_effective_spectral_gap")
+
         # Calculate scale_factors just like in step()
         D_global = self.model.cfg['coupling']['D']
         uniform_D_eff = D_global / np.sqrt(self.N)
@@ -307,13 +320,35 @@ class Mem4Network:
         if self._is_sparse:
             # L_eff = diags(scale_factors) @ L
             L_eff = sp_sparse.diags(scale_factors) @ self.L
+            # Repli DENSE en cas d'echec du solveur creux (2026-11-28, avis Qwen B2).
+            # Jumeau exact du bug corrige le 05/08 dans get_spectral_gap : ce bloc
+            # rendait `0.0` sur toute exception, soit la signature d'un graphe
+            # DECONNECTE. Mesure : sous panne simulee d'eigs, BA N=60 m=3 rendait 0.0
+            # au lieu de 1.384. Meme remede que la jumelle : solveur dense exact,
+            # echec franc au-dela de N=5000.
             try:
                 from scipy.sparse.linalg import eigs as sparse_eigs
                 # Use eigs instead of eigsh because L_eff might not be perfectly symmetric
                 vals = sparse_eigs(L_eff.astype(float), k=2, which='SM', return_eigenvectors=False)
-                return np.sort(np.real(vals))[1]
-            except Exception:
-                return 0.0
+                return float(np.sort(np.real(vals))[1])
+            except Exception as err:
+                n = L_eff.shape[0]
+                if n > 5000:
+                    raise RuntimeError(
+                        f"get_effective_spectral_gap : le solveur creux a echoue sur N={n} "
+                        f"({type(err).__name__}: {err}) et le repli dense est exclu a "
+                        f"cette taille. Ne PAS interpreter comme lambda2 = 0 : c'est une "
+                        f"panne numerique, pas un graphe deconnecte."
+                    ) from err
+                warnings.warn(
+                    f"get_effective_spectral_gap : solveur creux en echec sur N={n} "
+                    f"({type(err).__name__}: {err}) — repli sur le solveur dense exact. "
+                    f"Le resultat est valide ; seul le temps de calcul augmente.",
+                    RuntimeWarning, stacklevel=2,
+                )
+                from scipy.linalg import eig
+                vals = eig(np.asarray(L_eff.toarray(), dtype=float), right=False)
+                return float(np.sort(np.real(vals))[1])
         else:
             L_eff = np.diag(scale_factors) @ self.L
             from scipy.linalg import eig
