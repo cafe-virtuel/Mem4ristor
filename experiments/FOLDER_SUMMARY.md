@@ -57,17 +57,17 @@ Scripts d'expériences scientifiques Mem4ristor. Classés par tier de pertinence
 | `phase_space_coordination.py` | Piste B — 2D phase diagram of coordination (synchrony × LZ complexity). | — | — | 🆕 nouveau |
 | `plot_data_collapse.py` | Affiche des graphiques de collapse pour les données U4 du projet Mem4ristor. | — | — | 🆕 nouveau |
 | `protocole_bicameral.py` | Définit et initialise un système bicameral comprenant un memristeur sage et un fou, utilisant des modèles différents pou | — | — | ✅ enrichi |
-| `reviewer2_chimera_comparison.py` | Reviewer Defense - Chimera State Comparison with Abrams-Strogatz (2004) | R=0.141 (M4R) vs R=0.766 (AS). Classes mécanistiquement distinctes. | 1 | 🆕 nouveau |
-| `reviewer2_critical_exponents.py` | Reviewer Defense - Critical Exponents of the Spectral Dead Zone Transition | β≈0, R²=-0.002. Transition ABRUPTE (1er ordre probable). Binder cumulant requis. | 2 | 🆕 nouveau |
+| `reviewer2_chimera_comparison.py` | Reviewer Defense - Chimera State Comparison with Abrams-Strogatz (2004) | R=0.141 (M4R) vs R=0.766 (AS). Classes mécanistiquement distinctes. ⚠️ (28/11) « chimère » non établie dans V6 (audit A3). | 1 | 🆕 nouveau |
+| `reviewer2_critical_exponents.py` | Reviewer Defense - Critical Exponents of the Spectral Dead Zone Transition | β≈0, R²=-0.002. Transition ABRUPTE (1er ordre probable). Binder cumulant requis. ⚠️ (28/11) Binder fait : crossover continu, pas de transition. | 2 | 🆕 nouveau |
 | `reviewer2_finite_size_scaling.py` | Reviewer 2 Defense - Finite Size Scaling & Thermodynamic Limit | Mode scale_invariant validé N=100→4000. | 3 | 🆕 nouveau |
 | `reviewer2_initial_conditions.py` | Reviewer 2 Defense - Initial Conditions (Symmetry Breaking) | H≈3.5 quelle que soit la CI. Cohen U3=100%. | 3 | 🆕 nouveau |
-| `reviewer2_kuramoto.py` | Reviewer 2 Defense - Kuramoto Order Parameter | R=0.513 FULL vs R=0.211 bruit pur. Vrai chimera state confirmé. | 2 | 🆕 nouveau |
+| `reviewer2_kuramoto.py` | Reviewer 2 Defense - Kuramoto Order Parameter | R=0.513 FULL vs R=0.211 bruit pur. ~~Vrai chimera state confirmé.~~ ⚠️ (28/11) non établi (audit A3). | 2 | 🆕 nouveau |
 | `reviewer2_linear_stability.py` | Reviewer Defense - Linear Stability Analysis of the Isolated FHN Node | v*=-1.286, λ≈-0.048±0.282i, α_crit=0.295. Régime sub-Hopf confirmé. | 2 | 🆕 nouveau |
 | `reviewer2_sigmoid_robustness.py` | Reviewer 2 Defense - Sigmoid Robustness (No Fine-Tuning) | Plateau stable H∈[2.8, 3.2] pour slope 1.0→10.0. | 3 | 🆕 nouveau |
-| `reviewer2_spectral_gap.py` | Reviewer 2 Defense - Spectral Gap (Fiedler Value) | Fiedler≈2.86 stable N→4000. Thermodynamiquement inattaquable. | 3 | 🆕 nouveau |
+| `reviewer2_spectral_gap.py` | Reviewer 2 Defense - Spectral Gap (Fiedler Value) | Fiedler≈2.86 stable N→4000. ⚠️ (28/11) le fait tient ; « thermodynamiquement inattaquable » non : λ₂ non causal, crossover continu. | 3 | 🆕 nouveau |
 | `reviewer2_stiffness_proof.py` | Reviewer 2 Defense - Stiffness & Euler Stability | max/1+λdt/=1.04 — Euler formellement instable. RK45 ajouté. | 3 | 🆕 nouveau |
 | `reviewer2_transfer_entropy.py` | Reviewer 2 Defense - Causal Illusion (Transfer Entropy) | TE prouvée : hérétiques reçoivent ET émettent de l'information. | 2 | 🆕 nouveau |
-| `reviewer2_traveling_waves.py` | Reviewer 2 Defense - Zero-Lag Blindness & Traveling Waves | Max-TLCC=0.410 — chaos spatio-temporel, pas onde progressive. | 3 | 🆕 nouveau |
+| `reviewer2_traveling_waves.py` | Reviewer 2 Defense - Zero-Lag Blindness & Traveling Waves | Max-TLCC=0.410 — pas onde progressive. ⚠️ (28/11) « chaos » non établi (audit A3). | 3 | 🆕 nouveau |
 | `rk4_vs_euler.py` | RK4 vs Euler -- Validation de l'integrateur (DeepSeek review item 8) | — | — | 🆕 nouveau |
 | `run_heroic_1600.py` | Génère et analyse des réseaux de Memristeur aléatoires. | — | — | 🆕 nouveau |
 | `run_heroic_800.py` | Analyse les propriétés des réseaux de memristeurs générés aléatoirement. | — | — | 🆕 nouveau |

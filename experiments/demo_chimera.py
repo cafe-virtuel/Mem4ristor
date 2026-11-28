@@ -1,9 +1,17 @@
 """
-Mem4ristor V4 - Chimera State Demonstration
+Mem4ristor - Démonstration visuelle (dispersion de phase, hérétiques, graphe)
 Auteur: Julien Chauvin
 Date: Mai 2026
 
-Ce script génère la preuve visuelle de l'état chimère (1500 pas × dt=0.05 = 75 unités-temps, ~1-2 min d'exécution) :
+⚠️ CORRIGÉ le 2026-11-27 (avis externe Qwen, point A3). Ce script s'appelait
+« Chimera State Demonstration » et imprimait la conclusion « État Chimère » EN DUR,
+quelle que soit la valeur de R mesurée (R = 0.581 au run de Qwen : cohérence
+partielle). Il ne teste PAS l'existence d'un état chimère : il ne calcule aucune
+carte d'ordre local, aucune bimodalité cohérent/incohérent. La conclusion imprimée
+dépend désormais de R, en termes descriptifs. Le nom du fichier est conservé pour ne
+pas casser les liens (README, REPRODUCE_IN_5_MINUTES.md).
+
+Ce script génère une illustration (1500 pas × dt=0.05 = 75 unités-temps, ~1-2 min d'exécution) :
 1. Le graphe de l'espace des phases (Kuramoto).
 2. Les séries temporelles de potentiel (v).
 3. Le graphe Barabási-Albert avec l'identification des hérétiques.
@@ -24,7 +32,7 @@ from mem4ristor.metrics import calculate_kuramoto_order_parameter
 
 def main():
     print("==================================================")
-    print("Mem4ristor V4 - Démonstration État Chimère")
+    print("Mem4ristor - Démonstration visuelle")
     print("==================================================")
     
     # Paramètres réseau
@@ -55,7 +63,14 @@ def main():
     
     print(f"   -> Ordre de Kuramoto (Synchronisation macro) : {R:.3f}")
     print(f"   -> Entropie de Shannon (Diversité spatiale)  : {H:.3f} bits")
-    print("   => Conclusion : Phase verrouillée macroscopiquement mais spatialement diverse (État Chimère).")
+    # Lecture DESCRIPTIVE de R (seuils indicatifs, non calibrés) -- aucune revendication de chimère.
+    if R > 0.9:
+        lecture = "phases quasi verrouillées"
+    elif R < 0.2:
+        lecture = "phases dispersées"
+    else:
+        lecture = "cohérence partielle"
+    print(f"   => Lecture : {lecture} (R={R:.3f}). Ce script ne teste pas l'existence d'un état chimère.")
     
     print("\n5. Génération du tableau de bord visuel...")
     

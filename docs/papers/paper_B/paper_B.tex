@@ -16,6 +16,18 @@
 
 \maketitle
 
+\noindent\fcolorbox{red}{red!5}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Status (27 November 2026) --- superseded; do not circulate as is.}
+Measured corrections (\texttt{experiments/p23\_spice\_digital\_twin.py}):
+\begin{enumerate}
+\item The netlists pin doubt at $u = 0.05$ (attractive coupling) and apply no stimulus: they do not implement the Mem4ristor doubt mechanism.
+\item A digital twin with Gaussian noise of the same statistics reproduces the ``analog escape'' ($1.41 \to 4.36$ bits vs.\ SPICE $1.38 \to 4.30$): there is no analog-specific escape. The ``$270\times$'' null result came from a different model (full Python model, $I_{\text{stim}} = 0.5$, pre-May noise).
+\item The same circuit on a sparse graph ($m = 2$) behaves identically ($1.68 \to 4.77$ bits): the ``dead zone'' here is low noise, not topology.
+\item The $\lambda_{2,\mathrm{crit}} \approx 2.5$ framing is refuted by Paper~1 (coupling degree, not $\lambda_2$).
+\end{enumerate}
+What stands: the FHN core maps onto behavioral SPICE elements, and realistic capacitor mismatch is neutral.}}
+\vspace{1em}
+
 \begin{abstract}
 Topological dead zones --- states of fatal diversity collapse in scale-free neuromorphic networks --- represent a persistent barrier in software models of coupled FitzHugh-Nagumo oscillators. No coupling-weight modification, regardless of normalization scheme or algebraic connectivity, can lift this attractor once the graph's Fiedler value exceeds a critical threshold $\lambda_{2,\mathrm{crit}} \approx 2.5$. We demonstrate that thermal (Johnson-Nyquist) noise inherent to analog neuromorphic hardware provides the escape that digital simulation cannot. Transposing the model to SPICE analog simulation, continuous spectral entropy jumps from $H = 1.38 \pm 0.01$ bits (quiescent dead zone) to $H = 4.30 \pm 0.05$ bits under moderate thermal noise ($\eta = 0.5$), with Cohen's $d = 20.78$ ($p < 10^{-63}$, $n=50$ Monte Carlo seeds). This escape is \emph{qualitatively distinct} from digital Gaussian perturbation: an explicit amplitude calibration establishes that $\eta = 0.5$ (SPICE) corresponds to $\sigma_{\mathrm{equiv}} = 0.0044$ in the Python simulator; yet even at $\sigma_v = 1.20$ --- a noise amplitude $270\times$ the SPICE-equivalent --- digital injection leaves the BA dead zone impenetrable across all topologies with $\lambda_2 > 2.5$. The distinction lies in noise character, not amplitude: Johnson-Nyquist fluctuations are temporally correlated, spatially heterogeneous across RC nodes, and nonlinearly amplified by circuit dynamics in ways that additive white Gaussian noise does not replicate. Quenched capacitor mismatch in the realistic CMOS range ($\sigma_C \leq 15\%$) is statistically neutral once thermal noise is present ($d = 0.19$, $p = 0.35$). This discovery transforms hardware imperfections from fabrication defects into essential computational resources, opening the way to a new generation of neuromorphic substrates where topological dead zones are dissolved not by architectural redesign but by the thermodynamics of the physical medium itself.
 \end{abstract}

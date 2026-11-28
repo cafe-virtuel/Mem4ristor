@@ -8,6 +8,24 @@ from mem4ristor.metrics import calculate_cognitive_entropy, calculate_continuous
 # MKL Determinism Fix (v2.9.1)
 os.environ['NUMPY_MKL_CBWR'] = 'COMPATIBLE'
 
+
+def compartment_labels(u: np.ndarray, K: int) -> np.ndarray:
+    """Groupe [0..K-1] de chaque noeud selon son rang de doute (0 = plus certain).
+
+    CORRIGE le 2026-11-28 (trouve le 16/11). L'ancien code, inline dans step(), faisait
+    np.argsort(np.argsort(u)) avec le commentaire « rang ordinal stable » -- faux :
+    l'argsort par defaut (introsort) n'est pas stable. Or u a des egalites PERMANENTES
+    (borne u = 1.0, valeur initiale commune) : quand un bloc d'egalites chevauche une
+    frontiere de groupe, l'affectation des noeuds egaux dependait de l'algorithme de tri
+    (version de numpy, plateforme). Avec kind="stable", a u egal le rang suit l'indice
+    du noeud : comportement DEFINI. Effet mesure : C10 4.5249 -> 4.5333 (p2_v5_combination).
+    Test : tests/test_compartments_stable_ranks.py.
+    """
+    N = len(u)
+    ranks = np.argsort(np.argsort(u, kind="stable"), kind="stable")
+    return np.minimum((ranks * K) // N, K - 1)
+
+
 class Mem4ristorV3:
     """
     Canonical Implementation of Mem4ristor v3.0.0 (with v4 adaptive extensions).
@@ -137,6 +155,12 @@ class Mem4ristorV3:
         if hr <= 0:
             self.heretic_mask = np.zeros(self.N, dtype=bool)
         elif self.cfg['coupling'].get('uniform_placement', True):
+            # BIAIS CONNU (audit 02/08 I3, avis Qwen B6, mesure 2026-11-28) : les blocs
+            # s'arretent des que int(N*hr) heretiques sont places, et n'atteignent
+            # jamais la fin des indices. Grille 10x10, hr=0.15 : la derniere rangee
+            # (noeuds 90-99) n'est JAMAIS heretique. Non corrige volontairement :
+            # deplacer les heretiques deplacerait tous les chiffres publies.
+            # Voir docs/limitations.md [LIMIT-06].
             step = max(int(1.0 / hr), 1)
             heretic_ids = []
             for i in range(0, self.N, step):
@@ -260,8 +284,7 @@ class Mem4ristorV3:
             mode  = comp.get('mode', 'attraction')
 
             # Rang de chaque noeud selon u (0 = plus certain, N-1 = plus douteux)
-            u_ranks = np.argsort(np.argsort(self.u))          # rang ordinal stable
-            labels  = np.minimum((u_ranks * K) // self.N, K - 1)  # label dans [0..K-1]
+            labels = compartment_labels(self.u, K)                # label dans [0..K-1]
 
             I_comp = np.zeros(self.N)
             for k in range(K):
@@ -304,6 +327,9 @@ class Mem4ristorV3:
             innovation_mask = self.mode_state.astype(float)
         else:
             innovation_mask = (self.u > 0.5).astype(float)
+
+        if np.any(np.abs(self.v) > 1e50) or np.any(np.abs(self.w) > 1e50):
+            raise OverflowError("Boom ! La simulation a déraillé et a dépassé ±100. Le filet de sécurité est retiré.")
 
         plasticity_drive = self.lambda_intrinsic * sigma_social * innovation_mask
         w_ratio = self.w / self.w_saturation
@@ -522,12 +548,37 @@ class Mem4ristorV3:
 
     def solve_rk45(self, t_span, I_stimulus=0.0, adj_matrix=None):
         """
-        Adaptive RK45 Integrator.
-        
+        Adaptive RK45 Integrator — SOUS-MODELE DETERMINISTE, pas le modele de step().
+
         WARNING: Only numerically valid for Deterministic systems (sigma_v = 0).
         For Stochastic Differential Equations (SDEs), use the 'step()' method (Euler-Maruyama).
+
+        ECARTS AVEC step() (avis Qwen B3, mesures du 2026-11-28, sigma_v = 0, meme
+        operateur, meme etat initial ; step() a dt -> 0 compare a ce solveur) :
+          1. Masque d'innovation `u > 0.5` au lieu de l'HYSTERESIS (activee par
+             defaut, seuils 0.35/0.65). Des que u franchit ces seuils, step() ne
+             converge PAS vers RK45 : |dv| plafonne a ~1.33 quand dt passe de 0.05
+             a 0.0005. Ce ne sont alors plus les memes equations.
+          2. u n'est borne dans u_clamp qu'a la FIN de l'integration ; step() le
+             borne a chaque pas. Meme sans hysteresis, si la cible du doute sort de
+             [0, 1], l'ecart sur u plafonne (~1e-2) au lieu de decroitre.
+          3. Le bruit (sigma_v) est tire DANS le second membre, a chaque evaluation
+             du solveur : incoherent avec un integrateur adaptatif (avertissement).
+          4. Ignores : couplage non local, compartiments, plasticite metacognitive,
+             ART, watchdog, heretiques dynamiques, doute complexe (tous desactives
+             par defaut), stimulus vectoriel, sigma_social_override.
+          5. Plafond de surprise fixe a 5.0 (step() lit cfg['doubt']['surprise_cap'],
+             qui vaut aussi 5.0 par defaut).
+          6. Couplage : adj_matrix @ v - v, comme la branche 2D de step() — mais PAS
+             l'operateur de Mem4Network (Laplacien + normalisation par degre).
+        Domaine d'equivalence verifie : sigma_v = 0 et u qui ne franchit ni les seuils
+        d'hysteresis ni u_clamp -> step() converge vers RK45 a l'ordre 1
+        (tests/test_rk45_submodel.py). Aucun resultat publie n'utilise ce solveur.
         """
-        if self.cfg['noise'].get('sigma_v', 0.0) > 0:
+        # Meme defaut que le second membre ci-dessous (0.05) : auparavant l'alerte
+        # lisait un defaut de 0.0 et se taisait si la cle manquait, alors que le
+        # calcul tirait quand meme un bruit de 0.05 (correction du 2026-11-28).
+        if self.cfg['noise'].get('sigma_v', 0.05) > 0:
             import warnings
             warnings.warn("RK45 detected with sigma_v > 0. Standard adaptive integrators "
                           "are mathematically inconsistent with stochastic noise. "

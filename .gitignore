@@ -82,8 +82,10 @@ docs/papers/preprint/preprint_pg-*.png
 .commit-msg-pending.md
 uv.lock
 *.bak
-experiments/scratch/
-figures/scratch/
+# scratch : scripts et CSV versionnes depuis le 2026-11-28 (avis Qwen B1) --
+# des tables du preprint et des claims du registre en dependent. Seules les images restent locales.
+experiments/scratch/**/*.png
+figures/scratch/**/*.png
 COMPENDIUM.pdf
 paper_B.pdf
 *.log

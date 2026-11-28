@@ -8,6 +8,8 @@ Objectif: Desambiguer sync=0 (degenerative) via LZ76 complexity.
     sync ~0 + LZ moderee (0.2-0.8)  -> vraie diversite cognitive (functional)
     sync ~0 + LZ ~0                   -> noeuds geles (dead zone deguisee)
     sync ~0 + LZ ~1                   -> bruit chaotique pur
+  /!\ Grille d'ORIGINE (31/05), fondee sur une echelle C_LZ fausse : voir la note du
+  2026-11-28 dans classify_regime(). Le hasard ne vaut pas ~1 mais ~2.9.
 
 Metriques:
   - synchrony (PRIMAIRE, Pearson r)
@@ -145,6 +147,14 @@ def classify_regime(row):
       sync <= 0.3 and LZ < 0.15  -> FROZEN (dead zone deguisee)
       sync <= 0.3 and 0.15 <= LZ < 0.85 -> FUNCTIONAL (vraie diversite)
       sync <= 0.3 and LZ >= 0.85 -> CHAOTIC (bruit pur)
+
+    /!\ NOTE 2026-11-28 (avis Qwen A.5, B7) : ces etiquettes et ces seuils supposent une
+    echelle C_LZ dans (0, 1] ou le hasard vaut ~1. C'est FAUX : bruit blanc a 5 symboles
+    ~2.87, sinusoide pure 1.58 a T=500 (p21_lz_calibration.py, tests/test_lz_calibration.py).
+    0.15 / 0.85 ne sont que des REPERES RELATIFS ; « FUNCTIONAL » ne demontre aucune
+    diversite et « CHAOTIC » aucun bruit. Les noms internes sont gardes pour que les CSV
+    restent identiques ; la figure et le preprint utilisent des etiquettes descriptives.
+    Le tableau publie lit les moyennes par (D, m) de p26_lz_regime_by_m.py, pas les bins.
     """
     sync = row.get('synchrony', np.nan)
     lz = row.get('lz_full', np.nan)
@@ -163,7 +173,7 @@ def main():
     parser = argparse.ArgumentParser(description="FSS Lambda2 + LZ Complexity Sweep")
     parser.add_argument('--dry-run', action='store_true', help="Petit test rapide")
     parser.add_argument('--binder', action='store_true', help="Calcule U4 sur N=100/200/400 (lent)")
-    parser.add_argument('--nseeds', type=int, default=10, help="Nombre de seeds (default 10)")
+    parser.add_argument('--nseeds', type=int, default=5, help="Nombre de seeds (default 5, reproduit exactement figures/fss_lz_sweep_raw.csv et claims C19/C22)")
     args = parser.parse_args()
 
     # === CONFIGURATION ===
@@ -488,7 +498,7 @@ def _plot_results(df, grouped, figures_dir, D_VALUES):
 
         ax.set_xlabel('Lambda2 bin')
         ax.set_ylabel('m (BA)')
-        ax.set_title(f'Regime map D={D}\nBlue=FROZEN, Green=FUNCTIONAL, Red=CHAOTIC, Orange=SYNCED')
+        ax.set_title(f'D = {D}', fontsize=11)
         ax.set_xticks(range(0, len(pivot.columns), max(1, len(pivot.columns) // 8)))
         ax.set_xticklabels([f"{p:.1f}" for p in pivot.columns[::max(1, len(pivot.columns) // 8)]], fontsize=8)
         ax.set_yticks(range(len(pivot.index)))
@@ -496,9 +506,14 @@ def _plot_results(df, grouped, figures_dir, D_VALUES):
 
         # Add colorbar with regime labels
         cbar = plt.colorbar(im, ax=ax, ticks=[0, 1, 2, 3])
-        cbar.ax.set_yticklabels(['FROZEN', 'FUNCTIONAL', 'CHAOTIC', 'SYNCED'])
+        # Etiquettes DESCRIPTIVES (corrigees le 2026-11-27, avis Qwen A3) : les anciennes
+        # (FROZEN / FUNCTIONAL / CHAOTIC) lisaient C_LZ sur une echelle absolue qu'il n'a
+        # pas (p21_lz_calibration.py : a T=500, sinusoide pure = 1.58, bruit blanc ~2.7).
+        cbar.ax.set_yticklabels(['$C_{LZ}<0.15$', '$0.15\\leq C_{LZ}<0.85$', '$C_{LZ}\\geq 0.85$', 'sync > 0.3'])
         cbar.ax.tick_params(labelsize=8)
 
+    fig4.suptitle('Seed-averaged $C_{LZ}$ class by BA attachment $m$ and $\\lambda_2$ bin '
+                  '($I_{stim}=0.5$; thresholds empirical, not calibrated)', fontsize=11)
     fig4.tight_layout()
     fig4.savefig(os.path.join(figures_dir, 'fss_lz_regime_map.png'), dpi=150)
     print(f"Figure: fss_lz_regime_map.png")

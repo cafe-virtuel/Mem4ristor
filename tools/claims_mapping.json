@@ -115,10 +115,11 @@
     "csv": "p2_v5_combination.csv",
     "row_filter": {"label": "Metacog + Compart. (combi)"},
     "colonne": "H_stable",
-    "expected": 4.525,
+    "expected": 4.533298,
     "tolerance": 0.01,
     "unit": "bits",
-    "statut": "OK"
+    "statut": "OK",
+    "note": "REANCRE le 2026-11-28 : 4.5249 -> 4.5333 apres correction du tri des compartiments (dynamics.compartment_labels, argsort kind='stable'). L'ancien tri n'etait pas stable : aux egalites de u (borne 1.0), le groupe des noeuds egaux dependait de l'algorithme de tri de numpy. Le 16/11 on avait ecrit « a N=100 rien ne bouge » : FAUX, mesure ici sur la grille 10x10 (N=100). Le claim tient : gain total +0.50 bit (etait +0.49), synergie +0.03 (etait -0.005), dans le bruit (ecart-type 0.13). Le bras « Compart. seul » passe de +0.015 a -0.012, lui aussi dans le bruit."
   },
   "C11": {
     "description": "ART soft H_min_post : accord SPICE/Python en valeur absolue",
@@ -129,7 +130,7 @@
     "tolerance": 0.5,
     "unit": "pct",
     "statut": "OK",
-    "note": "delta_pct=0.0 = accord SPICE/Python sur la VALEUR ABSOLUE de H_min_post ART soft (0.8476). ATTENTION : cette colonne NE VOIT PAS le ratio ART_soft/V4 -- elle vaut 0.0 A LA FOIS avant et apres le realignement de leak_delta 0.05->0.01 (2026-08-05), pendant que le ratio SPICE passait de 1.490 a 1.134. Ce claim reste donc VRAI et UTILE, mais il ne couvre qu'une des trois affirmations numeriques de l'entree C11 du registre. Les deux autres sont ancrees par C11b (ratio SPICE) et C11c (ecart des ratios) depuis le 2026-08-06. Voir docs/CLAIMS_REGISTER.md note (**)."
+    "note": "delta_pct=0.0 = accord SPICE/Python sur la VALEUR ABSOLUE de H_min_post ART soft (0.8476). ATTENTION : cette colonne NE VOIT PAS le ratio ART_soft/V4 -- elle vaut 0.0 A LA FOIS avant et apres le realignement de leak_delta 0.05->0.01 (2026-08-05), pendant que le ratio SPICE passait de 1.490 a 1.134. Ce claim reste donc VRAI et UTILE, mais il ne couvre qu'une des trois affirmations numeriques de l'entree C11 du registre. Les deux autres sont ancrees par C11b (ratio SPICE) et C11c (ecart des ratios) depuis le 2026-08-06. Voir docs/CLAIMS_REGISTER.md note (**). | 2026-11-28 (avis Qwen B6) : le graphe n'est plus un BA m=3 au moment de la comparaison -- le recablage par le doute l'a modifie pendant le prechauffage (60 positions pour 54 aretes). SPICE et Python tournent sur CE MEME graphe recable : l'accord reste valide. Comportement conserve a l'identique apres la correction du coeur (CSV rejoue identique octet pour octet)."
   },
   "C11b": {
     "description": "ART soft/V4 ratio cote SPICE (DERIVE) : direction de l'effet ART",
@@ -189,29 +190,29 @@
 
   "_comment_C14_C17": "Ajoutes le 2026-07-29 (accord explicite de Julien). tab:ablations etait le SEUL tableau du preprint couvert par AUCUN claim : son CSV datait du 26/04/2026, soit AVANT le fix de bruit Euler-Maruyama du 01/05 (AUDIT-024, 818cf67), il vivait dans figures/scratch/ (gitignore, donc non versionne), et personne ne l'avait jamais reteste. La derive etait reelle : synchronies reproduites mais LZ hors des ecarts publies. Les tolerances ci-dessous sont calibrees pour AVOIR ATTRAPE cette derive precise (sync FULL 0.031->0.002 = 0.029 > 0.01 ; lz_full FULL 1.069->1.096 = 0.027 > 0.02 ; lz_full FROZEN 1.635->1.602 = 0.033 > 0.02). Le CSV vise est un RESUME (1 ligne par cellule) et non le CSV par graine, parce que le Guardian lit la PREMIERE ligne correspondant a son filtre et ne calcule aucune moyenne : un claim pointe sur le CSV par graine testerait la graine 0, pas la valeur publiee. Meme motif que b4_ablation_summary.csv. Script : experiments/ablation_coordination.py (deterministe, reproductible bit-a-bit verifie sur 3 executions).",
 
-  "_comment_C19_C22": "Ajoutes le 2026-07-31 : tab:lz_regime n'etait couvert par AUCUN claim -- son CSV (fss_lz_sweep_agg.csv, produit le 01/06 par experiments/fss_lz_sweep.py) vivait dans figures/scratch/, gitignore. Sorti et versionne le 31/07. Les 7 lignes du tableau publie correspondent AU CENTIEME au CSV (lambda2 3.01/3.87/4.83/7.59, H 3.51/4.23/4.00/3.06, LZ 0.88/0.65/0.63/0.58) : verification faite AVANT d'ancrer. ATTENTION AU FILTRE : le CSV est binne par lambda2, donc il y a DEUX lignes par (m, D) et le tableau ne prend pas toujours le meme bin -- adaptive m=6 vient du bin 3.75, static m=6 du bin 4.0. Le filtre inclut donc lambda2_bin explicitement, sinon le Guardian testerait la premiere ligne venue.",
+  "_comment_C19_C22": "Ajoutes le 2026-07-31 : tab:lz_regime n'etait couvert par AUCUN claim -- son CSV (fss_lz_sweep_agg.csv, produit le 01/06 par experiments/fss_lz_sweep.py) vivait dans figures/scratch/, gitignore. Sorti et versionne le 31/07. Les 7 lignes du tableau publie correspondent AU CENTIEME au CSV (lambda2 3.01/3.87/4.83/7.59, H 3.51/4.23/4.00/3.06, LZ 0.88/0.65/0.63/0.58) : verification faite AVANT d'ancrer. ATTENTION AU FILTRE : le CSV est binne par lambda2, donc il y a DEUX lignes par (m, D) et le tableau ne prend pas toujours le meme bin -- adaptive m=6 vient du bin 3.75, static m=6 du bin 4.0. Le filtre inclut donc lambda2_bin explicitement, sinon le Guardian testerait la premiere ligne venue. [PERIME le 2026-11-28, B7] C19 et C22 ne lisent plus les bins : ils lisent fss_lz_sweep_by_m.csv (moyenne des 5 graines par (D, m), experiments/p26_lz_regime_by_m.py), filtre (m, D) seulement.",
 
   "C19": {
     "description": "tab:lz_regime -- LZ76 adaptatif D=0.50u a m=6 (le seuil du regime structure)",
-    "csv": "fss_lz_sweep_agg.csv",
-    "row_filter": {"m": "6", "D": "0.5", "lambda2_bin": "3.75"},
+    "csv": "fss_lz_sweep_by_m.csv",
+    "row_filter": {"m": "6", "D": "0.500000"},
     "colonne": "lz_mean",
-    "expected": 0.652171,
+    "expected": 0.661280,
     "tolerance": 0.02,
     "unit": "LZ",
     "statut": "OK",
-    "note": "C'est LA valeur en gras du tableau : le franchissement du seuil C_LZ < 0.85 a m=6, qui porte le resultat de la section. /!\\ FRAGILITE MESUREE LE 31/07, a remonter a Julien : cette cellule a count = 1 -- une seule graine sur cinq est tombee dans ce bin de lambda2. L'autre bin (4.0, count = 4) donne 0.6636, donc la CONCLUSION tient largement ; mais la legende du tableau annonce « 5 seeds », ce qui est vrai du sweep global et FAUX de cette cellule apres binning. Defaut de meme famille que ceux du 29-30/07 : la legende dit un cran de plus que la donnee."
+    "note": "[REPOINTE le 2026-11-28, B7] La reserve count=1 ci-dessous est LEVEE : le tableau publie desormais la moyenne des 5 graines par (D, m), recalculee depuis fss_lz_sweep_raw.csv par experiments/p26_lz_regime_by_m.py (0.6523 -> 0.6613 ; H 4.2323 -> 4.2235). Note d'origine : C'est LA valeur en gras du tableau : le franchissement du seuil C_LZ < 0.85 a m=6, qui porte le resultat de la section. /!\\ FRAGILITE MESUREE LE 31/07, a remonter a Julien : cette cellule a count = 1 -- une seule graine sur cinq est tombee dans ce bin de lambda2. L'autre bin (4.0, count = 4) donne 0.6636, donc la CONCLUSION tient largement ; mais la legende du tableau annonce « 5 seeds », ce qui est vrai du sweep global et FAUX de cette cellule apres binning. Defaut de meme famille que ceux du 29-30/07 : la legende dit un cran de plus que la donnee."
   },
   "C22": {
     "description": "tab:lz_regime -- H_stable adaptatif D=0.50u a m=6",
-    "csv": "fss_lz_sweep_agg.csv",
-    "row_filter": {"m": "6", "D": "0.5", "lambda2_bin": "3.75"},
+    "csv": "fss_lz_sweep_by_m.csv",
+    "row_filter": {"m": "6", "D": "0.500000"},
     "colonne": "H_cont_mean",
-    "expected": 4.232270,
+    "expected": 4.223472,
     "tolerance": 0.05,
     "unit": "bits",
     "statut": "OK",
-    "note": "Meme cellule que C19 (meme reserve de count=1). Etiquette C22 : C19 etait la premiere libre, C20 et C21 sont pris par docs/CLAIMS_REGISTER.md."
+    "note": "Meme cellule que C19 ; reserve count=1 levee le 2026-11-28 (moyenne 5 graines, p26). Etiquette C22 : C19 etait la premiere libre, C20 et C21 sont pris par docs/CLAIMS_REGISTER.md."
   },
 
   "C14": {
@@ -253,5 +254,604 @@
     "tolerance": 0.02,
     "unit": "LZ",
     "statut": "OK"
+  },
+  "C23": {
+    "description": "tab:ablations -- synchronie u gele HAUT (u=u_bar, BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_UBAR"},
+    "colonne": "sync_mean",
+    "expected": 0.003039,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C24": {
+    "description": "tab:ablations -- LZ u gele HAUT (u=u_bar, BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_UBAR"},
+    "colonne": "lz_full_mean",
+    "expected": 1.108586,
+    "tolerance": 0.02,
+    "unit": "LZ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C25": {
+    "description": "tab:ablations -- synchronie u gele au PROFIL par noeud de FULL (BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_PROFILE"},
+    "colonne": "sync_mean",
+    "expected": -0.000685,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C26": {
+    "description": "tab:ablations -- LZ u gele au PROFIL par noeud de FULL (BA m=3, FORCED, 10 seeds)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "default", "arm": "FROZ_PROFILE"},
+    "colonne": "lz_full_mean",
+    "expected": 1.112564,
+    "tolerance": 0.02,
+    "unit": "LZ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C27": {
+    "description": "legende tab:ablations -- synchronie FULL a graphe FIGE (rewire coupe)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "static", "arm": "FULL"},
+    "colonne": "sync_mean",
+    "expected": 0.013778,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C28": {
+    "description": "legende tab:ablations -- synchronie u gele HAUT a graphe FIGE (rewire coupe)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "static", "arm": "FROZ_UBAR"},
+    "colonne": "sync_mean",
+    "expected": 0.015156,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C29": {
+    "description": "legende tab:ablations -- synchronie u gele au PROFIL a graphe FIGE (rewire coupe)",
+    "csv": "p19_frozen_u_static_summary.csv",
+    "row_filter": {"variant": "static", "arm": "FROZ_PROFILE"},
+    "colonne": "sync_mean",
+    "expected": 0.015526,
+    "tolerance": 0.01,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A1). Produit par experiments/p19_frozen_u_static_graph.py ; la variante default reproduit C14-C17 a l'identique."
+  },
+  "C30": {
+    "description": "tab:scaling + texte L216 -- H a N egal (16 noeuds tires) sur le 10x10",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "10x10",
+      "estimator": "h_sub16"
+    },
+    "colonne": "mean",
+    "expected": 3.220268,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C31": {
+    "description": "tab:scaling + texte L216 -- H a N egal (16 noeuds tires) sur le 25x25",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "25x25",
+      "estimator": "h_sub16"
+    },
+    "colonne": "mean",
+    "expected": 3.254953,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C32": {
+    "description": "texte L216 -- 25x25 sous-echantillonne a 100 noeuds",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "25x25",
+      "estimator": "h_sub100"
+    },
+    "colonne": "mean",
+    "expected": 4.163525,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C33": {
+    "description": "tab:scaling -- ecart-type spatial de v, 4x4",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "4x4",
+      "estimator": "v_spatial_std"
+    },
+    "colonne": "mean",
+    "expected": 0.501278,
+    "tolerance": 0.02,
+    "unit": "v",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C34": {
+    "description": "tab:scaling + texte L216 -- ecart-type spatial de v, 10x10",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "10x10",
+      "estimator": "v_spatial_std"
+    },
+    "colonne": "mean",
+    "expected": 0.475663,
+    "tolerance": 0.02,
+    "unit": "v",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C35": {
+    "description": "tab:scaling -- ecart-type spatial de v, 25x25",
+    "csv": "p20_scaling_entropy_bias.csv",
+    "row_filter": {
+      "size": "25x25",
+      "estimator": "v_spatial_std"
+    },
+    "colonne": "mean",
+    "expected": 0.502594,
+    "tolerance": 0.02,
+    "unit": "v",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-26 (avis Qwen A2). Produit par experiments/p20_scaling_entropy_bias.py, protocole exact de verify_table1_preprint.py (h_plugin y reproduit C01-C03). Tirage des sous-echantillons a graine fixe (20261126) : deterministe."
+  },
+  "C36": {
+    "description": "sec:traj_minimality -- C_LZ du bruit blanc gaussien a T=300 (borne basse 2.70)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "iid_gaussian"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.69993,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C37": {
+    "description": "sec:traj_minimality -- C_LZ du bruit blanc uniforme a T=300 (borne haute 2.88)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "iid_uniform"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.878907,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C38": {
+    "description": "sec:traj_minimality -- C_LZ d'une sinusoide pure a T=300",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "sine_10"
+    },
+    "colonne": "lz_mean",
+    "expected": 1.830117,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C39": {
+    "description": "sec:traj_minimality -- C_LZ d'une marche aleatoire a T=300",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "300",
+      "signal": "random_walk"
+    },
+    "colonne": "lz_mean",
+    "expected": 1.223214,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C40": {
+    "description": "fig:phase_space + sec:traj_minimality -- C_LZ d'une sinusoide pure sur la queue (T=75)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "75",
+      "signal": "sine_10"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.366702,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C41": {
+    "description": "fig:phase_space -- C_LZ du bruit blanc gaussien a T=75 (borne basse 2.67)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "75",
+      "signal": "iid_gaussian"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.669755,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C42": {
+    "description": "fig:phase_space -- C_LZ du bruit blanc uniforme a T=75 (borne haute 2.83)",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "75",
+      "signal": "iid_uniform"
+    },
+    "colonne": "lz_mean",
+    "expected": 2.826223,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C43": {
+    "description": "fig:lz_regime -- C_LZ d'une sinusoide pure a T=500",
+    "csv": "p21_lz_calibration.csv",
+    "row_filter": {
+      "T": "500",
+      "signal": "sine_10"
+    },
+    "colonne": "lz_mean",
+    "expected": 1.579197,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3, audit I6). Produit par experiments/p21_lz_calibration.py, qui applique calculate_temporal_lz_complexity TELLE QUELLE a des signaux de reference (graines 0-9) : deterministe."
+  },
+  "C44": {
+    "description": "fig:phase_space -- C_LZ (queue, T=75) de FROZEN_U force",
+    "csv": "ablation_coordination_summary.csv",
+    "row_filter": {
+      "regime": "FORCED",
+      "ablation": "FROZEN_U"
+    },
+    "colonne": "lz_tail_mean",
+    "expected": 1.984252,
+    "tolerance": 0.02,
+    "unit": "lz",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A3). La figure trace lz_tail (phase_space_coordination.py:65), pas lz_full : la valeur de FROZEN_U y est 1.98, pas le 1.60 de tab:ablations."
+  },
+  "C45": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- doute moyen, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "u_mean",
+    "expected": 0.184693,
+    "tolerance": 0.02,
+    "unit": "u_mean",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C46": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- doute moyen, m=8 (sature)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "u_mean",
+    "expected": 0.999962,
+    "tolerance": 0.02,
+    "unit": "u_mean",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C47": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- amplitude temporelle de v par noeud, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "amp_t",
+    "expected": 0.150517,
+    "tolerance": 0.02,
+    "unit": "amp_t",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C48": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- amplitude temporelle de v par noeud, m=8 (trempe ~x5)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "amp_t",
+    "expected": 0.039321,
+    "tolerance": 0.02,
+    "unit": "amp_t",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C49": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- bins occupes sur 100, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "bins_occ",
+    "expected": 13.806667,
+    "tolerance": 0.2,
+    "unit": "bins_occ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C50": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- bins occupes sur 100, m=8 (amas)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "bins_occ",
+    "expected": 7.922667,
+    "tolerance": 0.2,
+    "unit": "bins_occ",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C51": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- part des noeuds dans les 3 bins les plus peuples, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "top3_share",
+    "expected": 0.569733,
+    "tolerance": 0.02,
+    "unit": "top3_share",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C52": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- idem, m=8",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "top3_share",
+    "expected": 0.719307,
+    "tolerance": 0.02,
+    "unit": "top3_share",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C53": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- ecart interquartile spatial de v, m=1",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "1"
+    },
+    "colonne": "iqr_x",
+    "expected": 0.154533,
+    "tolerance": 0.02,
+    "unit": "iqr_x",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C54": {
+    "description": "sec:topo_regimes (nature de la dead zone) -- ecart interquartile spatial de v, m=8 (non reduit)",
+    "csv": "p22_dead_zone_nature.csv",
+    "row_filter": {
+      "rewire": "default",
+      "m": "8"
+    },
+    "colonne": "iqr_x",
+    "expected": 0.513058,
+    "tolerance": 0.02,
+    "unit": "iqr_x",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A4). Produit par experiments/p22_dead_zone_nature.py, protocole exact de tab:ba_m_sweep (memes graphes et graines, recablage par defaut) : deterministe."
+  },
+  "C55": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, m=5, point A (eta=0.1)",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "5",
+      "point": "A"
+    },
+    "colonne": "H_mean",
+    "expected": 1.407043,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C56": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, m=5, point B (eta=0.5)",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "5",
+      "point": "B"
+    },
+    "colonne": "H_mean",
+    "expected": 4.359812,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C57": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, m=5, point C (eta=0.5, sigma_C=0.1)",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "5",
+      "point": "C"
+    },
+    "colonne": "H_mean",
+    "expected": 4.404514,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C58": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, graphe peu dense m=2, point A",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "2",
+      "point": "A"
+    },
+    "colonne": "H_mean",
+    "expected": 1.681722,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C59": {
+    "description": "sec:spice_validation -- jumeau numerique du circuit SPICE, graphe peu dense m=2, point B",
+    "csv": "p23_spice_digital_twin.csv",
+    "row_filter": {
+      "m": "2",
+      "point": "B"
+    },
+    "colonne": "H_mean",
+    "expected": 4.765134,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-27 (avis Qwen A6/A7). Produit par experiments/p23_spice_digital_twin.py (memes equations, graphe, conditions initiales et metrique que les netlists ; bruit gaussien numerique de meme statistique que trnoise ; 50 graines, deterministe). Fidelite recoupee par 20 runs ngspice : figures/p23_spice_crosscheck.csv."
+  },
+  "C60": {
+    "description": "sec:limitations (Numerical integration) -- max sur 4 conditions BA de |H_cog Euler - H_cog RK4| (moyenne sur 5 graines), meme pas dt=0.05",
+    "csv": "rk4_vs_euler_agg.csv",
+    "row_filter": {
+      "label": "max"
+    },
+    "colonne": "delta_h_cog",
+    "expected": 0.005326,
+    "tolerance": 0.0005,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B3). Produit par experiments/scratch/rk4_vs_euler.py (replique RK4 ecrite a la main : sans hysteresis, bruit a l'echelle d'avant le 01/05 -- le texte le dit). Le preprint publiait la borne '< 0.006', affichee a l'ecran et verrouillee par rien ; remplacee par la mesure 0.005."
+  },
+  "C61": {
+    "description": "sec:comp_analysis (roles du bruit et des heretiques) -- heretiques SEULS (bruit coupe), I=0.5 : H_stable, grille 10x10 cold start",
+    "csv": "p25_noise_heretic_roles.csv",
+    "row_filter": {
+      "I_stimulus": "0.5",
+      "heretic_ratio": "0.15",
+      "sigma_v": "0.0"
+    },
+    "colonne": "H_mean",
+    "expected": 3.923602,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
+  },
+  "C62": {
+    "description": "sec:comp_analysis (roles du bruit et des heretiques) -- heretiques SEULS (bruit coupe), I=0.5 : synchronie de paires, grille 10x10 cold start",
+    "csv": "p25_noise_heretic_roles.csv",
+    "row_filter": {
+      "I_stimulus": "0.5",
+      "heretic_ratio": "0.15",
+      "sigma_v": "0.0"
+    },
+    "colonne": "sync_mean",
+    "expected": 0.113544,
+    "tolerance": 0.01,
+    "unit": "pearson",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
+  },
+  "C63": {
+    "description": "sec:comp_analysis (roles du bruit et des heretiques) -- bruit SEUL (sans heretiques), I=0.5 : synchronie de paires, grille 10x10 cold start",
+    "csv": "p25_noise_heretic_roles.csv",
+    "row_filter": {
+      "I_stimulus": "0.5",
+      "heretic_ratio": "0.0",
+      "sigma_v": "0.05"
+    },
+    "colonne": "sync_mean",
+    "expected": 0.665758,
+    "tolerance": 0.01,
+    "unit": "pearson",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
+  },
+  "C64": {
+    "description": "sec:methods + sec:comp_analysis Numerical Stability (convergence en dt) -- H_stable grille 10x10, protocole Table 1, dt=0.01 a temps simule fixe",
+    "csv": "p27_dt_convergence_table1.csv",
+    "row_filter": {"dt": "0.01"},
+    "colonne": "H_mean",
+    "expected": 4.087079,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C65": {
+    "description": "sec:comp_analysis Numerical Stability (recablage compte en pas) -- H_cont BA m=3 recablage ACTIF, dt=0.01",
+    "csv": "p27_dt_rewiring_ba.csv",
+    "row_filter": {"rewire_threshold": "0.8", "dt": "0.01"},
+    "colonne": "H_cont_mean",
+    "expected": 3.779323,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C66": {
+    "description": "sec:comp_analysis Numerical Stability (recablage compte en pas) -- H_cont BA m=3 recablage ACTIF, dt=0.05",
+    "csv": "p27_dt_rewiring_ba.csv",
+    "row_filter": {"rewire_threshold": "0.8", "dt": "0.05"},
+    "colonne": "H_cont_mean",
+    "expected": 4.043627,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C67": {
+    "description": "sec:comp_analysis Numerical Stability (recablage compte en pas) -- H_cont BA m=3 recablage COUPE, dt=0.01 (identique a dt=0.05 : 4.1677)",
+    "csv": "p27_dt_rewiring_ba.csv",
+    "row_filter": {"rewire_threshold": "999.0", "dt": "0.01"},
+    "colonne": "H_cont_mean",
+    "expected": 4.166764,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
   }
 }

@@ -1,5 +1,5 @@
 # PROJECT STATUS — Mem4ristor V6.0.0 (preprint reformulé, non soumis)
-**Dernière mise à jour : 2026-07-31 (Claude Code/Opus 5 — collisions d'étiquettes tranchées, `tex_guardian` bloquant, synchronie de Table 1 réalignée sur le protocole publié : voir §3)**
+**Dernière mise à jour : 2026-11-11 (Claude Fable 5.2 — audit : le cœur recâblait le graphe, voir §0-audit) · auparavant 2026-10-19 (Gemini 4 Argon — Chantiers 1 & 2 clos : 22/22 claims rejouables au bit près, guides alignés V6.0.0, figures [A]/[B] du Compendium sorties de scratch et rejouées, feuille de route §0quater inscrite)**
 **Auteur : Julien Chauvin (Barman / Orchestrateur) & Antigravity (Orchestrateur 2026)**
 **Contexte : Café Virtuel — Laboratoire d'Émergence Cognitive**
 
@@ -16,6 +16,32 @@
 
 ---
 
+## 0-audit. AUDIT DU 11 NOVEMBRE 2026 (Claude Fable 5.2) — le cœur recâblait le graphe
+
+> **À lire avant toute expérience sur graphe explicite.** Rapport, scripts et CSV :
+> `experiments/fable_audit_20261111/` (`RAPPORT.md`). Cœur non touché.
+
+- 🔴 **`Mem4Network.step()` recâble le graphe par défaut** (`rewire_threshold=0.8`, échanges
+  préservant les degrés). Aucun script versionné ne le coupait. Mesuré : **76-93 % des arêtes
+  changées** par run ; ~11 300 échanges dans le bras FULL de l'ablation centrale, 0 dans FROZEN_U.
+  **Une expérience qui prétend tester une topologie doit passer `rewire_threshold=999.0`.**
+- 🟢 **Le résultat central tient sans recâblage** : synchronie FULL 0,025 vs FROZEN_U 0,658
+  (BA m=3, d = 8,35, séparation complète). Le 0,007 publié est celui du système recâblé.
+- 🟢 **λ₂ reste écarté, par une preuve refaite sur graphes figés** (30 graines par cellule) :
+  k=6 → 0 % mort ; k=10 → 97-100 % ; k=8 → 7 % à 73 % selon le câblage ; anneau k=8 → 3 %,
+  53 %, 97 % à N = 100, 200, 400 pendant que λ₂ s'effondre. `preprint.tex` corrigé (4 lignes).
+- ⚠️ **Non corrigé** : le seuil `k_harm ≈ 6` est celui du système recâblé (figé, k=6 vit) ;
+  l'ablation centrale et la section modèle ne mentionnent pas le recâblage ; la régression à
+  70 réseaux n'est pas rejouée en figé.
+- ⚫ **Testé et non trouvé** : une capacité plus large en portant le doute sur les liens plutôt
+  que sur les nœuds (E1, 2 760 runs). Le cœur échoue à la tâche ; la variante sur les liens
+  répare l'échec sans battre un couplage fixe bien réglé.
+- 🔴 **État git** : branche `audit/fable-2026-11-11`, par-dessus `fix/ngspice-locator-silencieux`.
+  **Poussée sur GitHub le 11/11** (`origin/audit/fable-2026-11-11`, décision de Julien) et
+  **non fusionnée dans `main`**. `origin/main` a reçu entre-temps un correctif de README
+  (PR #13, 04/11) : la branche est en avance de 8 et en retard de 2. `main` local porte un
+  commit du 02/10 jamais poussé ; `audit/hygiene-2026-10-03` n'existe qu'en local.
+
 ## 0bis. SESSION DU 3-4 SEPTEMBRE 2026 — ce qui a changé pour un lecteur extérieur
 
 > **Rien de scientifique n'a bougé. Tout ce qui a bougé concerne ce qu'un tiers peut
@@ -25,14 +51,15 @@
    **intégration continue publique** (`.github/workflows/guardian.yml`, vert au premier run).
    Avant le 03/09, personne qui clonait ne pouvait vérifier un seul des 22 claims.
 2. ✅ **Campagne de rejeu depuis un clone GitHub neuf** (bibliothèques plus récentes que les
-   locales : numpy 2.5.2, pandas 3.0.5) : **20 des 22 claims se rejouent, écart relatif
-   `0.000e+00`**. Ce qui ne se rejoue pas est nommé au §0ter.
+   locales : numpy 2.5.2, pandas 3.0.5) : **20 des 22 claims se rejouaient au 04/09, et 22 des 22
+   se rejouent depuis le 19/10/2026 (écart relatif `0.000e+00`)**. Ce qui bloquait au 04/09 et sa
+   résolution sont détaillés au §0ter.
 3. ✅ **Deux précédents ajoutés au preprint** après recherche bibliographique : Zanette &
    Mikhailov (Physica D 194:203-218, 2004) — le plus proche du principe, dont la différence est
    que leurs variables internes sont *autonomes* quand `u` est *rétroactif* — et Hong &
    Strogatz (PRL 106:054102, 2011). PDF recompilé : **28 pages**.
 4. ✅ **Compendium réécrit** (`docs/compendium/COMPENDIUM.md`, désormais la source) : la
-   colonne B y est versée, l'énergie recadrée, les deux figures non rejouables signalées.
+   colonne B y est versée, l'énergie recadrée, et les deux figures `[3]`/`[4]` sorties de `scratch/` et rejouées le 19/10.
    ⚠️ `COMPENDIUM.tex` **n'est pas encore son rendu** et porte un avertissement de péremption.
 5. ✅ **Le « push intermittent » n'existait pas.** Deux helpers d'identifiants empilés, GCM
    appelé en premier, qui attend une **fenêtre graphique** quand personne n'est devant l'écran.
@@ -42,29 +69,40 @@
    silence. Le code est sur GitHub ; ce qui n'est **nulle part ailleurs** que sur le disque de
    l'auteur, c'est `.brain`, les contextes, les témoignages et le Café.
 
-**Mesuré le 04/09/2026** : Guardian **22/22**, Tex Guardian **15/15 ancres · 0 valeur morte ·
-14/14 sources · N4 13/13**, tests **153 collectés, 0 échec** (151 + 2 xfail), dépôt **synchro**.
+**Mesuré le 19/10/2026** : Guardian **22/22** (22/22 rejouables depuis un clone neuf), Tex Guardian **15/15 ancres · 0 valeur morte ·
+14/14 sources · N4 13/13** (étendue aux guides `REPRODUCE_RESULTS.md`, `REPRODUCE_IN_5_MINUTES.md`, `CONTEXT.md`), tests **169 collectés, 0 échec** (167 + 2 xfail), dépôt **synchro**.
 
-## 0ter. CE QU'UN TIERS NE PEUT PAS REJOUER, nommément
+## 0ter. CE QU'UN TIERS NE POUVAIT PAS REJOUER AU 04/09 (ET RÉSOLUTION DU 19/10/2026)
 
-- 🔴 **`C05`** (la frontière λ₂ = 2,31, citée dans l'abstract) : son producteur s'arrête sur
-  un `FileNotFoundError` — il lit `figures/p2_stochastic_resonance_topology.csv`, **non
-  versionné**, dont le producteur l'est. Rien n'indique qu'il faut lancer un autre script
-  d'abord. *Ce que ça révèle du garde-fou : `N4` vérifie qu'un producteur existe et est
-  versionné, pas que ses propres ENTRÉES existent.*
-- ⚠️ **`C12`** : `v6_binder_cumulant_u4.py` tourne (26 min) mais rend une grille différente du
-  CSV publié (4 bins / 9 simulations). Reste à établir si les valeurs coïncident sur les bins
-  communs.
-- ⚠️ **`C19`/`C22`** : reproduits **exactement**, mais seulement avec `--nseeds 5` — paramètre
-  d'exécution documenté nulle part. Sans lui : 300 lignes au lieu des 120 publiées.
-- ⚠️ **`run_heroic_800.py` / `run_heroic_1600.py`** : calculent **40 minutes** puis perdent tout
-  à l'écriture (`'../figures'`, relatif au répertoire courant, alors qu'ils utilisent
-  correctement `__file__` pour leurs imports). Même défaut que le `parent.parent` corrigé le
-  31/07 ; il en restait deux.
-- ⚠️ **Les deux figures `[3]` et `[4]`** du compendium (LZ par nœud, chimères) : scripts et CSV
-  présents dans `scratch/`, **gitignorés**. Le chiffre de [3] est retrouvé (**r = −0,7156**)
-  mais **sa description publiée est fausse** : N = 100 nœuds et 5 graines, pas « N = 400 », et
-  uniquement sous `I_stim = 0,3` (à 0, r = −0,63).
+- ✅ **`C05` [RÉSOLU le 19/10/2026]** (la frontière λ₂ = 2,31, citée dans l'abstract) : son producteur s'arrêtait sur
+  un `FileNotFoundError` — il lisait `figures/p2_stochastic_resonance_topology.csv`, déplacé dans `figures/scratch/` le 13/07 (`2e1b8f2`) sans y avoir été ramené le 14/07 (`4f053b6`). `figures/p2_stochastic_resonance_topology.csv` est restauré dans `figures/` et `experiments/lambda2_crit_regression.py` gère désormais l'absence éventuelle de la source tertiaire sans bloquer le calcul primaire EBC (`C05`, `2.314928170150475`).
+- ✅ **`C12` [RÉSOLU le 19/10/2026]** : le CSV publié (`figures/v6_binder_cumulant_U4.csv`, 4 bins / 9 observations issues de 15 simulations) avait été produit avec le mode `--dry-run` (`N=[100]`, 3 graines, 500 pas, `min_group_size=2`), tandis que l'exécution sans argument lançait la grille lourde de 1 800 simulations (26 min). Le mode rapide reproduisant `C12` au bit près (en 6,5 s, avec tri déterministe post-multiprocessus) est désormais le comportement par défaut de `experiments/v6_binder_cumulant_u4.py` (la grille lourde reste accessible via `--full-campaign`).
+- ✅ **`C19`/`C22` [RÉSOLU le 19/10/2026]** : reproduits **exactement** ; le défaut de `--nseeds` dans `experiments/fss_lz_sweep.py` a été aligné sur `5` (au lieu de `10`), de sorte qu'une exécution sans argument reproduit directement les 120 lignes publiées.
+- ✅ **`run_heroic_800.py` / `run_heroic_1600.py` [RÉSOLU le 19/10/2026]** : les chemins d'écriture `'../figures'` (relatifs au répertoire courant) ont été remplacés par des chemins résolus via `os.path.dirname(__file__)`.
+- ✅ **Les deux figures `[3]` et `[4]` du compendium (`lz_per_node.py`, `reviewer2_chimera_comparison.py`) [RÉSOLU le 19/10/2026]** :
+  - **Figure `[4]` / `[B]` (`experiments/reviewer2_chimera_comparison.py`, `figures/reviewer2_chimera_comparison.csv`)** : sortie de `scratch/`, chemins corrigés via `__file__`, et rejouée en 11,2 s — reproduit **au bit près (`0.000e+00`)** `R = 0,141` (`0.141328`) vs `R = 0,766` (`0.765621`, Abrams-Strogatz 2004).
+  - **Figure `[3]` / `[A]` (`experiments/lz_per_node.py`, `figures/lz_per_node.csv`, `figures/lz_per_node_summary.csv`)** : sortie de `scratch/` et rejouée en 29,5 s. **L'énigme de l'horodatage du 1er mai est tranchée** : le commit `6ae10b4` (29/04/2026) et la colonne `degree` de l'ancien CSV (`[17, 22, 14]` au lieu de `[19, 21, 18]` pour `make_ba(100, 3, 0)`) prouvent que le CSV historique (`r = −0,7156`) datait d'**avant** le commit `818cf67` (01/05/2026), lorsque `_doubt_driven_rewire()` modifiait les degrés en place dans `FULL` et que le bruit était 4,47× plus faible. Sur le moteur V6.0.0 actuel (swap préservant les degrés + bruit Euler-Maruyama), la séparation `FULL < FROZEN_U` par nœud sous forçage (`I=0,3`) est massive (`1,110 ± 0,136` vs `1,648 ± 0,183` sur BA `m=3`, `p = 3,05e-281`) et la corrélation négative degré–LZ dans `FULL` survit mais avec une amplitude réduite (`lz_full` : `r = −0,152, p = 6,34e-4` sur BA `m=5, I=0,3` et `r = −0,118, p = 8,28e-3` sur BA `m=3, I=0,0` ; régime stationnaire `lz_tail` : `r = −0,221, p = 6,15e-7` sur BA `m=3, I=0,3` et `r = −0,324, p = 1,08e-13` sur BA `m=5, I=0,0`), contre une corrélation nulle en `FROZEN_U` (`|r| ≤ 0,043, p ≥ 0,33`).
+
+## 0quater. FEUILLE DE ROUTE POUR LES PROCHAINES SESSIONS (inscrite le 19/10/2026)
+
+> Après les Chantiers 1 (`054e873`) et 2 (`992fc30`) du 19/10/2026, voici par ordre de priorité
+> le travail restant à accomplir lors des prochaines sessions :
+
+1. **Chantier 3 — Compendium LaTeX, dettes mineures du Preprint & Release V6.0.0** :
+   - **Synchroniser `docs/compendium/COMPENDIUM.tex` sur `docs/compendium/COMPENDIUM.md`** : retirer le bandeau de péremption, reporter le nouveau texte et les nouvelles tables V6.0.0 (dont les résultats rejoués de `[A]` `lz_per_node.py` et `[B]` `reviewer2_chimera_comparison.py`), et recompiler `COMPENDIUM.pdf`.
+   - **Clore les dettes ouvertes de `tools/tex_anchors.json`** :
+     - Clarifier dans `docs/papers/preprint/preprint.tex` (Table `tab:ablation_summary` vs texte p.16) la distinction entre les deux harnais d'ablation de la coordination (`experiments/ablation_coordination.py` : 3 000 pas, seeds 0–9 → `0,002` à `0,697` vs `experiments/p2_sigma_social_ablation.py` : 5 000 pas, seeds canoniques → `0,007` à `0,658`).
+     - Retrouver ou régénérer le script/CSV de `tab:adaptive_D_sweep` (Table 5 de `preprint.tex`, listée dans `non_ancres_connus` de `tools/tex_anchors.json`) afin de l'ancrer dans `tex_guardian.py`.
+     - Ajouter une note sur le bin `m=6` adaptatif (`count = 1`) dans la légende de `tab:lz_regime`.
+   - **Fusionner la branche et préparer le dépôt Zenodo V6.0.0** : fusionner `fix/ngspice-locator-silencieux` dans `main`, pousser sur GitHub, et préparer l'archive V6.0.0 pour Zenodo (qui sert encore la V4.0.0 `10.5281/zenodo.19986042` au cadrage spectral réfuté), puis mettre à jour `CITATION.cff`.
+
+2. **Chantier 4 — Sauvegarde automatique & Infrastructure locale** :
+   - **Réparer la tâche planifiée de sauvegarde automatique (6 h)** (cf. §0bis point 6, cassée depuis le rangement du 14/07/2026) afin de sécuriser hors du disque unique les dossiers non poussés sur GitHub (`.brain`, contextes, témoignages, archives Café).
+
+3. **Chantier 5 — Pistes scientifiques ouvertes (Théorie & Expérience)** :
+   - **Dérivation analytique du seuil de degré harmonique $k_{\text{harm}} \approx 6$** : formaliser par champ moyen le rapport signal-sur-bruit de la variance hérétique ($\sigma_{\text{social}} \propto 1/\sqrt{k}$) face au seuil de bascule $u = 0,5$ pour transformer le constat empirique en théorème analytique dans le preprint.
+   - **Modélisation du couplage électrique spintronique (Romera et al., *Nature* 2018)** : tester dans `docs/hardware/SPINTRONIC_PATHWAY.md` la géométrie de verrouillage en phase vs anti-phase sur le canal électrique (où l'inversion de signe de couplage est nativement réalisable, contrairement au couplage dipolaire fixe).
+   - **Exploration du doute complexe `P10` ($u_c = u_r + i\,u_m$)** : évaluer le mode opt-in `use_complex_doubt=True` (déjà implémenté dans `src/mem4ristor/dynamics.py` et testé dans `tests/test_complex_doubt_p10.py`) sur des tâches trompeuses non stationnaires à échelles de temps multiples.
 
 ---
 
@@ -431,15 +469,12 @@ de bruit fort) et `::test_euler_drift_torture` (instabilité numérique à dt > 
 
 ### Compte réel de la suite
 
-**151 passed + 2 xfail = 153 collectés**, mesuré le 2026-08-05 :
-`python -m pytest --tb=no -q --ignore=tests/results` (l'option `--ignore` est obligatoire :
-`tests/results` contient des dumps UTF-16 qui cassent la collecte).
+**167 passed + 2 xfail = 169 collectés**, mesuré le 2026-10-19 :
+`python -m pytest` (`pytest.ini` configure `testpaths = tests` et ignore `tests/results` par défaut).
 
-> ⚠️ **Lire le total, pas seulement le premier nombre.** La formulation « 153 (+2 xfail) »,
-> employée ailleurs, se lit à tort comme 155 : les 2 xfail sont **dans** les 153. L'écart avec
-> le 130 du 26/07 vient des 12 tests de `test_version_consistency.py` (02/08) et des ajouts
-> antérieurs. Ce chiffre est daté parce qu'il se périme à chaque test ajouté — un audit externe
-> l'a d'ailleurs relevé le 05/08, à raison.
+> ⚠️ **Lire le total, pas seulement le premier nombre.** La formulation « 169 (+2 xfail) »,
+> employée ailleurs, se lit à tort comme 171 : les 2 xfail sont **dans** les 169. L'écart avec
+> le 153 du 05/08 vient des 16 tests de `test_complex_doubt_p10.py`.
 >
 > 🔁 **CE COMPTE VIT À DEUX ENDROITS DE CE FICHIER** : ici et dans l'arborescence du §5
 > (`tests/`). Ils ont divergé le 26/07 (note ci-dessus), et **de nouveau le 05/08** — corrigé
@@ -487,7 +522,7 @@ mem4ristor-v2-main/
 ├── experimental/              # MODULES NON PRODUCTION
 │   └── mem4ristor_king.py     # "Philosopher King"
 │
-├── tests/                     # SUITE DE TESTS (151 passed + 2 xfail = 153, mesuré le 05/08/2026 — voir §4)
+├── tests/                     # SUITE DE TESTS (167 passed + 2 xfail = 169, mesuré le 19/10/2026 — voir §4)
 │
 ├── experiments/               # SCRIPTS D'EXPÉRIENCE (b1_*, b2_*, b4_*, b5_*, p2_*, ...)
 │
@@ -589,6 +624,7 @@ Suivant l'Audit Professionnel ManusAI (2026-05-01), les trois axes V5 ont été 
 
 ### 3. Dynamic Compartmentalization (Sub-Personalities) — ✅ IMPLÉMENTÉ + CLARIFIÉ
 - **Ancien résultat (2026-05-05)**: K=3 full gamma=0.10 → H=4.18 bits (+0.15 vs V4 pur)
+  ⚠️ *(28/11/2026)* le tri des groupes n'était pas stable aux égalités de `u` ; corrigé (`compartment_labels`). `p2_compartments.py` rejoué : **H=4.23 (+0.21)**, 3 graines. Dans `p2_v5_combination.py` (10 graines, 4000 pas), le bras « compartiments seuls » vaut **−0.012** — l'effet isolé des compartiments n'est pas distinguable du bruit.
 - **Résultat FINAL (2026-05-31)**: la compartimentalisation est NEUTRE ou NOCIVE en combinaison avec D(u)+alpha=-4.0.
   Sur BA m>=7 (dead zone): K=3 reduit H de -0.30 bits vs D(u)+alpha=-4.0 seul.
   La separation en sous-groupes n'apporte rien quand la plasticite w est geleed.

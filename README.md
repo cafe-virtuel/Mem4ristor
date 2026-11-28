@@ -1,4 +1,4 @@
-# Mem4ristor V6: Spatiotemporal Chaos & Chimera States
+# Mem4ristor V6: Doubt-Modulated Coupling Against Synchrony in FitzHugh–Nagumo Networks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
@@ -6,7 +6,7 @@
 [![Tests](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/test.yml/badge.svg)](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/test.yml)
 [![Preprint Guardian](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/guardian.yml/badge.svg)](https://github.com/cafe-virtuel/Mem4ristor/actions/workflows/guardian.yml)
 
-**Mem4ristor V6** is a computational implementation of extended FitzHugh-Nagumo dynamics designed to investigate emergent critical states in neuromorphic networks. The model uses "Constitutional Doubt" ($u$) and "Structural Heretics" to maintain phase diversity in scale-free networks, generating robust Chimera states without requiring stochastic noise.
+**Mem4ristor V6** is a computational implementation of extended FitzHugh-Nagumo dynamics designed to investigate emergent critical states in neuromorphic networks. The model uses "Constitutional Doubt" ($u$) and "Structural Heretics" to keep networks out of synchrony: doubt drives the coupling into a regime where synchrony does not take hold, without hand-tuning. Weak noise is part of every run (it breaks the symmetry of homogeneous initial conditions). Neither chaos nor chimera states are claimed: no Lyapunov exponent and no local order-parameter map are computed in V6 (corrected 2026-11-27 after an external review).
 
 > **Status**: V6.0.0 — arXiv Ready. See `PROJECT_STATUS.md` for the current state, and
 > [`docs/CLAIMS_REGISTER.md`](docs/CLAIMS_REGISTER.md) for the claim-by-claim register
@@ -26,7 +26,7 @@
 > (`docs/papers/preprint/preprint.tex`) is **neither submitted nor published on Zenodo**.
 
 ---
-:fire: **[CLICK HERE TO REPRODUCE THE CHIMERA STATE IN 5 MINUTES](REPRODUCE_IN_5_MINUTES.md)** :fire:
+:fire: **[CLICK HERE FOR A 5-MINUTE DEMO](REPRODUCE_IN_5_MINUTES.md)** :fire:
 
 ---
 
@@ -36,7 +36,7 @@
 *   **Structural Heretics:** A subset of nodes with inverted stimulus perception. These act as causal structural walls that prevent consensus collapse.
 *   **Levitating Sigmoid Coupling:** Smooth repulsive coupling via $\tanh(\pi(0.5-u)) + \delta$, eliminating the dead zone at $u=0.5$.
 *   **Degree-Normalized Coupling:** Per-node coupling $D/\deg(i)$ prevents hub strangulation on Barabási-Albert networks.
-*   **Robust Chimera States:** Phase-locked macroscopic state coexisting with spatial diversity, validated across homogeneous and random initial conditions.
+*   **Anti-synchronization by coupling regime:** pinning doubt at its low baseline locks the network (synchrony 0.002 → 0.697), pinning it at the level the dynamics reach on their own does not — the effect is the coupling regime doubt sets, reached without hand-tuning.
 *   **Sparse CSR Backend:** Automatic `scipy.sparse` conversion for $N > 1000$, yielding massive memory reductions.
 *   **ART (Adaptive Reset Threshold):** Per-node reset threshold modulated by doubt history, preventing fatigue collapse.
 *   **Metacognitive Plasticity:** Per-node learning rate modulated by local doubt, enabling adaptive memory consolidation.
@@ -60,10 +60,12 @@ pip install -e .
 ```python
 from mem4ristor.core import Mem4Network
 
-# Initialize a lattice network (N=100, 15% Heretics)
+# Initialize a lattice network (N=100, 15% heretics).
+# Initial state is RANDOM here: pass cold_start=True for the paper's Cold Start Protocol.
 net = Mem4Network(size=10, heretic_ratio=0.15, seed=42)
 
-# Run simulation for 1000 steps (Cold Start: no external stimulus)
+# Run 1000 steps with no external stimulus (endogenous regime).
+# NB: at I_stimulus=0 the heretics are INERT -- they invert a stimulus that is zero.
 for step in range(1000):
     net.step(I_stimulus=0.0)
 
@@ -86,7 +88,7 @@ net = Mem4Network(adjacency_matrix=adj, heretic_ratio=0.15,
                   coupling_norm='degree_linear', seed=42)
 
 for step in range(3000):
-    net.step(I_stimulus=0.0)
+    net.step(I_stimulus=0.0)   # endogenous regime: heretics inert here too
 
 print(f"Scale-Free Entropy: {net.calculate_entropy():.4f}")
 # Expected: ~3.18 with this exact snippet (seed=42, BA m=3, 3000 steps, V6.0.0).
@@ -101,10 +103,21 @@ print(f"Scale-Free Entropy: {net.calculate_entropy():.4f}")
 > (claim `C01`, see [`docs/CLAIMS_REGISTER.md`](docs/CLAIMS_REGISTER.md)), checked on every push
 > by [`tools/preprint_guardian.py`](tools/README.md).
 
+> **Heretics need a drive.** A heretic receives the external stimulus with inverted polarity,
+> and nothing else. At `I_stimulus=0`, as in both snippets above, a network with 15% heretics
+> and the same network with its heretic mask erased follow **bit-identical** trajectories.
+> Under drive they are essential: on the paper's protocol (10x10 lattice, `I_stimulus=0.5`,
+> `cold_start=True`, 3000 steps, 10 seeds), pairwise synchrony is `0.036` with heretics and
+> `0.656` with the mask erased (`H_stable` 4.09 vs 3.55 bits). To see the effect, measure
+> synchrony or `H` averaged over a window: the entropy of a single final snapshot can point the
+> wrong way (seed 42: 4.37 with heretics, 4.64 without), because a heretic-free network
+> oscillates in sync and a snapshot lands anywhere in the cycle.
+> Script: [`experiments/p24_heretics_drive.py`](experiments/p24_heretics_drive.py).
+
 ### Running Demos
 
 ```bash
-# Chimera demo
+# Visual demo (phase dispersion, heretics, graph)
 python experiments/demo_chimera.py
 # Produces demo_chimera_output.png
 
@@ -214,7 +227,9 @@ material remains in `experiments/scratch/` and is *not* part of the repository.
 | `experiments/p2_nonlocal_coupling.py` | `p2_nonlocal_coupling.*` | Non-local coupling by doubt similarity |
 
 **SPICE validation** (Paper B) — these require **ngspice** on the `PATH`, which
-`requirements.txt` cannot install; without it, claim `C11` cannot be replayed:
+`requirements.txt` cannot install; without it, claim `C11` cannot be replayed.
+The SPICE netlists pin doubt at baseline and apply no stimulus: they validate the FHN
+core only (see `experiments/p23_spice_digital_twin.py`, which needs no ngspice):
 
 | Script | Description |
 |---|---|
@@ -238,7 +253,7 @@ material remains in `experiments/scratch/` and is *not* part of the repository.
 | File | Description |
 |---|---|
 | `papers/preprint/preprint.tex` / `.pdf` | **Paper 1** — "Sustained Attractor Diversity in Doubt-Modulated FHN Networks" (28 pages, V6.0.0) |
-| `papers/paper_B/paper_B.tex` / `.pdf` | **Paper B** — SPICE validation + topological dead zone (hardware bridge) |
+| `papers/paper_B/paper_B.tex` / `.pdf` | **Paper B** — ⚠️ superseded: central claim refuted by `experiments/p23_spice_digital_twin.py`; kept as history, do not circulate as is |
 | `papers/paper_2/paper_2.tex` / `.pdf` | **Paper 2** — Draft on doubt variable as anti-synchronization filter |
 | `limitations.md` | ⚠️ **Superseded** — kept for history. Use `CLAIMS_REGISTER.md` and `BILAN_FORCES_FAIBLESSES.md` |
 | `academic_history.md` | Full chronological history of the project |

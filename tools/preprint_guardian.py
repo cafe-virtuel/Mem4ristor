@@ -513,7 +513,10 @@ CHANGED_FILES=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null)
 # Declencheur ELARGI le 2026-07-31 : il ne couvrait ni PROJECT_STATUS.md ni docs/*.md,
 # que le scan --docs du tex_guardian surveille pourtant -- ce controle ne tournait donc
 # que par accident. README.md ajoute (10 references mortes trouvees le 31/07).
-if echo "$CHANGED_FILES" | grep -qE "(preprint\\.tex|CLAIMS_REGISTER\\.md|figures/.+\\.csv|experiments/.+\\.py|PROJECT_STATUS\\.md|README\\.md|docs/.+\\.md)"; then
+# 2026-11-28 : tools/*.json ajoute. claims_mapping.json et tex_anchors.json portent les
+# valeurs ATTENDUES et les tolerances : les modifier seuls ne declenchait aucun Guardian,
+# donc un claim pouvait etre deverrouille sans controle (vu en commitant 82e3417).
+if echo "$CHANGED_FILES" | grep -qE "(preprint\\.tex|CLAIMS_REGISTER\\.md|figures/.+\\.csv|experiments/.+\\.py|PROJECT_STATUS\\.md|README\\.md|docs/.+\\.md|tools/.+\\.json)"; then
     echo "[PRE-COMMIT] Preprint Guardian — verification des claims..."
     "$PYTHON_BIN" "$GUARDIAN_SCRIPT" --fast --watch
     RESULT=$?
