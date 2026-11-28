@@ -241,6 +241,26 @@ recorded in `PROJECT_HISTORY.md` are (see the note dated 2026-11-28 there).
 
 - **Status**: GUARDED (warning + `tests/test_D_after_build_warning.py`), behaviour unchanged.
 
+### [LIMIT-08] Topological rewiring counts its cooldown in steps, not in time — DOCUMENTED 2026-11-28
+
+On explicit graphs, `Mem4Network` rewires by default (`rewire_threshold=0.8`) and a node that
+rewired waits `rewire_cooldown=50` **integration steps** before it can rewire again. Everything
+else in the dynamics is written per unit time (`* dt`, noise `* sqrt(dt)`), this rule is not: at
+`dt=0.01` the network can rewire five times more often per unit time than at `dt=0.05`.
+Measured (`experiments/p27_dt_convergence_table1.py`, BA m=3, degree-linear, I=0.3, 5 seeds,
+fixed simulated time 150): H_cont 3.78 (dt=0.01) vs 4.04 (dt=0.05) with rewiring, 4.167 vs
+4.168 with rewiring off. The stencil lattices of Table 1 do not rewire and are dt-converged
+(H_stable 4.09 / 4.05 / 4.09 / 4.10 for dt = 0.01 / 0.02 / 0.05 / 0.10).
+
+- **Consequence**: results obtained with rewiring are specific to `dt = 0.05`; any topological
+  experiment should already pass `rewire_threshold=999.0` (audit of 2026-11-11).
+- **Status**: DOCUMENTED, core unchanged (expressing the cooldown in time units would change
+  every rewired result).
+
+> Note on LIMIT-04 below (2026-11-28): it predates the Euler-Maruyama noise of 1 May and used
+> the pre-22/04 entropy bins; its "std ~0.016" and the preprint sentence built on it (« 20,000
+> steps », « transient ~500 steps ») were replaced by the p27 measurement above.
+
 ---
 
 ## V3.0 Migration Notes

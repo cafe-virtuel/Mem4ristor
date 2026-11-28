@@ -164,12 +164,12 @@ Ne pas réécrire ce que ces fichiers disent déjà — les synthétiser et les 
 | 2 | FROZEN_U surge | 0.007→0.658, séparation complète, Cohen d≈9, 30 graines (pas de ratio : dénominateur ≈ 0) | p2_sigma_social_ablation.png |
 | 3 | LZ par nœud [11] | r=-0.716, p=1.29e-79 (BA m=5) | lz_per_node.png |
 | 4 | ⚫ **RÉFUTÉ** — Phase transition événementielle [13] | rejeu 11/07 : 0/9 configs positives, 9/9 négatives (dH≈−1.0) | event_phase_transition.png |
-| 5 | Chimère vs Abrams-Strogatz | R=0.141 vs R=0.766 | reviewer2_chimera_comparison.png |
+| 5 | Chimère vs Abrams-Strogatz | R=0.141 vs R=0.766 ⚠️ *(annoté 28/11)* « chimère » **non établie** dans V6 (audit A3, commit 34c19f9) | reviewer2_chimera_comparison.png |
 
 ### Tier 2 — Validation forte
 | # | Expérience | Chiffre clé | Script |
 |---|------------|-------------|--------|
-| 6 | Kuramoto R — vrai chimera | R=0.513 FULL vs R=0.211 bruit pur | reviewer2_kuramoto.py |
+| 6 | Kuramoto R — vrai chimera | R=0.513 FULL vs R=0.211 bruit pur ⚠️ *(annoté 28/11)* « vrai chimera » **non établi** (audit A3) | reviewer2_kuramoto.py |
 | 7 | Transfer entropy — causalité u | TE prouvée (hérétiques ↔ info) | reviewer2_transfer_entropy.py |
 | 8 | Cohen U3 = 100% | distributions FROZEN/FULL strictement disjointes | reviewer2_initial_conditions.py |
 | 9 | Bruit Matern [12] | escape dès η=0.1, structure non-discriminante | matern_noise.py |
@@ -178,13 +178,13 @@ Ne pas réécrire ce que ces fichiers disent déjà — les synthétiser et les 
 ### Tier 3 — Robustesse technique
 | # | Expérience | Résultat | Script |
 |---|------------|----------|--------|
-| 11 | Euler dt=0.05 vs RK45 | Max ΔH_cog < 0.006 | reviewer2_stiffness_proof.py |
+| 11 | Euler dt=0.05 vs RK45 | Max ΔH_cog < 0.006 ⚠️ *(annoté 28/11)* `solve_rk45` intègre un **autre modèle** que `step()` (audit B3) ; chiffre publié refait : 0.005 Euler vs réplique, preprint L643 | reviewer2_stiffness_proof.py |
 | 12 | Finite-size scaling N=100→4000 | mode scale_invariant validé | reviewer2_finite_size_scaling.py |
 | 13 | Sigmoid robustesse slope 1→10 | plateau stable H∈[2.8, 3.2] | reviewer2_sigmoid_robustness.py |
-| 14 | Gap spectral N→4000 | Fiedler≈2.86 stable (thermodynamiquement inattaquable) | reviewer2_spectral_gap.py |
+| 14 | Gap spectral N→4000 | Fiedler≈2.86 stable ⚠️ *(annoté 28/11)* le **fait** tient (λ₂ ≈ 2.8–3.0 jusqu'à N=4000, 3 graines, rejoué 28/11) ; « thermodynamiquement inattaquable » **ne tient pas** : λ₂ n'est pas la cause de la frontière (le degré l'est) et la perte d'entropie est un **crossover continu**, pas une transition (preprint, sec:lambda2 et Binder) | reviewer2_spectral_gap.py |
 | 15 | Conditions initiales | H≈3.5 toutes CI | reviewer2_initial_conditions.py |
-| 16 | Exposants critiques | β≈0, R²=-0.002 — transition ABRUPTE (honnête) | reviewer2_critical_exponents.py |
-| 17 | Onde progressive (non) | Max-TLCC=0.410 — chaos spatio-temporel, pas onde | reviewer2_traveling_waves.py |
+| 16 | Exposants critiques | β≈0, R²=-0.002 — transition ABRUPTE (honnête) ⚠️ *(annoté 28/11)* contredit par l'analyse de taille finie du cumulant de Binder : **crossover continu** (preprint) | reviewer2_critical_exponents.py |
+| 17 | Onde progressive (non) | Max-TLCC=0.410 — pas d'onde progressive ⚠️ *(annoté 28/11)* « chaos » **non établi** (audit A3) | reviewer2_traveling_waves.py |
 
 ### Tier 4 — Pont hardware
 | # | Expérience | Résultat | Fichier |

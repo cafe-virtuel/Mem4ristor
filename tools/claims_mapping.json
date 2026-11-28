@@ -808,5 +808,49 @@
     "unit": "pearson",
     "statut": "OK",
     "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
+  },
+  "C64": {
+    "description": "sec:methods + sec:comp_analysis Numerical Stability (convergence en dt) -- H_stable grille 10x10, protocole Table 1, dt=0.01 a temps simule fixe",
+    "csv": "p27_dt_convergence_table1.csv",
+    "row_filter": {"dt": "0.01"},
+    "colonne": "H_mean",
+    "expected": 4.087079,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C65": {
+    "description": "sec:comp_analysis Numerical Stability (recablage compte en pas) -- H_cont BA m=3 recablage ACTIF, dt=0.01",
+    "csv": "p27_dt_rewiring_ba.csv",
+    "row_filter": {"rewire_threshold": "0.8", "dt": "0.01"},
+    "colonne": "H_cont_mean",
+    "expected": 3.779323,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C66": {
+    "description": "sec:comp_analysis Numerical Stability (recablage compte en pas) -- H_cont BA m=3 recablage ACTIF, dt=0.05",
+    "csv": "p27_dt_rewiring_ba.csv",
+    "row_filter": {"rewire_threshold": "0.8", "dt": "0.05"},
+    "colonne": "H_cont_mean",
+    "expected": 4.043627,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C67": {
+    "description": "sec:comp_analysis Numerical Stability (recablage compte en pas) -- H_cont BA m=3 recablage COUPE, dt=0.01 (identique a dt=0.05 : 4.1677)",
+    "csv": "p27_dt_rewiring_ba.csv",
+    "row_filter": {"rewire_threshold": "999.0", "dt": "0.01"},
+    "colonne": "H_cont_mean",
+    "expected": 4.166764,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
   }
 }

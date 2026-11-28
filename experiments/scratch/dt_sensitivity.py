@@ -24,6 +24,11 @@ Métriques :
 
 Usage :
     python experiments/dt_sensitivity.py
+
+/!\\ NOTE 2026-11-28 (B8) : l'archive figures/scratch/dt_sensitivity.csv date du 27/04, AVANT le
+bruit Euler-Maruyama du 1er mai ; elle ne mesure pas le cœur actuel. I_STIM vaut 0.3 dans le code
+(le « I_stim=0.0 » ci-dessus est faux). Le preprint s'appuie desormais sur
+experiments/p27_dt_convergence_table1.py. Voir experiments/scratch/README.md.
 """
 import sys
 import os

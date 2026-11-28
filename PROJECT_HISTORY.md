@@ -171,6 +171,8 @@ Il affirmait que la corrélation symétrique ne prouve pas que les hérétiques 
 Il affirmait que le *Fiedler value* $\lambda_2(L)$ d'un graphe creux tendait vers zéro à l'infini, rendant la métrique caduque.
 *Preuve :* L'expérience `reviewer2_spectral_gap.py` a balayé $N$ de 100 à 4000. Le Fiedler brut reste exceptionnellement stable $\approx 2.86$. Le Reviewer a bluffé en ignorant que les graphes Barabási-Albert ($m=5$) sont des graphes expanseurs. De plus, notre Gap Effectif $\lambda_2(L_{eff})$ se stabilise à $2.97$. La transition topologique est mathématiquement inattaquable à la limite thermodynamique.
 
+> ⚠️ **Note datée 2026-11-28 (restes de l'avis Qwen, B8).** Le *fait* tient : λ₂ d'un BA m=5 reste ≈ 2.8–3.0 jusqu'à N=4000 (rejoué sur 3 graines). La *conclusion* ne tient pas : on a établi depuis que λ₂ n'est **pas la cause** de la frontière (c'est le degré de couplage, sec:lambda2 du preprint, sur graphes figés) et que la perte d'entropie est un **crossover continu**, pas une transition (cumulant de Binder). Rien n'est « inattaquable » ici. Texte d'origine conservé comme trace.
+
 ### 3bis. LIMIT-05 : Entropie maximale (2026-03-21)
 
 > ⚠️ **INVALIDÉ MÉTRIQUEMENT (audit 2026-04-22)** : Toutes les valeurs H ci-dessous ont été mesurées avec les **anciennes bins pré-KIMI (±0.8/1.5)**. Avec les bins actuelles (±0.4/1.2), H_cog = 0 pour toutes les configs aux paramètres défaut. Voir §3octvicies.
