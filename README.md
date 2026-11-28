@@ -60,10 +60,12 @@ pip install -e .
 ```python
 from mem4ristor.core import Mem4Network
 
-# Initialize a lattice network (N=100, 15% Heretics)
+# Initialize a lattice network (N=100, 15% heretics).
+# Initial state is RANDOM here: pass cold_start=True for the paper's Cold Start Protocol.
 net = Mem4Network(size=10, heretic_ratio=0.15, seed=42)
 
-# Run simulation for 1000 steps (Cold Start: no external stimulus)
+# Run 1000 steps with no external stimulus (endogenous regime).
+# NB: at I_stimulus=0 the heretics are INERT -- they invert a stimulus that is zero.
 for step in range(1000):
     net.step(I_stimulus=0.0)
 
@@ -86,7 +88,7 @@ net = Mem4Network(adjacency_matrix=adj, heretic_ratio=0.15,
                   coupling_norm='degree_linear', seed=42)
 
 for step in range(3000):
-    net.step(I_stimulus=0.0)
+    net.step(I_stimulus=0.0)   # endogenous regime: heretics inert here too
 
 print(f"Scale-Free Entropy: {net.calculate_entropy():.4f}")
 # Expected: ~3.18 with this exact snippet (seed=42, BA m=3, 3000 steps, V6.0.0).
@@ -100,6 +102,17 @@ print(f"Scale-Free Entropy: {net.calculate_entropy():.4f}")
 > verification scripts: `H_stable = 4.09 +/- 0.19 bits` over 10 seeds on the 10x10 lattice
 > (claim `C01`, see [`docs/CLAIMS_REGISTER.md`](docs/CLAIMS_REGISTER.md)), checked on every push
 > by [`tools/preprint_guardian.py`](tools/README.md).
+
+> **Heretics need a drive.** A heretic receives the external stimulus with inverted polarity,
+> and nothing else. At `I_stimulus=0`, as in both snippets above, a network with 15% heretics
+> and the same network with its heretic mask erased follow **bit-identical** trajectories.
+> Under drive they are essential: on the paper's protocol (10x10 lattice, `I_stimulus=0.5`,
+> `cold_start=True`, 3000 steps, 10 seeds), pairwise synchrony is `0.036` with heretics and
+> `0.656` with the mask erased (`H_stable` 4.09 vs 3.55 bits). To see the effect, measure
+> synchrony or `H` averaged over a window: the entropy of a single final snapshot can point the
+> wrong way (seed 42: 4.37 with heretics, 4.64 without), because a heretic-free network
+> oscillates in sync and a snapshot lands anywhere in the cycle.
+> Script: [`experiments/p24_heretics_drive.py`](experiments/p24_heretics_drive.py).
 
 ### Running Demos
 
