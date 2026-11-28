@@ -763,5 +763,50 @@
     "unit": "bits",
     "statut": "OK",
     "note": "Ajoute 2026-11-28 (avis Qwen B3). Produit par experiments/scratch/rk4_vs_euler.py (replique RK4 ecrite a la main : sans hysteresis, bruit a l'echelle d'avant le 01/05 -- le texte le dit). Le preprint publiait la borne '< 0.006', affichee a l'ecran et verrouillee par rien ; remplacee par la mesure 0.005."
+  },
+  "C61": {
+    "description": "sec:comp_analysis (roles du bruit et des heretiques) -- heretiques SEULS (bruit coupe), I=0.5 : H_stable, grille 10x10 cold start",
+    "csv": "p25_noise_heretic_roles.csv",
+    "row_filter": {
+      "I_stimulus": "0.5",
+      "heretic_ratio": "0.15",
+      "sigma_v": "0.0"
+    },
+    "colonne": "H_mean",
+    "expected": 3.923602,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
+  },
+  "C62": {
+    "description": "sec:comp_analysis (roles du bruit et des heretiques) -- heretiques SEULS (bruit coupe), I=0.5 : synchronie de paires, grille 10x10 cold start",
+    "csv": "p25_noise_heretic_roles.csv",
+    "row_filter": {
+      "I_stimulus": "0.5",
+      "heretic_ratio": "0.15",
+      "sigma_v": "0.0"
+    },
+    "colonne": "sync_mean",
+    "expected": 0.113544,
+    "tolerance": 0.01,
+    "unit": "pearson",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
+  },
+  "C63": {
+    "description": "sec:comp_analysis (roles du bruit et des heretiques) -- bruit SEUL (sans heretiques), I=0.5 : synchronie de paires, grille 10x10 cold start",
+    "csv": "p25_noise_heretic_roles.csv",
+    "row_filter": {
+      "I_stimulus": "0.5",
+      "heretic_ratio": "0.0",
+      "sigma_v": "0.05"
+    },
+    "colonne": "sync_mean",
+    "expected": 0.665758,
+    "tolerance": 0.01,
+    "unit": "pearson",
+    "statut": "OK",
+    "note": "Ajoute 2026-11-28 (avis Qwen B5). Produit par experiments/p25_noise_heretic_roles.py (protocole de tab:scaling, 10 graines). Remplace l'affirmation 'heretiques + bruit initial (sigma_v=0.1 a t=0) jointly necessary and sufficient' : pas de bruit a t=0 dans le code, et les heretiques suffisent sous stimulus."
   }
 }
