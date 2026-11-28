@@ -115,10 +115,11 @@
     "csv": "p2_v5_combination.csv",
     "row_filter": {"label": "Metacog + Compart. (combi)"},
     "colonne": "H_stable",
-    "expected": 4.525,
+    "expected": 4.533298,
     "tolerance": 0.01,
     "unit": "bits",
-    "statut": "OK"
+    "statut": "OK",
+    "note": "REANCRE le 2026-11-28 : 4.5249 -> 4.5333 apres correction du tri des compartiments (dynamics.compartment_labels, argsort kind='stable'). L'ancien tri n'etait pas stable : aux egalites de u (borne 1.0), le groupe des noeuds egaux dependait de l'algorithme de tri de numpy. Le 16/11 on avait ecrit « a N=100 rien ne bouge » : FAUX, mesure ici sur la grille 10x10 (N=100). Le claim tient : gain total +0.50 bit (etait +0.49), synergie +0.03 (etait -0.005), dans le bruit (ecart-type 0.13). Le bras « Compart. seul » passe de +0.015 a -0.012, lui aussi dans le bruit."
   },
   "C11": {
     "description": "ART soft H_min_post : accord SPICE/Python en valeur absolue",

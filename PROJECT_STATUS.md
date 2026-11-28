@@ -624,6 +624,7 @@ Suivant l'Audit Professionnel ManusAI (2026-05-01), les trois axes V5 ont été 
 
 ### 3. Dynamic Compartmentalization (Sub-Personalities) — ✅ IMPLÉMENTÉ + CLARIFIÉ
 - **Ancien résultat (2026-05-05)**: K=3 full gamma=0.10 → H=4.18 bits (+0.15 vs V4 pur)
+  ⚠️ *(28/11/2026)* le tri des groupes n'était pas stable aux égalités de `u` ; corrigé (`compartment_labels`). `p2_compartments.py` rejoué : **H=4.23 (+0.21)**, 3 graines. Dans `p2_v5_combination.py` (10 graines, 4000 pas), le bras « compartiments seuls » vaut **−0.012** — l'effet isolé des compartiments n'est pas distinguable du bruit.
 - **Résultat FINAL (2026-05-31)**: la compartimentalisation est NEUTRE ou NOCIVE en combinaison avec D(u)+alpha=-4.0.
   Sur BA m>=7 (dead zone): K=3 reduit H de -0.30 bits vs D(u)+alpha=-4.0 seul.
   La separation en sous-groupes n'apporte rien quand la plasticite w est geleed.

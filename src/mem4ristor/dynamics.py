@@ -8,6 +8,24 @@ from mem4ristor.metrics import calculate_cognitive_entropy, calculate_continuous
 # MKL Determinism Fix (v2.9.1)
 os.environ['NUMPY_MKL_CBWR'] = 'COMPATIBLE'
 
+
+def compartment_labels(u: np.ndarray, K: int) -> np.ndarray:
+    """Groupe [0..K-1] de chaque noeud selon son rang de doute (0 = plus certain).
+
+    CORRIGE le 2026-11-28 (trouve le 16/11). L'ancien code, inline dans step(), faisait
+    np.argsort(np.argsort(u)) avec le commentaire « rang ordinal stable » -- faux :
+    l'argsort par defaut (introsort) n'est pas stable. Or u a des egalites PERMANENTES
+    (borne u = 1.0, valeur initiale commune) : quand un bloc d'egalites chevauche une
+    frontiere de groupe, l'affectation des noeuds egaux dependait de l'algorithme de tri
+    (version de numpy, plateforme). Avec kind="stable", a u egal le rang suit l'indice
+    du noeud : comportement DEFINI. Effet mesure : C10 4.5249 -> 4.5333 (p2_v5_combination).
+    Test : tests/test_compartments_stable_ranks.py.
+    """
+    N = len(u)
+    ranks = np.argsort(np.argsort(u, kind="stable"), kind="stable")
+    return np.minimum((ranks * K) // N, K - 1)
+
+
 class Mem4ristorV3:
     """
     Canonical Implementation of Mem4ristor v3.0.0 (with v4 adaptive extensions).
@@ -266,8 +284,7 @@ class Mem4ristorV3:
             mode  = comp.get('mode', 'attraction')
 
             # Rang de chaque noeud selon u (0 = plus certain, N-1 = plus douteux)
-            u_ranks = np.argsort(np.argsort(self.u))          # rang ordinal stable
-            labels  = np.minimum((u_ranks * K) // self.N, K - 1)  # label dans [0..K-1]
+            labels = compartment_labels(self.u, K)                # label dans [0..K-1]
 
             I_comp = np.zeros(self.N)
             for k in range(K):
