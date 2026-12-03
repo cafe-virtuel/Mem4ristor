@@ -41,9 +41,10 @@
   régime non stationnaire ($I=0{,}5 \to 0{,}0 \to 1{,}2$) : `u` vit dans $[0{,}2, 0{,}8]$ (`9–19 %`),
   anti-synchronise sous forçage et **redescend au calme** (`u = 0.49`, `sd = 0.47–0.50` en Phase 2,
   quand le cœur actuel reste bloqué à `0.99`).
-- 🟡 **État actuel mesuré du dépôt (03/12/2026 — post P0+P1 V6.0.1) :**
+- 🟡 **État actuel mesuré du dépôt (03/12/2026 — post P0+P1 V6.0.1 + P2 théorème `λ_max`) :**
   - **Preprint V6.0.1 recompilé (`docs/papers/preprint/preprint.pdf`, 32 pages)** : 9 corrections locales (date, contradictions A1/B5, unités `bits`, nom d'entropie spatiale, Éq. 11 scalaire, complexité rewiring, ART, Annexes A & C, distinction explicite des 2 harnais d'ablation `0.007→0.658` vs `0.002→0.697`) **+** réécriture honnête et alignée sur le code pour Éq. (6)/(10), `k_harm` et la dissection `p28` (`C68`–`C77`).
-  - Preprint Guardian **77/77 OK**, Tex Guardian **76/76 ancres OK · 0 valeur morte · 33/33 sources · N4 32/32**, tests **195 passed + 2 xfailed** (`pytest` exit 0). Ordre de priorité P2–P5 et pistes (`p29`, `p30`, paire différentielle / Gilbert, GNN hétérophiles, multi-LLM) dans `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`.
+  - **P2 — Théorème analytique en $\lambda_{\max}(\tilde{L})$ démontré et généralisé (`docs/THEOREM_LAMBDA_MAX.md`) :** formule fermée Hopf + Euler discret vérifiée à **`0,0009 %`** sur 25 graphes réguliers et hétérogènes (`Star`, `BA`, `ER`, `WS`, `Spearman = -1,0000`) et sur le moteur réel V6 `Mem4Network(degree_linear)` (`14/14` accords exacts de signe, erreur max `4,66e-10` sur $\gamma_{\text{meas}}$) ; figure `figures/p30_lambda_max_theorem.png` et 5 tests unitaires (`tests/test_lambda_max_theorem.py`).
+  - Preprint Guardian **77/77 OK**, Tex Guardian **76/76 ancres OK · 0 valeur morte · 33/33 sources · N4 32/32**, tests **200 passed + 2 xfailed = 202** (`pytest` exit 0). Ordre de priorité P3–P5 et pistes (`p29`, paire différentielle / Gilbert, GNN hétérophiles, multi-LLM) dans `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`.
 
 ---
 
@@ -500,7 +501,7 @@ de bruit fort) et `::test_euler_drift_torture` (instabilité numérique à dt > 
 
 ### Compte réel de la suite
 
-**195 passed + 2 xfail = 197 collectés**, mesuré le 2026-12-03 :
+**200 passed + 2 xfail = 202 collectés**, mesuré le 2026-12-03 :
 `python -m pytest` (`pyproject.toml` configure `testpaths = tests` et ignore `tests/results` par défaut).
 
 > ⚠️ **Lire le total, pas seulement le premier nombre.** La formulation « 197 (+2 xfail) »,
@@ -553,7 +554,7 @@ mem4ristor-v2-main/
 ├── experimental/              # MODULES NON PRODUCTION
 │   └── mem4ristor_king.py     # "Philosopher King"
 │
-├── tests/                     # SUITE DE TESTS (195 passed + 2 xfail = 197, mesuré le 03/12/2026 — voir §4)
+├── tests/                     # SUITE DE TESTS (200 passed + 2 xfail = 202, mesuré le 03/12/2026 — voir §4)
 │
 ├── experiments/               # SCRIPTS D'EXPÉRIENCE (b1_*, b2_*, b4_*, b5_*, p2_*, ...)
 │

@@ -64,7 +64,7 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 | `experiments/` | 69 scripts d'expérience classés par tier (1=finding, 2=validation, 3=robustesse) | [FOLDER_SUMMARY.md](experiments/FOLDER_SUMMARY.md) |
 | `docs/` | preprint.tex (Paper 1), paper_2/, results_compendium/ | [FOLDER_SUMMARY.md](docs/FOLDER_SUMMARY.md) |
 | `figures/` | Outputs CSV + PNG générés par experiments/ | [FOLDER_SUMMARY.md](figures/FOLDER_SUMMARY.md) |
-| `tests/` | 197 tests — exit 0 (195 passed + 2 `xfail` documentés) | — |
+| `tests/` | 202 tests — exit 0 (200 passed + 2 `xfail` documentés) | — |
 | `archives/` | Code historique — ne pas modifier | [FOLDER_SUMMARY.md](archives/FOLDER_SUMMARY.md) |
 
 ---
@@ -79,7 +79,7 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 - **Dernière version déposée sur Zenodo** : **V4.0.0** (2026-05-02, DOI de version
   `10.5281/zenodo.19986042`). **V5 et V6 ne sont pas déposées.**
 - **Branche active** : `main`
-- **Tests** : 197 collectés (195 passed + 2 `xfail` documentés dans `test_adversarial.py`), `pytest` exit 0
+- **Tests** : 202 collectés (200 passed + 2 `xfail` dans `test_adversarial.py`), `pytest` exit 0
 - **Guardians** : **77/77 claims** (`preprint_guardian.py`) · **76/76 ancres** · **0 valeur morte** (`tex_guardian.py`, 33/33 sources, N4 32/32)
 - **DOI** : 10.5281/zenodo.18620596 — *concept DOI*, résout toujours vers la dernière version déposée
 - **GitHub** : https://github.com/cafe-virtuel/Mem4ristor

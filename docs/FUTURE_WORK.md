@@ -1467,17 +1467,9 @@ laisser hors du dépôt reviendrait à la perdre. 🧩
 > Source : `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` + scripts `p28`, `p29`, `p30`
 > (tous vérifiés sur 10 graines, cœur et preprint intacts).
 
-1. **P0 — Hygiène & clôture V6 ✅ prêt :** pousser les 29 commits locaux sur `origin/main` ; mettre à
-   jour `CONTEXT.md` (corriger la définition des hérétiques L11/L20), `PROJECT_STATUS.md`, `tools/README.md`
-   et `.github/workflows/guardian.yml` (67 claims, 195+2 tests) ; ranger `demo_chimera_output.png`.
-2. **P1 — Nettoyage & arbitrage éditorial de `preprint.tex` 🔜 :** corriger les 8 contradictions/erreurs
-   résiduelles (L196, L287 bits vs nats, L350, terminologie "spectral entropy", L618 ART, L384, Annexes A/C,
-   date L30) et trancher l'écart Éq. (6) ↔ `topology.py` démontré par `p28_k_harm_vs_gain_dissection.py`
-   (la *dead zone* provient du gain $k_{\mathrm{harm}}$ et de `dw_learning`, pas d'un échantillonnage en
-   champ moyen ; `0 %` de morts sur BA $m=1\dots 10$ quand `lambda_intrinsic = 0`).
-3. **P2 — Théorème analytique en $\lambda_{\max}(\tilde{L})$ ✅ POC validé (`p30`) :** formaliser la
-   bifurcation d'allumage par répulsion pure en fonction de la bipartitude $\lambda_{\max}(\tilde{L})$
-   (écart max **0,033 %** contre Euler sur 16 graphes $k=4, 6$).
+1. **P0 — Hygiène & clôture V6 ✅ fait (03/12/2026) :** 31 commits poussés sur `origin/main` (`ff9c861`), `CONTEXT.md`/`PROJECT_STATUS.md`/`BILAN`/`tools/README.md`/`.github/workflows/guardian.yml` synchronisés, `demo_chimera_output.png` rangé.
+2. **P1 — Nettoyage & arbitrage éditorial de `preprint.tex` ✅ fait (`8aa805c`, V6.0.1, 32 p.) :** 9 corrections locales + alignement complet de Éq. (6)/(10), §4.5, Discussion, Conclusion et Annexes A/C sur la dissection `p28` (`77/77` claims, `76/76` ancres).
+3. **P2 — Théorème analytique en $\lambda_{\max}(\tilde{L})$ ✅ fait (03/12/2026) :** démonstration formelle (similitude $D^{-1/2} L_{\mathrm{sym}} D^{1/2}$ + Hopf continu + Neimark–Sacker Euler discret fermé) dans `docs/THEOREM_LAMBDA_MAX.md` ; validée par `experiments/p30_lambda_max_theorem.py` à **`0,0009 %`** sur 25 graphes réguliers & hétérogènes (`Star`, `BA`, `ER`, `WS`, `Spearman = -1,0000`) et sur le moteur réel V6 `Mem4Network(degree_linear)` (`14/14` accords exacts de signe, `max|err_gamma| = 4,66e-10`) ; figure `figures/p30_lambda_max_theorem.png` ; 5 tests unitaires dans `tests/test_lambda_max_theorem.py`.
 4. **P3 — Doute homéostatique par co-mouvement (V7) ✅ POC validé (`p29`) :** branche opt-in basée sur la
    corrélation locale de bandes passantes RC sur $v(t)$ — passe **5/5 critères pré-enregistrés** sur
    BA $m=3$ et $m=5$ en régime non stationnaire ($I=0{,}5 \to 0 \to 1{,}2$) sans saturer à $u=1$. À tester

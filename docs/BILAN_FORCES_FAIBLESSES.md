@@ -104,7 +104,7 @@ hypothèse initiale est plus crédible qu'un projet qui n'en trouve jamais.
 > gain $g=2 \to 15$ la reproduit (`0 % → 40 % → 100 %`). Le vrai coupable est la pompe unidirectionnelle
 > `dw_learning` (`lambda_intrinsic = 0.05`) : coupée (`0.0`), BA $m=1\dots 10$ reste à **0,0 % morts**, et
 > l'allumage en couplage répulsif pur obéit au théorème en $\lambda_{\max}(\tilde{L})$ à **0,033 %** près (`p30`).
-> 📁 `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` (`p28`, `p30`) · intégré dans `preprint.tex` **V6.0.1** (03/12/2026) : Éq. (6)/(10), Annexes A/C et §4.5–§7 alignés sur le code sans modifier `src/mem4ristor/`.
+> 📁 `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` (`p28`, `p30`) · intégré dans `preprint.tex` **V6.0.1** (03/12/2026) : Éq. (6)/(10), Annexes A/C et §4.5–§7 alignés sur le code sans modifier `src/mem4ristor/`. Démonstration formelle P2 du théorème en $\lambda_{\max}(\tilde{L})$ sur 25 graphes réguliers+hétérogènes (`max|err| = 0,0009 %`) et 14 graphes V6 réels (`14/14`, `max|err| = 4,66e-10`) dans `docs/THEOREM_LAMBDA_MAX.md`, `experiments/p30_lambda_max_theorem.py` et `tests/test_lambda_max_theorem.py`.
 
 ### 1.4 La prédiction falsifiable — la force la plus sous-estimée du projet
 
