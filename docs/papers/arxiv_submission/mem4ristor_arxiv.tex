@@ -1,0 +1,454 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em}
+
+\geometry{margin=2.0cm}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{Homeostatic Doubt Modulation in Coupled Nonlinear Networks:}\\
+Exact Spectral Ignition Bounds, Transistor-Level Validation,\\
+and Exploratory Applications Beyond Consensus}
+
+\author{
+    \textbf{Julien Chauvin} \\
+    \small{\texttt{contact@cafevirtuel.org}} \quad $\cdot$ \quad
+    \small{Repository: \url{https://github.com/cafe-virtuel/Mem4ristor}}
+}
+
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Coupled nonlinear networks generically synchronize or quench into low-diversity states unless protected by tuned structural heterogeneity. We present and analyze \emph{Mem4ristor}, a FitzHugh--Nagumo (FHN) network architecture in which a per-node scalar state variable---doubt $u_i \in [0, 1]$---smoothly switches the coupling kernel $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$ ($\delta = 0.01$) from attractive ($u_i < 0.5$) to repulsive ($u_i > 0.5$). Combined with a minority fraction $\eta = 0.15$ of \emph{heretic} nodes receiving inverted drive, the V6 baseline sustains trajectory independence on regular lattices ($H_{\mathrm{stable}} = 4.09 \pm 0.19$ bits, pairwise synchrony $\bar{r} = 0.036 \pm 0.023$), with causal ablation on Barab\'asi--Albert (BA, $m=3$) graphs separating low-pinned attraction ($\bar{r} = 0.697$) from self-organized repulsion ($\bar{r} = 0.002$; Cohen's $d = 9.38$ over 30 seeds). Dissecting V6's dense-graph ``dead zone'' shows that collapse is caused not by algebraic connectivity $\lambda_2$, but by an unintended $k_{\mathrm{harm}}$ loop-gain multiplier in mean-preserving Laplacian weights paired with one-sided intrinsic plasticity ($\lambda_{\mathrm{learn}} = 0.05$). Removing this artifact yields: (1)~an exact closed-form discrete-Euler Neimark--Sacker ignition theorem in $\lambda_{\max}(\tilde{L})$ ($\sigma_{\mathrm{Euler}}(0.05) = 0.105522$, onset period $T_{\mathrm{NS}} = 455.76$ steps), verified to $0.0009\%$ max error across 25 regular and heterogeneous graphs ($\mathrm{Spearman} = -1.0000$) and $14/14$ real V6 networks ($\le 4.66\times 10^{-10}$); (2)~an opt-in homeostatic V7 controller pairing gain-decoupled neighborhood averaging ($g = 4.0$) with a scale-invariant causal double-RC bandpass co-movement correlator ($r_{\mathrm{loc},i}$), passing $4/4$ non-stationary tracking gates across four topologies ($-52.4\%$ to $-63.5\%$ quiet dispersion), sustaining $3.47$--$3.78$ bits ($I=0$) and $3.95$--$4.26$ bits ($I=0.5$) across BA $m=1\dots 20$, and breaking the factor-41 sensor-gain barrier on Slavin--Tiberkevich spin-torque nano-oscillators (STNOs) at zero amplifier gain ($d = +5.59$ to $+8.56$ on BA $m=3$); and (3)~transistor-level NGSpice~46 validation demonstrating a 6-BJT \texttt{2N2222} Gilbert cell ($R^2 = 0.99999$, $\mathrm{NRMSE} = 0.08\%$, $367.5\,\mu\text{W}$) and a 16-node 32-BJT circuit with passive RC bandpass filters closely tracking Python V7 ($-69.3\%$ resting dispersion). Fair passive RC controls and exploratory Column-B studies on contextual Stochastic Block Model (cSBM) GNNs and multi-agent debate traps establish precise operational boundaries for when spatial signed co-movement helps and when simpler methods prevail.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Related Work}
+\label{sec:intro}
+
+Synchronization and premature consensus are canonical attractors in coupled oscillators~\cite{pikovsky2001,strogatz2000,acebrn2005}, distributed consensus protocols~\cite{olfati2007,jadbabaie2003}, graph message passing~\cite{bo2021fagcn}, and collective inference~\cite{castellano2009}. Breaking uniform collapse without destabilizing resting quiescence is difficult. Existing mechanisms rely on quenched structural frustration~\cite{odor2024}, non-local chimera coupling~\cite{abrams2004,omelchenko2013,semenova2016,majhi2019}, fixed conformist--contrarian subpopulations~\cite{hong2011}, or Hebbian edge plasticity~\cite{berner2023,provata2026}. In Zanette and Mikhailov~\cite{zanette2004}, internal variables switch interaction signs autonomously on a prescribed cycle; by contrast, \emph{Mem4ristor} closes a \emph{local, per-node feedback loop} in which each unit senses neighborhood tension or co-movement and regulates its scalar doubt $u_i \in [0, 1]$ through $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$.
+
+This manuscript consolidates the dynamical theory, opt-in homeostatic formulation, physical-substrate validation, and exploratory downstream tests of Mem4ristor while maintaining strict evidentiary hygiene. We divide results into \textbf{Column~A} (established dynamical, spectral, physical, and transistor-circuit findings) and \textbf{Column~B} (exploratory graph and multi-agent abstractions with explicitly measured limits):
+\begin{enumerate}
+  \item Exact specification of the V6 engine, component ablations, and causal dissection of the V6 dense-graph boundary (Sections~\ref{sec:v6_model}--\ref{sec:v6_results}).
+  \item A formal, closed-form discrete-Euler ignition theorem in $\lambda_{\max}(\tilde{L})$ solving the repulsive onset condition across arbitrary undirected graphs (Section~\ref{sec:theorem}).
+  \item The isolated opt-in V7 homeostatic architecture (\texttt{src/mem4ristor/v7.py}) decoupling coupling gain from degree and replacing unnormalized $|\mathcal{L}v_i|$ with causal bandpass co-movement $r_{\mathrm{loc},i}$ (Section~\ref{sec:v7}).
+  \item Physical validation across Slavin--Tiberkevich STNO auto-oscillators, fair passive RC controls, and real \texttt{2N2222} BJT hardware circuits in NGSpice~46 (Section~\ref{sec:p4_phys}).
+  \item Exploratory Column-B tests on cSBM heterophilic graph propagation (\texttt{p34}) and anti-sycophancy embedding debates (\texttt{p35}), together with an explicit accounting of negative controls and open falsifiable predictions (Sections~\ref{sec:col_b}--\ref{sec:limitations}).
+\end{enumerate}
+
+% ============================================================================
+\section{V6 Model Specification and Quantitative Metrics}
+\label{sec:v6_model}
+
+Each node $i \in \{1,\dots,N\}$ on an undirected graph with adjacency $A \in \{0,1\}^{N \times N}$ evolves via explicit Euler--Maruyama integration ($\Delta t = 0.05$) of a modified FitzHugh--Nagumo (FHN) system coupled to local doubt $u_i(t) \in [0, 1]$:
+\begin{align}
+\frac{dv_i}{dt} &= v_i - \frac{v_i^3}{v_{\mathrm{div}}} - w_i + I_{\text{ext},i} - \alpha_{\text{self}} \tanh(v_i) + \eta_i(t), \label{eq:dv} \\
+\frac{dw_i}{dt} &= \varepsilon(v_i + a - b w_i) + \lambda_{\text{learn}} \sigma_{\text{loc},i} m_i(t)\,\mathrm{clip}\!\left(1 - \frac{w_i^2}{w_{\text{sat}}^2}, 0, 1\right) - \frac{w_i}{\tau_{\text{plast}}}, \label{eq:dw} \\
+\frac{du_i}{dt} &= \frac{\varepsilon_{u,\text{eff}}(i)}{\tau_u}\bigl(k_u \sigma_{\text{loc},i} + \sigma_{\text{base}} - u_i\bigr), \label{eq:du}
+\end{align}
+with noise $\eta_i$ scaled by $\sqrt{\Delta t}$ and hysteresis Schmitt-trigger mask $m_i(t) \in \{0, 1\}$ switching $0 \to 1$ when $u_i \ge 0.65$ and $1 \to 0$ when $u_i < 0.35$. Table~\ref{tab:v6_params} lists all canonical V6 defaults. A structural fraction $\eta = 0.15$ of \emph{heretic} nodes receive inverted external stimulus polarity:
+\begin{equation}
+I_{\text{ext},i} = s_i I_{\text{stim}} + I_{\text{coup},i}, \qquad s_i = \begin{cases} -1 & \text{if node } i \text{ is heretic}, \\ +1 & \text{otherwise.} \end{cases}
+\end{equation}
+
+Coupling acts through $I_{\text{coup},i} = D_{\text{eff}}\,w(u_i)\,\mathcal{L}^{\text{eff}}_{v,i}$, where $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$ and $D_{\text{eff}} = D/\sqrt{N}$. Crucially, inspecting \texttt{src/mem4ristor/topology.py} reveals that the V6 \texttt{degree\_linear} mode applies mean-preserving node weights $w_i^{\mathrm{deg}} = (1/\deg(i))/\langle 1/\deg\rangle$ to the unnormalized Laplacian $(Lv)_i = \deg(i)(\bar{v}_{\mathcal{N}(i)} - v_i)$, yielding the exact algebraic identity (verified numerically to max absolute difference $\le 3.55\times 10^{-15}$):
+\begin{equation}
+\mathcal{L}^{\text{eff}}_{v,i} = k_{\mathrm{harm}}(\bar{v}_{\mathcal{N}(i)} - v_i), \qquad k_{\mathrm{harm}} = \frac{1}{\langle 1/\deg\rangle}, \qquad \sigma_{\text{loc},i} = |\mathcal{L}^{\text{eff}}_{v,i}|,
+\label{eq:kharm}
+\end{equation}
+together with adaptive relaxation $\varepsilon_{u,\text{eff}}(i) = \varepsilon_u \min(1 + 2\sigma_{\text{loc},i}, 5)$. All primary benchmarks use \emph{Cold Start} initialization ($v_i = w_i = 0$ prior to burn-in), static adjacency unless explicitly testing rewiring, and binning-free trajectory metrics: mean pairwise Pearson correlation $\bar{r}$ of $v(t)$, continuous spatial voltage entropy $H_{\text{stable}}$ (100-bin estimate across post-burn-in snapshots), spatial neighbor mutual information $\mathrm{MI}(d=1)$ in bits ($\log_2$), and relative temporal Lempel--Ziv complexity $C_{\text{LZ}}$ normalized by shuffled surrogate complexity.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Canonical V6 parameter defaults (\texttt{src/mem4ristor/config.yaml}, V6.0.1).}
+\label{tab:v6_params}
+\begin{tabular}{llllll}
+\toprule
+\textbf{Symbol} & \textbf{Value} & \textbf{Role} & \textbf{Symbol} & \textbf{Value} & \textbf{Role} \\
+\midrule
+$a, b$ & $0.7,\ 0.8$ & FHN slow nullcline & $\Delta t$ & $0.05$ & Euler integration step \\
+$\varepsilon$ & $0.08$ & Slow timescale ratio & $D, \delta$ & $0.15,\ 0.01$ & Coupling scale and offset \\
+$v_{\mathrm{div}}$ & $5.0$ & Cubic saturation & $\varepsilon_u, \tau_u$ & $0.02,\ 10.0$ & Doubt integration rate \\
+$\alpha_{\text{self}}$ & $0.15$ & Cubic self-inhibition & $k_u, \sigma_{\text{base}}$ & $1.0,\ 0.05$ & Doubt drive and baseline \\
+$\lambda_{\text{learn}}, w_{\text{sat}}$ & $0.05,\ 2.0$ & Plasticity gain and cap & $\sigma_v, \eta$ & $0.05,\ 0.15$ & Noise and heretic fraction \\
+$\tau_{\text{plast}}$ & $1000$ & Slow decay time & $u_{\text{thr}}$ & $0.65 / 0.35$ & Schmitt hysteresis limits \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Core V6 Diversity, Component Ablations, and Boundary Dissection}
+\label{sec:v6_results}
+
+On $10\times 10$ periodic lattices ($I_{\text{stim}} = 0.5$, 3000 steps, 10 seeds), full V6 maintains trajectory diversity $H_{\text{stable}} = 4.09 \pm 0.19$ bits and $\bar{r} = 0.036 \pm 0.023$, whereas uniform Kuramoto ($K=2$), voter, and linear consensus models lock onto $\bar{r} \approx 1.0$. To prove causality rather than parameter coincidence, Table~\ref{tab:ablations} reports a six-condition ablation on Barab\'asi--Albert (\texttt{BA} $m=3$, $N=100$) networks.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Causal component ablation (\texttt{BA} $m=3$, $N=100$, \texttt{degree\_linear}, $I_{\text{stim}}=0.5$, 10 seeds, 3000-step harness). Static-graph runs (rewiring disabled) yield consistent results: \textsc{Full} $0.014$, \textsc{Frozen Low} $0.697$, \textsc{Frozen High} $0.015$, \textsc{Frozen Profile} $0.016$. On the 5000-step canonical harness, $\bar{r}$ separates from $0.007$ to $0.658$; a 30-seed replication reaches Cohen's $d = 9.38$ with zero overlap.}
+\label{tab:ablations}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Condition} & \textbf{Pairwise Synchrony $\bar{r}$} $\downarrow$ & \textbf{Temporal $C_{\text{LZ}}$} & \textbf{Collapse?} \\
+\midrule
+\textsc{Full Model} & $0.002 \pm 0.009$ & $1.096 \pm 0.022$ & No \\
+\textsc{No Heretics} ($\eta = 0$) & $0.034 \pm 0.023$ & $1.154 \pm 0.026$ & Partial \\
+\textsc{No Levitating Sigmoid} ($\delta=0$) & $0.003 \pm 0.008$ & $1.069 \pm 0.030$ & No \\
+\textsc{Frozen Low} ($u \equiv 0.05$, attractive) & $0.697 \pm 0.085$ & $1.602 \pm 0.005$ & Yes \\
+\textsc{Frozen High} ($u \equiv 0.997$, self-reached) & $0.003 \pm 0.012$ & $1.109 \pm 0.080$ & No \\
+\textsc{Frozen Profile} (per-node $u_i$ of \textsc{Full}) & $-0.001 \pm 0.007$ & $1.113 \pm 0.076$ & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pinning $u$ at its low baseline triggers immediate phase synchronization, whereas pinning $u$ at the self-reached repulsive value preserves desynchronization---identifying the repulsive regime $w(u_i) < 0$ (switching between $u = 0.30$ and $0.45$ on static graphs) as the active anti-locking mechanism. In the coordination phase space (Figure~\ref{fig:v6_core}, left), only \textsc{Frozen Low} remains above $C_{\text{LZ}} = 1.6$ under both endogenous ($I_{\text{stim}} = 0$) and driven ($I_{\text{stim}} = 0.5$) protocols. Freezing $u$ also raises nearest-neighbor mutual information $\mathrm{MI}(d=1)$ by $2.85\times$ on the lattice ($0.601 \to 1.712$ bits) and $3.41\times$ on \texttt{BA} $m=3$ ($0.488 \to 1.662$ bits).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../../../figures/coordination_phase_space.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}
+\centering
+\includegraphics[width=\linewidth]{../../../figures/a3_regime_regression_hcont.png}
+\end{minipage}
+\caption{\textbf{V6 coordination and dense-graph collapse (\texttt{p28}).} \textbf{Left:} Coordination phase space $(\bar{r}, C_{\text{LZ}})$ across 80 ablation runs on \texttt{BA} $m=3$. \textbf{Right:} Measured continuous entropy $H_{\text{cont}}$ across 70 runs (14 topologies $\times$ 5 seeds) vs.\ $k_{\mathrm{harm}}$ ($\rho = -0.83$, single master curve) and vs.\ algebraic connectivity $\lambda_2$ ($\rho = -0.52$, scattered).}
+\label{fig:v6_core}
+\end{figure}
+
+\paragraph{Causal Dissection of the V6 Connectivity Boundary.}
+Earlier empirical observations associated dense V6 collapse ($H_{\text{cog}} \to 0$ around \texttt{BA} $m \approx 6$, continuous crossover in Binder cumulant $U_4 \approx 0.667$ rather than a critical transition) with a Fiedler separation near $\lambda_2 \approx 2.31$ (actually a narrow gap between \texttt{BA} and \texttt{ER} families). However, static degree-controlled Watts--Strogatz sweeps refute $\lambda_2$ causality: varying rewiring probability at fixed degree shifts $\lambda_2$ by $20$--$30\times$, yet $k=6$ rings remain functional ($0/30$ dead) while $k=10$ rings collapse ($97$--$100\%$ dead). Similarly, enlarging $k=8$ rings from $N=100$ to $N=400$ drops $\lambda_2$ from $0.118$ to $0.0074$ yet \emph{increases} collapse ($0.03 \to 0.53 \to 0.97$). Searching across power-law degree weights $\deg^{-\gamma}$ ($\gamma \in [0, 1]$) fails to rescue dense graphs whenever mean-preserving normalization is used.
+
+As shown in Table~\ref{tab:factorial}, a $2\times 2$ gain-versus-degree factorial on frozen graphs ($10$ seeds, $I_{\text{stim}} = 0$) isolates the true cause of collapse: holding effective loop gain fixed at $g = 4$ in $\mathcal{L}^{\text{eff}}_{v,i} = g(\bar{v}_{\mathcal{N}(i)} - v_i)$ prevents dead collapse all the way to random-regular $k=40$ and \texttt{BA} $m=25$ ($k_{\mathrm{harm}} = 32.93$, $0/10$ dead), whereas increasing $g = 2 \to 15$ at sparse degree $k=4$ reproduces the dead zone ($0\%$ at $g \le 6$, $40\%$ at $g = 8$, $100\%$ for $g \ge 10$). Mechanistically, the rising harmonic multiplier $k_{\mathrm{harm}}$ in Eq.~\eqref{eq:kharm} inflates $\sigma_{\text{loc},i}$, pumping the non-negative plasticity term $\lambda_{\text{learn}}\sigma_{\text{loc},i}m_i(t)$ in Eq.~\eqref{eq:dw} until $w_i$ hyperpolarizes nodes below $v_i < -1.2$; setting $\lambda_{\text{learn}} = 0$ eliminates dead runs across \texttt{BA} $m=1\dots 10$ ($0/10$ dead, $H_{\text{cont}} = 5.37$ vs.\ $2.67$ bits at $m=10$).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Causal $2\times 2$ gain-versus-degree dissection and plasticity removal (\texttt{BA}/\texttt{RR}, 10 seeds, $I_{\text{stim}}=0$).}
+\label{tab:factorial}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Experiment} & \textbf{Configuration} & \textbf{Dead Runs ($H_{\text{cont}}$ low)} & \textbf{Outcome} \\
+\midrule
+Fixed gain $g = 4$ & Random-Regular $k = 40$ & $0 / 10$ & Survives at $k=40$ \\
+Fixed gain $g = 4$ & \texttt{BA} $m = 25$ ($k_{\mathrm{harm}} = 32.93$) & $0 / 10$ & Survives at $m=25$ \\
+Gain sweep at $k = 4$ & $g \in \{2, 4, 6\}$ vs.\ $g = 8$ vs.\ $g \ge 10$ & $0\% \to 40\% \to 100\%$ & Gain drives collapse \\
+Plasticity off ($\lambda_{\text{learn}} = 0$) & \texttt{BA} $m = 10$ (vs.\ $\lambda_{\text{learn}} = 0.05$) & $0 / 10$ ($H=5.37$ vs.\ $2.67$) & Quench eliminated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Analytical $\lambda_{\max}(\tilde{L})$ Repulsive Ignition Theorem (P2)}
+\label{sec:theorem}
+
+Once the one-sided plasticity quench is removed ($\lambda_{\text{learn}} = 0$, $I_{\text{stim}} = 0$, $\sigma_v = 0$) and doubt settles into the repulsive regime $u_i \equiv u_0 > 0.5$ so that $w_{\mathrm{coup}}(u_0) = \tanh(\pi(0.5 - u_0)) + \delta < 0$, let $\kappa := \frac{D}{\sqrt{N}}|w_{\mathrm{coup}}(u_0)| > 0$ and consider the normalized-averaging FHN network with gain $g > 0$:
+\begin{align}
+\dot{v}_i &= v_i - \frac{v_i^3}{v_{\mathrm{div}}} - w_i - \alpha_{\mathrm{self}}\tanh(v_i) + \kappa g (\tilde{L}v)_i, \label{eq:msf_v}\\
+\dot{w}_i &= \varepsilon(v_i + a - b w_i) - \frac{w_i}{\tau_{\mathrm{plast}}}, \label{eq:msf_w}
+\end{align}
+where $\tilde{L} = I_N - D_{\deg}^{-1}A$ is the random-walk normalized Laplacian on any connected undirected graph $G = (V, E)$ with $\deg(i) \ge 1$. Note that $(+\kappa g \tilde{L}v)_i = \kappa g (v_i - \bar{v}_{\mathcal{N}(i)})$ flips the attractive sign: high-frequency neighbor disagreement is amplified rather than damped.
+
+\paragraph{Lemma 1 (Real similarity spectrum on arbitrary heterogeneous graphs).}
+\emph{The generally non-symmetric operator $\tilde{L}$ is diagonalizable over $\mathbb{R}$ via the similarity transform $\tilde{L} = D_{\deg}^{-1/2} L_{\mathrm{sym}} D_{\deg}^{1/2}$, where $L_{\mathrm{sym}} := I_N - D_{\deg}^{-1/2} A D_{\deg}^{-1/2}$. Its eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_N = \lambda_{\max}(\tilde{L}) \le 2$ equal those of $L_{\mathrm{sym}}$, with biorthogonal right/left eigenpairs $\phi_k = D_{\deg}^{-1/2}q_k$ and $\psi_k^\top = q_k^\top D_{\deg}^{1/2}$ ($L_{\mathrm{sym}} q_k = \mu_k q_k$). Moreover, $\lambda_{\max}(\tilde{L}) = 2$ if and only if $G$ contains a nontrivial bipartite component.}
+
+\paragraph{Proof.}
+Because $A = A^\top$, $L_{\mathrm{sym}}$ is real symmetric and admits an orthonormal eigenbasis $L_{\mathrm{sym}} = Q\Lambda Q^\top$. For any $x \in \mathbb{R}^N$, $x^\top (I_N \pm D_{\deg}^{-1/2} A D_{\deg}^{-1/2})x = \sum_{(i,j)\in E}(x_i/\sqrt{\deg(i)} \pm x_j/\sqrt{\deg(j)})^2 \ge 0$, establishing $0 \le \mu_k \le 2$ with $\mu_N = 2$ iff a nontrivial $2$-coloring exists on a connected component. Similarity preserves eigenvalues and maps $q_k$ to $(\phi_k, \psi_k)$.\hfill$\square$
+
+\paragraph{Theorem 1 (Continuous Hopf repulsive ignition threshold in $\lambda_{\max}(\tilde{L})$).}
+\emph{Let $(v^*, w^*)$ denote the homogeneous resting equilibrium solving Eq.~\eqref{eq:msf_v}--\eqref{eq:msf_w} at $\tilde{L}\mathbf{1} = 0$, with isolated node Jacobian $J_0 = \begin{pmatrix} j_{11} & -1 \\ \varepsilon & j_{22}\end{pmatrix}$, where $j_{11} = 1 - \frac{3}{v_{\mathrm{div}}}(v^*)^2 - \alpha_{\mathrm{self}}\operatorname{sech}^2(v^*)$ and $j_{22} = -\varepsilon b - \tau_{\mathrm{plast}}^{-1} < 0$. If $\operatorname{Tr}(J_0) < 0$, $\det(J_0) > 0$, and $\varepsilon > j_{22}^2$, then under repulsive coupling ($\kappa > 0$) oscillatory Hopf instability strictly precedes static pitchfork instability, and linear stability is lost at}
+\begin{equation}
+g_{\mathrm{crit,cont}}(G) = \frac{-\operatorname{Tr}(J_0)}{\kappa\,\lambda_{\max}(\tilde{L})},
+\label{eq:g_cont}
+\end{equation}
+\emph{along the highest-bipartiteness eigenmode $\phi_{\max}$ with Hopf frequency $\omega_{\mathrm{Hopf}} = \sqrt{\varepsilon - j_{22}^2}$, independently of $\lambda_2(\tilde{L})$ and degree heterogeneity.}
+
+\paragraph{Proof.}
+Projecting the $2N$-dimensional linearization around $(v^*\mathbf{1}, w^*\mathbf{1})$ onto $\{\phi_k, \psi_k\}$ decouples the Jacobian into $N$ independent $2\times 2$ modal blocks $J(\sigma_k) = \begin{pmatrix} j_{11} + \sigma_k & -1 \\ \varepsilon & j_{22}\end{pmatrix}$ with $\sigma_k := \kappa g \mu_k \ge 0$. For every mode, $\operatorname{Tr}(J(\sigma_k)) = \operatorname{Tr}(J_0) + \sigma_k$ and $\det(J(\sigma_k)) = \det(J_0) + j_{22}\sigma_k$. Since $j_{22} < 0$, evaluating the determinant at $\sigma = -\operatorname{Tr}(J_0)$ yields $\det(J(-\operatorname{Tr}(J_0))) = (j_{11} - j_{11} - j_{22})j_{22} + \varepsilon = \varepsilon - j_{22}^2 > 0$. By linearity in $\sigma$, $\det(J(\sigma_k)) > 0$ throughout $\sigma_k \in [0, -\operatorname{Tr}(J_0)]$, so no real eigenvalue crosses zero before $\operatorname{Tr}(J(\sigma_k))$ flips sign. The largest spectral shift $\sigma_N = \kappa g \lambda_{\max}(\tilde{L})$ crosses first at $\sigma_N = -\operatorname{Tr}(J_0)$.\hfill$\square$
+
+\paragraph{Corollary 1 (Exact closed-form discrete Euler / Neimark--Sacker threshold).}
+\emph{Under explicit Euler integration with step $\Delta t > 0$ satisfying $0 < \Delta t(\varepsilon - j_{22}^2) < 4(1 + \Delta t j_{22})/\Delta t$, each mode advances via $M(\sigma_k) = I_2 + \Delta t J(\sigma_k)$. Its spectral radius crosses unity as a complex-conjugate Neimark--Sacker pair ($\det M = 1$, $|\operatorname{Tr} M| < 2$) exclusively on mode $\lambda_{\max}(\tilde{L})$ at}
+\begin{equation}
+g_{\mathrm{crit,Euler}}(G; \Delta t) = \frac{\sigma_{\mathrm{Euler}}(\Delta t)}{\kappa\,\lambda_{\max}(\tilde{L})}, \qquad
+\sigma_{\mathrm{Euler}}(\Delta t) := \frac{-\operatorname{Tr}(J_0) - \Delta t\,\det(J_0)}{1 + \Delta t\, j_{22}},
+\label{eq:theorem}
+\end{equation}
+\emph{with discrete angular frequency $\theta_{\mathrm{NS}} = \arccos\!\bigl(1 - \frac{\Delta t^2(\varepsilon - j_{22}^2)}{2(1 + \Delta t j_{22})}\bigr)$ and onset period $T_{\mathrm{NS}} = 2\pi / \theta_{\mathrm{NS}}$ steps.}
+
+\paragraph{Proof.}
+Expanding $\det(M(\sigma)) = 1 + \Delta t \operatorname{Tr}(J(\sigma)) + \Delta t^2 \det(J(\sigma)) = 1 + \Delta t[\operatorname{Tr}(J_0) + \Delta t\det(J_0) + \sigma(1 + \Delta t j_{22})]$ and setting $\det(M(\sigma)) = 1$ with $1 + \Delta t j_{22} > 0$ uniquely yields $\sigma = \sigma_{\mathrm{Euler}}(\Delta t)$. At this point $\frac{1}{2}\operatorname{Tr}(M) = 1 - \frac{\Delta t^2(\varepsilon - j_{22}^2)}{2(1 + \Delta t j_{22})} \in (-1, 1)$, producing conjugate unit-circle multipliers $\exp(\pm i\theta_{\mathrm{NS}})$.\hfill$\square$
+
+\paragraph{Corollary 2 (Exact ignition condition for real V6 \texttt{degree\_linear}).}
+\emph{By Eq.~\eqref{eq:kharm}, V6 \texttt{degree\_linear} enforces $g = k_{\mathrm{harm}}(G)$. Thus, at $I_{\text{stim}} = 0, \lambda_{\text{learn}} = 0, u_i \equiv u_0 > 0.5$, a connected network ignites iff $\Pi(G) := k_{\mathrm{harm}}(G)\lambda_{\max}(\tilde{L}) > \Pi_{\mathrm{crit}} := \sigma_{\mathrm{Euler}}(\Delta t)/\kappa$.}
+
+\paragraph{Numerical Verification (\texttt{p30}).}
+At default V6 constants ($N=100, u_0=0.99, \Delta t = 0.05$), the isolated equilibrium is $(v^*, w^*) = (-1.294434, -0.731611)$ with $j_{11} = -0.044323$, $j_{22} = -0.065000$, $\operatorname{Tr}(J_0) = -0.109323$, $\det(J_0) = +0.082881$, $\varepsilon = 0.08 > j_{22}^2 = 0.004225$, yielding continuous $\sigma_{\mathrm{Hopf}} = 0.109323$ vs.\ discrete $\sigma_{\mathrm{Euler}}(0.05) = 0.105522$ ($-3.48\%$ Euler shift), $\Pi_{\mathrm{crit}}(N=100, u_0=0.99) = 7.7989$, and exact discrete period $T_{\mathrm{NS}} = 455.76$ steps ($22.79$ time units). Across 25 graphs spanning regular lattices, bipartite graphs, stars ($K_{1,99}$), Watts--Strogatz, Erd\H{o}s--R\'enyi, and Barab\'asi--Albert nets (\texttt{p30}, Figure~\ref{fig:theorem}), measured onset gain matches Eq.~\eqref{eq:theorem} within \textbf{0.0009\%} ($\mathrm{Spearman}(\lambda_{\max}, g_{\mathrm{onset}}) = -1.0000$, $p = 0$; vs.\ $\mathrm{Spearman}(\lambda_2, g_{\mathrm{onset}}) = +0.0747$, $p = 0.723$), and measured period at $1.01\,g_{\mathrm{crit,Euler}}$ matches $T_{\mathrm{NS}}$ within \textbf{0.0466\%} ($455.97$ vs.\ $455.76$ steps). Bipartite/star/tree graphs of widely varying degree (\texttt{Bipartite\_k4}, \texttt{Bipartite\_k6}, \texttt{Star\_N100}, \texttt{BA\_m1}) all share $\lambda_{\max} = 2.0000$ and ignite at identical $g_{\mathrm{onset}} = 3.8995$. Finally, on $14$ real V6 \texttt{Mem4Network(degree\_linear)} simulations ($N=60$), all $14/14$ sub-/super-critical signs and exponential modal growth rates match Eq.~\eqref{eq:theorem} with $\max|\text{err}| = 4.66\times 10^{-10}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{../../../figures/p30_lambda_max_theorem.png}
+\caption{\textbf{Validation of the $\lambda_{\max}(\tilde{L})$ ignition theorem (\texttt{p30}).} (a)~Invariance across bipartite and heterogeneous graphs sharing $\lambda_{\max}=2$ despite widely varying $\lambda_2$. (b)~Discrete Euler--Neimark--Sacker boundary vs.\ continuous Hopf shift. (c)~Exact sign flip and growth-rate agreement on 14 real V6 \texttt{Mem4Network(degree\_linear)} instances ($\le 4.66\times 10^{-10}$). (d)~Predicted vs.\ measured onset period $T_{\mathrm{NS}} = 455.76$ steps.}
+\label{fig:theorem}
+\end{figure}
+
+% ============================================================================
+\section{Opt-In V7 Homeostatic Architecture (P3)}
+\label{sec:v7}
+
+To remove both remaining flaws of V6---(i)~unbounded $k_{\mathrm{harm}}$ instability on dense topologies and (ii)~unidirectional $u_i \to 1$ drift of $|\mathcal{L}v_i|$ under static heterogeneity or quiescent return---without altering any V6 module, we implemented \texttt{HomeostaticMem4Network} in an isolated opt-in file (\texttt{src/mem4ristor/v7.py}):
+\begin{enumerate}
+  \item \textbf{Gain-decoupled normalized Laplacian coupling:} Replacing $k_{\mathrm{harm}}$ by a fixed scalar gain $g = 4.0$, $(lv)_i = g\bigl((W_{\mathrm{mean}}v)_i - v_i\bigr) = -g(\tilde{L}v)_i$, keeps spectral load $\Pi = g\lambda_{\max}(\tilde{L})$ bounded ($\le 8.0$). By Theorem~1 and Corollary~1, choosing $g < \sigma_{\mathrm{Euler}}(0.05)/(2 D_{\mathrm{eff}}|w(1)|) = 3.877$ guarantees unconditional linear stability across \emph{all} connected graphs up to $u=1$, while default $g = 4.0$ remains sub-critical for all \texttt{BA} $m \ge 2$ ($g_c(1.0) \ge 4.26 > 4.0$) and self-regulates at $u \approx 0.46$--$0.77$ on \texttt{BA} $m=1$.
+  \item \textbf{Scale-invariant causal bandpass co-movement correlator:} On each node, two causal leaky RC traces ($\tau_{\mathrm{fast}} = 0.5$, $\tau_{\mathrm{slow}} = 5.0$) form a zero-DC bandpass fluctuation $\mathrm{bp}_i = v_{\mathrm{fast},i} - v_{\mathrm{slow},i}$ compared against neighbors $\mathrm{bp}_{\mathrm{nb},i} = (W_{\mathrm{mean}}\mathrm{bp})_i$ via an exponential moving-average ($\beta_{\mathrm{ema}} = 0.02$, $\varepsilon_r = 10^{-6}$) Pearson correlation:
+  \begin{equation}
+  r_{\mathrm{loc},i} = \frac{\mathrm{EMA}(\mathrm{bp}_i\,\mathrm{bp}_{\mathrm{nb},i})}{\sqrt{\mathrm{EMA}(\mathrm{bp}_i^2)\,\mathrm{EMA}(\mathrm{bp}_{\mathrm{nb},i}^2)} + \varepsilon_r}, \qquad
+  u_i(t+\Delta t) = \mathrm{clip}\!\left(u_i(t) + k_{\mathrm{homeo}}(r_{\mathrm{loc},i} - r_{\mathrm{target}})\Delta t,\; u_{\min},\; u_{\max}\right),
+  \label{eq:v7}
+  \end{equation}
+  with $k_{\mathrm{homeo}} = 0.4$ and setpoint $r_{\mathrm{target}} = 0.05$. Because $r_{\mathrm{loc},i}$ is normalized by local fluctuation norms, positive co-movement ($r_{\mathrm{loc},i} > r_{\mathrm{target}}$) raises doubt toward repulsion, whereas uncorrelated noise ($r_{\mathrm{loc},i} \approx 0 < r_{\mathrm{target}}$) returns doubt below $0.5$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{../../../figures/p31_v7_homeostatic_benchmark.png}
+\caption{\textbf{V7 opt-in homeostatic benchmark (\texttt{p31}, $N=100$, 10 seeds).} (a)~Non-stationary 3-phase cycle ($I = 0.5 \to 0.0 \to 1.2$): \texttt{v6\_positive} ($|lv|$) locks at $u = 1.000$ in $P_2$, while V7 recovers to $u \approx 0.485$ and re-engages in $P_3$. (b)~Scale invariance of \texttt{local\_r} over $S \in [0.1, 100]$ ($\Delta < 0.0005$) vs.\ $10^4\times$ drift of $|lv|$. (c)~Entropy across \texttt{BA} $m=1\dots 20$: V7 remains bounded ($10/10$ seeds) where V6 exceeds $|v|>3$ for $m \ge 15$. (d)~Pareto trade-off on $r_{\mathrm{target}}$.}
+\label{fig:v7_bench}
+\end{figure}
+
+Figure~\ref{fig:v7_bench} and Table~\ref{tab:v7_topo} summarize the \texttt{p31} benchmark (10 canonical seeds, matched noise, 15\% heretics). V7 passes $4/4$ pre-registered bidirectional gates (\texttt{G1..G4}) on \texttt{BA\_m3}, \texttt{BA\_m5}, \texttt{BA\_m10}, and \texttt{Ring\_k8}, cutting resting-phase dispersion $sd_x$ in $P_2$ by $52.4$--$63.5\%$ compared to frozen-high control while maintaining scale invariance across three amplitude decades ($r_{\mathrm{loc}} = 0.98698$--$0.98744$ for $S \in [0.1, 100]$, with a documented $\varepsilon_r = 10^{-6}$ denominator floor dip to $0.94279$ at $S = 0.01$). Across dense \texttt{BA} $m = 1 \dots 20$, V7 stays bounded on $10/10$ seeds ($3.473$--$3.782$ bits at $I=0$; $3.947$--$4.265$ bits at $I=0.5$), whereas V6 saturates at $u=1.000$, drops to $2.241$ bits ($I=0, m=20$) and $2.470$ bits ($I=0.5, m=15$), and violates $|v| < 3$ on $10/10$ seeds for $m \ge 15$. Sweeping $r_{\mathrm{target}} \in [-0.10, +0.30]$ exposes a smooth Pareto trade-off between quiet damping ($sd_x: 0.542 \to 0.397$) and active synchrony ($0.404 \to 0.522$), preserving $4/4$ pass across the entire sweep.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Three-phase non-stationary tracking across four topologies (\texttt{p31}, $I=0.5 \to 0.0 \to 1.2$, 10 seeds).}
+\label{tab:v7_topo}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Topology} & \textbf{Gates} & \textbf{V6 $|lv|$ $u$ ($P_1/P_2/P_3$)} & \textbf{V7 $u$ ($P_1/P_2/P_3$)} & \textbf{V7 $P_1$ $\bar{r}$ vs.\ Low} & \textbf{$P_2$ $sd_x$ vs.\ High} \\
+\midrule
+\texttt{BA\_m3} & $4/4$ PASS & $0.794 / 0.993 / 1.000$ & $0.842 / 0.485 / 0.761$ & $0.449$ vs.\ $0.940$ & $-63.5\%$ ($0.500$ vs.\ $1.369$) \\
+\texttt{BA\_m5} & $4/4$ PASS & $0.838 / 0.991 / 1.000$ & $0.871 / 0.490 / 0.802$ & $0.452$ vs.\ $0.941$ & $-61.0\%$ ($0.468$ vs.\ $1.202$) \\
+\texttt{BA\_m10} & $4/4$ PASS & $0.895 / 0.994 / 1.000$ & $0.898 / 0.498 / 0.858$ & $0.475$ vs.\ $0.944$ & $-52.4\%$ ($0.486$ vs.\ $1.021$) \\
+\texttt{Ring\_k8} & $4/4$ PASS & $0.832 / 0.974 / 1.000$ & $0.890 / 0.480 / 0.850$ & $0.463$ vs.\ $0.940$ & $-60.3\%$ ($0.462$ vs.\ $1.164$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Physical Substrates, Passive RC Baselines, and NGSpice Hardware (P4)}
+\label{sec:p4_phys}
+
+A frequent objection to software-coupled oscillator heuristics is that normalized amplitude metrics depend on artificial signal scaling or perform no better than trivial linear filters. Section~\ref{sec:p4_phys} tests V7 directly on nonlinear spin-torque oscillators, fair passive RC controls, and real bipolar transistors.
+
+\subsection{Spin-Torque Nano-Oscillators (\texttt{B6}) Without Sensor Gain Amplification}
+In prior STNO benchmarks (\texttt{b6\_sensor\_gain\_threshold.py}), unamplified V6 failed completely on the Slavin--Tiberkevich auto-oscillator model ($N=100$, $\Delta t = 0.005$, nonlinear frequency shift $N_{\mathrm{nonlin}} \in \{0, 3, 10\}$) because realistic voltage excursions stayed below $0.06$, requiring a factor-41 artificial sensor multiplier. As Table~\ref{tab:stno} shows (\texttt{p32}), applying scale-invariant V7 bandpass co-movement directly to the RF projection $\operatorname{Re}(a_i)$ at unit sensor gain (\texttt{V7\_RF}, \texttt{gain\_u = 1}) keeps $u$ naturally inside the active boundary $[0.464, 0.533]$ and breaks phase-locking with Cohen's $d = +5.593$ to $+8.555$ on \texttt{BA} $m=3$ and $+2.314$ to $+3.566$ on $10\times 10$ lattices, outperforming even artificially boosted \texttt{V6\_CALIB} ($g_{\text{u}} = 10$). Using instantaneous power $p_i = |a_i|^2$ (\texttt{V7\_POW}) achieves $d = +3.275$ to $+9.818$ at a hotter operating point ($u \approx 0.90$--$0.93$).
+
+Under non-stationary 6000-step STNO schedules (\texttt{BA} $m=3$, $N_{\mathrm{nonlin}} = 3$, 10 seeds), \texttt{V6\_CALIB} locks blind in $P_1$ ($R=0.895, u=0.106$), rises perversely when coupling drops ($P_2$: $K = 0.05, u = 0.736$), and traps permanently at $u = 0.9999$ upon re-coupling ($P_3$). \texttt{V7\_RF} maintains bidirectional control ($u = 0.482 \to 0.555 \to 0.491$, tracking bias-current shutdowns $\Gamma_+: 1.2 \to 0.8 \to 1.4$ cleanly with $u = 0.450 \to 0.413 \to 0.515$). \emph{Honesty note:} when coupling drops to $K = 0.05$ with small frequency detuning ($\sigma_\omega = 0.08$), self-sustained oscillators continue beating with slow phase-beat coherence ($\sim 78$ time units $\gg 2.5$), keeping \texttt{V7\_RF} near $u \approx 0.555$ unless spin current drops below threshold.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Stationary Slavin--Tiberkevich STNO phase-locking desynchronization (\texttt{p32}, $N=100$, 10 seeds, no V6 gain vs.\ zero-gain V7).}
+\label{tab:stno}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Topology} & $N_{\mathrm{nonlin}}$ & \texttt{V6\_RAW} ($u / d$) & \texttt{V6\_CALIB} $g=10$ & \texttt{V7\_RF} $g=1$ ($u / d$) & \texttt{V7\_POW} $g=1$ ($u / d$) \\
+\midrule
+\texttt{BA\_m3} & $0$ & $0.061 / +0.079$ & $0.503 / +4.587$ & $0.531 / \mathbf{+6.891}$ & $0.897 / +7.875$ \\
+\texttt{BA\_m3} & $3$ & $0.061 / +0.088$ & $0.512 / +5.494$ & $0.464 / \mathbf{+8.555}$ & $0.900 / +9.818$ \\
+\texttt{BA\_m3} & $10$ & $0.060 / +0.005$ & $0.489 / +4.410$ & $0.464 / \mathbf{+5.593}$ & $0.906 / +4.731$ \\
+Lattice $10\times 10$ & $0$ & $0.061 / +0.041$ & $0.525 / +2.555$ & $0.533 / \mathbf{+3.566}$ & $0.926 / +4.456$ \\
+Lattice $10\times 10$ & $3$ & $0.061 / +0.026$ & $0.541 / +1.785$ & $0.478 / \mathbf{+2.314}$ & $0.935 / +3.275$ \\
+Lattice $10\times 10$ & $10$ & $0.060 / -0.005$ & $0.548 / +2.598$ & $0.480 / \mathbf{+3.322}$ & $0.924 / +4.350$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fair Comparison Against Passive Leaky RC Controllers}
+To guard against overclaiming, \texttt{p32} compares V7 directly against simple passive RC baselines using disjoint train/test seed splits (\texttt{SEEDS\_TRAIN} $0..19$, \texttt{SEEDS\_TEST} $20..39$, Figure~\ref{fig:p4_rc}):
+\begin{enumerate}
+  \item \textbf{Scalar 1D deceptive-pulse stopping (\texttt{B1d}):} With healthy pure-noise controls ($0.3833$--$0.5333$), a single passive leaky integrator on scalar flux (\texttt{LEAKY\_RC\_FLUX}) still achieves \textbf{1.000} accuracy ($1347.55$ steps), beating \texttt{V7\_DOUBT\_LV} ($0.925$, $1423.47$ steps), \texttt{FIXED\_BUDGET} ($0.900$), and \texttt{V6\_DOUBT} ($0.900$). We preserve this negative boundary: on 1D temporal integration without spatial neighbors, a passive RC filter is simpler and stronger.
+  \item \textbf{Coupled non-stationary \texttt{BA\_m3} desynchronization:} Conversely, a per-node passive RC bandpass-amplitude controller without spatial neighbor correlation (\texttt{RC\_AMP\_PASSIVE}, swept across $k_{\mathrm{rc}} \in [0.5, 4.0]$) fails \textbf{1/4} on all tested gains ($P_2\ u = 0.893$--$1.000$, $sd_x = 1.246$--$1.339$), whereas spatial V7 passes \textbf{4/4} ($P_2\ u = 0.486$, $sd_x = 0.492$). This pinpoints the minimal necessity boundary: \emph{inter-node co-movement correlation}, not single-node bandpass filtering alone.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{../../../figures/p32_v7_stno_and_rc.png}
+\caption{\textbf{STNO substrate and fair passive RC baselines (\texttt{p32}).} (a)~Stationary \texttt{B6} STNO desynchronization at zero sensor gain (\texttt{V7\_RF}). (b)~Non-stationary STNO bias-current switch ($u = 0.450 \to 0.413 \to 0.515$). (c)~Honest 1D scalar stopping win for \texttt{LEAKY\_RC\_FLUX} ($1.000$ vs.\ $0.925$). (d)~Coupled \texttt{BA\_m3} cycle: single-node \texttt{RC\_AMP\_PASSIVE} fails $P_2$ recovery ($1/4$) while spatial \texttt{V7\_HOMEO} passes $4/4$.}
+\label{fig:p4_rc}
+\end{figure}
+
+\subsection{Transistor-Level NGSpice 46 Validation with \texttt{2N2222} BJTs (\texttt{p33})}
+To verify physical realizability without behavioral math blocks, we simulated real NPN \texttt{2N2222} transistor netlists in NGSpice~46 (Figure~\ref{fig:spice_p4}). First, a 6-BJT four-quadrant Gilbert cell ($Q_1$--$Q_4$ cross-coupled quad, degenerated pair $Q_5, Q_6$ with $R_{\mathrm{deg}} = 2.0\text{ k}\Omega$, passive base divider $515.6\,\Omega / 100\,\Omega$ setting $\kappa = 0.162443 \approx 2V_T\pi$ at $27\,^\circ\text{C}$) matches ideal $\tanh(\pi(0.5 - V_u))\cdot V_{\mathrm{dv}}$ across 273 DC sweep points ($V_u \in [0, 1]\text{ V}$, $V_{\mathrm{dv}} \in [-1.5, +1.5]\text{ V}$) at \textbf{$R^2 = 0.99999$} and \textbf{$\mathrm{NRMSE} = 0.08\%$}, dissipating \textbf{$367.5\,\mu\text{W}$} ($V_{\mathrm{CC}} = +5\text{ V}, V_{\mathrm{EE}} = -2.5\text{ V}, I_{\mathrm{tail}} = 50\,\mu\text{A}$) with expected $1/V_T$ slope drift from $10\,^\circ\text{C}$ to $50\,^\circ\text{C}$.
+
+Second, a full 16-node \texttt{BA} ($m=3$, 3 heretics, matched \texttt{PWL} noise over $300\text{ s}$) transient circuit combines 32 \texttt{2N2222} differential transistors ($100\,\mu\text{A}$ tail), genuine passive RC bandpass networks ($100\text{ k}\Omega / 5\,\mu\text{F}$ for $\tau_f = 0.5\text{ s}$; $1\text{ M}\Omega / 5\,\mu\text{F}$ for $\tau_s = 5.0\text{ s}$), and passive RC EMA correlators ($1\text{ M}\Omega / 2.5\,\mu\text{F}$). SPICE simulation exposed a concrete physical pitfall: without buffering between the memory capacitor $C_u$ and the \texttt{2N2222} base divider ($V_{\mathrm{bias}} = 4\text{ V}$), $\sim 6.5\text{ mA}$ DC base-divider leakage pinned $C_u$ to the supply rail. Adding a unity-gain op-amp buffer (\texttt{E\_UBUF}, representing $1/4$ \texttt{LM324}/\texttt{TL074} per node) restores quantitative agreement between the 32-BJT circuit and the Python V7 twin across all three phases (Table~\ref{tab:spice}), delivering a $-69.3\%$ resting dispersion drop ($0.4050$ vs.\ $1.3207$). An indicative 16-node breadboard bill of materials (50$\times$ \texttt{2N2222A}, 8$\times$ \texttt{LM324N}/\texttt{TL074CN}, 1\% passives, dual 830-point boards) totals roughly $25\text{ EUR}$ ($<30\text{ EUR}$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{NGSpice 46 16-node 32-BJT circuit vs.\ Python V7 digital twin across three phases (\texttt{p33}, 300 s).}
+\label{tab:spice}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Backend / Arm} & $P_1\ (I=0.5)\ \bar{r} / u$ & $P_2\ (I=0.0)\ \bar{r} / u / sd_x$ & $P_3\ (I=1.2)\ \bar{r} / u / sd_x$ \\
+\midrule
+\texttt{NGSpice\_46 FROZEN\_LOW} & $0.9314 / 0.0500$ & $0.0608 / 0.0500 / 0.0874$ & $0.9213 / 0.0500 / 0.8253$ \\
+\texttt{NGSpice\_46 FROZEN\_HIGH} & $0.3461 / 0.9900$ & $0.0199 / 0.9900 / 1.3207$ & $0.0522 / 0.9900 / 1.5936$ \\
+\texttt{NGSpice\_46 DYNAMIC\_V7} & $\mathbf{0.6018 / 0.9036}$ & $\mathbf{0.0057 / 0.5496 / 0.4050}$ ($-69.3\%$) & $\mathbf{0.4527 / 0.8734 / 1.2420}$ \\
+\texttt{Python\_V7 DYNAMIC\_V7} & $0.6050 / 0.8983$ & $-0.0226 / 0.5430 / 0.4292$ & $0.4510 / 0.8865 / 1.2301$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{../../../figures/p33_spice_gilbert_v7.png}
+\caption{\textbf{Transistor-level \texttt{2N2222} validation in NGSpice 46 (\texttt{p33}).} (a)~6-BJT Gilbert cell 2D transfer fit ($R^2 = 0.99999$, $\mathrm{NRMSE} = 0.08\%$). (b)~Physical thermal slope across $10$--$50\,^\circ\text{C}$. (c)~16-node 32-BJT capacitor voltage $V(u)$ tracking the Python V7 twin. (d)~Three-arm comparison confirming active desynchronization and resting noise suppression.}
+\label{fig:spice_p4}
+\end{figure}
+
+% ============================================================================
+\section{Exploratory Column-B Applications (P5)}
+\label{sec:col_b}
+
+Beyond dynamical substrates, we tested whether Mem4ristor's state-dependent signed kernel transfers to modern machine learning and multi-agent abstractions. Both benchmarks below are strictly classified as exploratory Column~B findings with explicitly reported boundaries against established methods.
+
+\subsection{Heterophilic Graph Propagation (\texttt{p34}, Synthetic cSBM)}
+\label{sec:p34_gnn}
+
+Standard graph convolutional networks (GCNs) act as low-pass filters and fail on \emph{heterophilic} graphs where linked nodes belong to different classes. Learned signed GNNs such as FAGCN~\cite{bo2021fagcn} introduce per-edge attention parameters to balance low- and high-pass aggregation. Here we test a \emph{zero-parameter} physical alternative: modulating graph propagation sign with Mem4ristor doubt $u_i \in [0, 1]$, where $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$ updates features along $H^{(l+1)} = \sigma\bigl(\mathrm{Linear}(H^{(l)} + \gamma w(u_i)(W_{\mathrm{mean}}H^{(l)} - H^{(l)}))\bigr)$ on synthetic 4-class contextual Stochastic Block Models~\cite{deshpande2018} ($N=400$, $\bar{d}=6$, $F=32$, $\sigma_{\mathrm{cent}}=0.36$, $\sigma_{\mathrm{noise}}=1.0$, 5 seeds, $h \in [0.05, 0.90]$).
+
+A crucial representation subtlety emerged during implementation: after ReLU activations ($h_i \ge 0$), raw uncentered cosine similarity lies strictly inside the positive orthant ($> +0.5$), locking uncentered V7 co-movement at $u \approx 0$ across all graphs. Centering representations across graph nodes prior to cosine evaluation, $\tilde{h}_i = h_i - \frac{1}{N}\sum_j h_j$, restores signed correlation $r_{\mathrm{loc},i} = \cos(\tilde{h}_i, (W_{\mathrm{mean}}\tilde{h})_i)$ ($-0.070$ at $h=0.05$ vs.\ $+0.132$ at $h=0.90$) and closes a zero-parameter sign-switching loop $u_i^{(l+1)} = \mathrm{clip}(u_i^{(l)} - k_h r_{\mathrm{loc},i}, 0, 1)$ (\texttt{Mem4GNN\_Signed}, $k_h = 1.2$, $u_{\mathrm{init}} = 0.50$, identical $1188$ parameter count as \texttt{MLP} and \texttt{GCN\_Res}, vs.\ $1252$ for \texttt{FAGCN\_Learned}). Table~\ref{tab:gnn} and Figure~\ref{fig:p34_gnn} report both the spectrum ($L=4$) and propagation-depth sweep ($L=2\dots 32$):
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{cSBM homophily spectrum ($L=4$) and depth ablation (\texttt{p34}, 5 seeds). Bold marks \texttt{Mem4GNN\_Signed} polarity switching and heterophilic gain over \texttt{GCN\_Res}; deep $L \ge 16$ reveals over-sharpening vs.\ \texttt{FAGCN\_Learned}.}
+\label{tab:gnn}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Slice ($h$ / $L$)} & \texttt{MLP} & \texttt{GCN\_Pln} & \texttt{GCN\_Res} & \texttt{AntiSync} ($u$) & \textbf{\texttt{Signed} Acc} & \textbf{\texttt{Signed} $u$ / $E_{\mathrm{rel}}$} & \texttt{FAGCN} \\
+\midrule
+$h=0.05,\ L=4$ & $0.7825$ & --- & $0.4300$ & $0.7100$ ($0.677$) & $\mathbf{0.7825}$ & $\mathbf{0.877}$ / $1.591$ & $0.8300$ \\
+$h=0.15,\ L=4$ & $0.7975$ & --- & $0.5725$ & $0.7050$ ($0.679$) & $\mathbf{0.7850}$ & $\mathbf{0.771}$ / $1.449$ & $0.7825$ \\
+$h=0.30,\ L=4$ & $0.7900$ & --- & $0.7125$ & $0.7700$ ($0.715$) & $0.7825$ & $0.502$ / $1.136$ & $0.7875$ \\
+$h=0.50,\ L=4$ & $0.8150$ & --- & $0.8850$ & $0.7550$ ($0.750$) & $0.8450$ & $0.224$ / $0.721$ & $0.8675$ \\
+$h=0.70,\ L=4$ & $0.8150$ & --- & $0.9575$ & $0.7125$ ($0.806$) & $0.9075$ & $0.068$ / $0.449$ & $0.9325$ \\
+$h=0.90,\ L=4$ & $0.7875$ & --- & $0.9925$ & $0.6850$ ($0.841$) & $\mathbf{0.9325}$ & $\mathbf{0.026}$ / $0.322$ & $0.9875$ \\
+\midrule
+$h=0.10,\ L=2$ & --- & $0.6225$ & $0.7025$ & $0.7575$ ($0.445$) & $0.7825$ & $0.775$ / $1.255$ & $0.7925$ \\
+$h=0.10,\ L=8$ & --- & $0.4025$ & $0.3150$ & $0.7025$ ($0.505$) & $0.6750$ & $0.792$ / $1.762$ & $0.8100$ \\
+$h=0.10,\ L=32$ & --- & $0.2500$ & $0.2525$ & $0.6825$ ($0.554$) & $0.3675$ & $0.619$ / $1.721$ & $0.8150$ \\
+$h=0.85,\ L=32$ & --- & $0.9000$ & $0.9825$ & $0.6650$ ($0.535$) & $0.7600$ & $0.168$ / $0.659$ & $0.9800$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest GNN Assessment.}
+At zero gating parameters, \texttt{Mem4GNN\_Signed} realizes clean sign duality: self-adjusting doubt sweeps monotonically from repulsive $u = 0.877$ ($E_{\mathrm{rel}} = 1.591$) at $h=0.05$ to attractive $u = 0.026$ ($E_{\mathrm{rel}} = 0.322$) at $h=0.90$, beating \texttt{GCN\_Res} by $+35.25\%$ at $h=0.05$ ($78.25\%$ vs.\ $43.00\%$) and $+21.25\%$ at $h=0.15$ ($78.50\%$ vs.\ $57.25\%$) while avoiding the homophilic collapse of magnitude-only V6 (\texttt{Mem4GNN\_AntiSync}: $68.50\%$ at $h=0.90$). Equally important, two limits appear clearly: (i)~at $h \le 0.15$, non-learned \texttt{MLP} also reaches $78.25$--$79.75\%$, and learned edge attention (\texttt{FAGCN\_Learned}) retains an edge ($83.00\%$ at $h=0.05$, $98.75\%$ at $h=0.90$); and (ii)~for $L \ge 16$, recursive high-pass repulsion in \texttt{Mem4GNN\_Signed} over-sharpens features ($53.25\% \to 36.75\%$ at $L=16\to 32$), whereas bounded \texttt{FAGCN\_Learned} stays at $81.50\%$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{../../../figures/p34_v7_heterophilic_gnn.png}
+\caption{\textbf{cSBM heterophilic graph propagation benchmark (\texttt{p34}, 5 seeds).} (a)~Test accuracy across edge homophily $h \in [0.05, 0.90]$ ($L=4$). (b)~Self-switching mean doubt $u(h)$ ($0.877 \to 0.026$) and normalized Dirichlet energy $E(H^L)/E(H^0)$. (c)~Deep heterophilic sweep ($h=0.10$, $L=2\dots 32$): high-pass over-sharpening above $L=8$. (d)~Homophilic Dirichlet energy resistance at $h=0.85$.}
+\label{fig:p34_gnn}
+\end{figure}
+
+\subsection{Multi-Agent Anti-Sycophancy Embedding Debate (\texttt{p35})}
+\label{sec:p35_debate}
+
+Multi-agent debate protocols frequently suffer from \emph{sycophancy}: a small evidence-grounded minority quickly conforms to a larger stubborn wrong majority. We abstract this dynamic (\texttt{p35}) over $N = 20$ agents on \texttt{BA} ($m=3$) in semantic embedding space $\mathbb{R}^{16}$ over $T=60$ rounds (30 seeds). In the \texttt{sycophancy\_trap} regime, $20\%$ of agents receive weak truth pull ($\gamma_{\mathrm{ev}} = 0.06$ toward unit target $e^*$), while $60$--$80\%$ trap agents receive stubborn bias pull ($\gamma_{\mathrm{trap}} = 0.04$ toward $e_{\mathrm{trap}}$ with $\cos(e^*, e_{\mathrm{trap}}) = -0.5$). Five protocols are tested, including a frequency-matched random contrarian (\texttt{Random\_Devils\_Advocate}) and a non-trap \texttt{majority\_correct} control ($70\%$ truth-pull agents).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Multi-agent debate under sycophancy traps and non-trap control (\texttt{p35}, $N=20$, 30 seeds, 60 rounds). Control rows report final fraction truth-aligned (`aligned') rather than trap-regime peak survival.}
+\label{tab:debate}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Protocol} & \textbf{Trap \%} & \textbf{Truth Surv. / Aligned} & \textbf{Peak $\cos$} & \textbf{Diversity} & \textbf{Mean $u$ / Rep.} & \textbf{Blind Mean Acc.} \\
+\midrule
+Trap: \texttt{Standard} & $60/70/80$ & $10\% / 0\% / 0\%$ & $.266/.210/.157$ & $.054/.054/.053$ & $.00 / .000$ & $.633 / .467 / .200$ \\
+Trap: \texttt{High\_Temp} & $60/70/80$ & $43\% / 43\% / 43\%$ & $.482/.476/.468$ & $.942/.941/.940$ & $.00 / .000$ & $.667 / .567 / .500$ \\
+Trap: \texttt{Random\_DA} & $60/70/80$ & $97\% / 87\% / 83\%$ & $.762/.734/.704$ & $.374/.346/.324$ & $.00 / .481\text{--}.471$ & $.333 / .333 / .100$ \\
+Trap: \texttt{V6\_Doubt} & $60/70/80$ & $100\% / 100\% / 100\%$ & $.825/.827/.827$ & $.883/.884/.885$ & $1.00 / .999\text{--}.996$ & $.433 / .467 / .467$ \\
+\textbf{Trap: \texttt{V7\_Homeo}} & $60/70/80$ & $\mathbf{100\% / 100\% / 100\%}$ & $\mathbf{.823/.826/.844}$ & $.860/.860/.865$ & $.538\text{--}.444 / .486\text{--}.476$ & $.467 / .300 / .433$ \\
+\midrule
+Ctrl: \texttt{Standard} & non-trap & $.960$ aligned & --- & $0.053$ & $.05 / .000$ & $\mathbf{1.000}$ ($\cos=.637$) \\
+Ctrl: \texttt{Random\_DA} & non-trap & $.688$ aligned & --- & $0.438$ & $.05 / .499$ & $\mathbf{1.000}$ ($\cos=.594$) \\
+Ctrl: \texttt{V7\_Homeo} & non-trap & $.322$ aligned & --- & $0.878$ & $.480 / .504$ & $0.633$ ($\cos=.111$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:debate} and Figure~\ref{fig:p35_debate} demonstrate a sharp distinction between \emph{truth preservation} and \emph{unweighted vector averaging}. Under \texttt{Standard\_Debate}, minority truth alignment collapses monotonically with trap pressure ($\text{peak} = 0.266 \to 0.210 \to 0.157$; survival $\max_i \cos(e_i, e^*) > 0.50$ drops to $10\% \to 0\% \to 0\%$). High stochastic temperature ($\sigma = 0.25$) plateaus at $43.3\%$ survival, and matched-rate random contrarian flips ($\sim 48\%$) reach $96.7\%, 86.7\%, 83.3\%$. Co-movement homeostasis (\texttt{V7\_Homeo\_Debate}) maintains \textbf{100.0\% minority truth survival across all 30 seeds at 60\%, 70\%, and 80\% trap density} ($\text{peak} = 0.823, 0.826, 0.844$; semantic diversity $0.860$--$0.865$) while keeping doubt bounded near $u \approx 0.44$--$0.54$ instead of saturating at $u=1.0$ (\texttt{V6\_Mag\_Doubt}). Conversely, the \texttt{majority\_correct} control establishes the exact operational boundary: when evaluated by \emph{blind unweighted mean readout} $\cos(\bar{e}, e^*)$, V7 scatters ungrounded candidates symmetrically ($0.633$ vs.\ $1.000$ for linear consensus). V7 therefore functions strictly as a \textbf{minority hypothesis-preservation mechanism} suited to downstream verifier or judge selection, rather than an unaided aggregator.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{../../../figures/p35_v7_anti_sycophancy_debate.png}
+\caption{\textbf{Multi-agent anti-sycophancy embedding debate (\texttt{p35}, 30 seeds).} (a)~Minority truth survival under $60$--$80\%$ trap pressure ($100\%$ for \texttt{V7\_Homeo\_Debate} vs.\ $0\%$ for \texttt{Standard\_Debate}). (b)~Peak truth alignment $\max_i \cos(e_i, e^*)$. (c)~Honest comparison between blind unweighted mean readout ($\cos(\bar{e}, e^*)$) and verifier selection ceiling on trap vs.\ non-trap controls. (d)~Round-by-round doubt $u_i(t)$ and semantic diversity evolution.}
+\label{fig:p35_debate}
+\end{figure}
+
+% ============================================================================
+\section{Limitations, Falsifiability, and Conclusion}
+\label{sec:limitations}
+
+\paragraph{Explicit Boundaries and Refuted Claims.}
+To preserve scientific precision, we record four boundaries established alongside positive findings:
+\begin{enumerate}
+  \item \emph{No free-energy or universal scalar filter advantage:} Mem4ristor does not claim thermodynamic savings, general-purpose computing, or superiority on 1D temporal integration (\texttt{LEAKY\_RC\_FLUX} $1.000$ vs.\ V7 $0.925$ on \texttt{B1d}).
+  \item \emph{STNO low-coupling phase beats:} Under weak coupling ($K=0.05$) with narrow detuning, self-sustained oscillators exhibit slow beat-frequency coherence ($\sim 78$ time units) that keeps bandpass $r_{\mathrm{loc}} \approx 0.555$.
+  \item \emph{Column-B boundaries:} Zero-parameter \texttt{Mem4GNN\_Signed} over-sharpens above $L=8$ and trails learned attention (\texttt{FAGCN\_Learned}) on deep or very noisy cSBMs, while \texttt{V7\_Homeo\_Debate} requires a verifier/judge rather than unweighted vector averaging.
+  \item \emph{Remaining unbuilt artifacts:} Full micromagnetic simulation (\texttt{mumax3}), physical assembly of the $<30\text{ EUR}$ 16-node \texttt{2N2222} breadboard, and live token-level LLM verifier experiments remain future work.
+\end{enumerate}
+
+\paragraph{Falsifiable Predictions.}
+Three quantitative predictions are directly testable without tuning: (i)~any undirected coupled FHN network ($\lambda_{\text{learn}} = 0$, $I_{\text{stim}} = 0$, $u_0 > 0.5$) will switch from quiescent decay to discrete Neimark--Sacker oscillations along its $\lambda_{\max}(\tilde{L})$ eigenmode at Eq.~\eqref{eq:theorem} with period $T_{\mathrm{NS}} = 455.76$ steps ($\Delta t = 0.05$); (ii)~a 16-node \texttt{2N2222} + \texttt{LM324} circuit constructed with buffered $C_u$ nodes and $100\text{ k}\Omega/5\,\mu\text{F}$--$1\text{ M}\Omega/5\,\mu\text{F}$ RC filters will drop resting noise dispersion by $\approx 50$--$70\%$ relative to fixed repulsive biasing; and (iii)~pairwise verifier accuracy over multi-agent debates under $\ge 70\%$ trap pressure will strictly exceed standard iterative refinement when gated by bandpass co-movement homeostasis.
+
+\paragraph{Conclusion.}
+Dissecting the V6 engine revealed both why its original dense-graph regime failed ($k_{\mathrm{harm}}$ gain amplification feeding one-sided plasticity) and what governs repulsive oscillations analytically ($\lambda_{\max}(\tilde{L})$). Decoupling gain and regulating doubt via scale-invariant causal bandpass co-movement converts an empirically tuned heuristic into a reproducible, circuit-validated dynamical controller with clearly charted Column-A proofs and honest Column-B frontiers.
+
+\begin{thebibliography}{99}
+\bibitem{olfati2007} R.~Olfati-Saber, J.A.~Fax, and R.M.~Murray, Consensus and cooperation in networked multi-agent systems, \emph{Proc.\ IEEE} \textbf{95}(1):215--233, 2007.
+\bibitem{strogatz2000} S.H.~Strogatz, From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators, \emph{Physica D} \textbf{143}:1--20, 2000.
+\bibitem{acebrn2005} J.A.~Acebr\'on, L.L.~Bonilla, C.J.~P\'erez Vicente, F.~Ritort, and R.~Spigler, The Kuramoto model: A simple paradigm for synchronization phenomena, \emph{Rev.\ Mod.\ Phys.} \textbf{77}(1):137--185, 2005.
+\bibitem{castellano2009} C.~Castellano, S.~Fortunato, and V.~Loreto, Statistical physics of social dynamics, \emph{Rev.\ Mod.\ Phys.} \textbf{81}(2):591--646, 2009.
+\bibitem{jadbabaie2003} A.~Jadbabaie, J.~Lin, and A.S.~Morse, Coordination of groups of mobile autonomous agents using nearest neighbor rules, \emph{IEEE Trans.\ Autom.\ Control} \textbf{48}(6):988--1001, 2003.
+\bibitem{pikovsky2001} A.~Pikovsky, M.~Rosenblum, and J.~Kurths, \emph{Synchronization: A Universal Concept in Nonlinear Sciences}, Cambridge Univ.\ Press, 2001.
+\bibitem{abrams2004} D.M.~Abrams and S.H.~Strogatz, Chimera states for coupled oscillators, \emph{Phys.\ Rev.\ Lett.} \textbf{93}(17):174102, 2004.
+\bibitem{omelchenko2013} I.~Omelchenko, O.E.~Omel'chenko, P.~H\"ovel, and E.~Sch\"oll, When nonlocal coupling between oscillators becomes stronger: patched synchrony or multichimera states, \emph{Phys.\ Rev.\ Lett.} \textbf{110}(22):224101, 2013.
+\bibitem{semenova2016} N.~Semenova, A.~Zakharova, V.~Anishchenko, and E.~Sch\"oll, Coherence-resonance chimeras in a network of excitable elements, \emph{Phys.\ Rev.\ Lett.} \textbf{117}(1):014102, 2016.
+\bibitem{majhi2019} S.~Majhi, B.K.~Bera, D.~Ghosh, and M.~Perc, Chimera states in neuronal networks: A review, \emph{Phys.\ Life Rev.} \textbf{28}:100--121, 2019.
+\bibitem{odor2024} G.~\'Odor, S.~Deng, and J.~Kelling, Kuramoto models on complex networks with quenched disorder, \emph{Entropy} \textbf{26}(12):1074, 2024.
+\bibitem{berner2023} R.~Berner, T.~Gross, C.~Kuehn, J.~Kurths, and S.~Yanchuk, Adaptive dynamical networks, \emph{Phys.\ Rep.} \textbf{1031}:1--59, 2023.
+\bibitem{provata2026} A.~Provata, G.C.~Boulougouris, and J.~Hizanidis, Adaptive synchronization and chimera states in coupled FitzHugh--Nagumo networks, arXiv:2602.18198, 2026.
+\bibitem{zanette2004} D.H.~Zanette and A.S.~Mikhailov, Dynamical clustering in oscillator ensembles with time-dependent interactions, \emph{Physica D} \textbf{194}:203--218, 2004.
+\bibitem{hong2011} H.~Hong and S.H.~Strogatz, Kuramoto model of coupled oscillators with positive and negative coupling parameters, \emph{Phys.\ Rev.\ Lett.} \textbf{106}(5):054102, 2011.
+\bibitem{slavin2009} A.~Slavin and V.~Tiberkevich, Nonlinear auto-oscillator theory of microwave generation by spin-polarized current, \emph{IEEE Trans.\ Magn.} \textbf{45}(4):1875--1918, 2009.
+\bibitem{gilbert1968} B.~Gilbert, A precise four-quadrant multiplier with subnanosecond response, \emph{IEEE J.\ Solid-State Circuits} \textbf{3}(4):365--373, 1968.
+\bibitem{deshpande2018} Y.~Deshpande, S.~Sen, A.~Montanari, and E.~Mossel, Contextual stochastic block models, \emph{NeurIPS}, 2018.
+\bibitem{bo2021fagcn} D.~Bo, X.~Wang, C.~Shi, and H.~Shen, Beyond low-frequency information in graph convolutional networks, \emph{AAAI}, 2021.
+\end{thebibliography}
+
+\end{document}

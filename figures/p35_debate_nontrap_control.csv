@@ -1,0 +1,6 @@
+scenario,protocol,consensus_acc,consensus_cos_mean,truth_aligned_frac,diversity_mean,u_mean,repulsive_rate
+majority_correct,Standard_Debate,1.0,0.63707,0.96,0.05307,0.05,0.0
+majority_correct,Fixed_High_Temp,0.8333,0.15429,0.15167,0.94078,0.05,0.0
+majority_correct,Random_Devils_Advocate,1.0,0.59386,0.68833,0.43773,0.05,0.49894
+majority_correct,V6_Mag_Doubt,0.5,0.05458,0.325,1.02825,1.0,0.99947
+majority_correct,V7_Homeo_Debate,0.6333,0.1105,0.32167,0.87773,0.48036,0.50356

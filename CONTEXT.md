@@ -64,7 +64,7 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 | `experiments/` | 69 scripts d'expérience classés par tier (1=finding, 2=validation, 3=robustesse) | [FOLDER_SUMMARY.md](experiments/FOLDER_SUMMARY.md) |
 | `docs/` | preprint.tex (Paper 1), paper_2/, results_compendium/ | [FOLDER_SUMMARY.md](docs/FOLDER_SUMMARY.md) |
 | `figures/` | Outputs CSV + PNG générés par experiments/ | [FOLDER_SUMMARY.md](figures/FOLDER_SUMMARY.md) |
-| `tests/` | 214 tests — exit 0 (212 passed + 2 `xfail` documentés) | — |
+| `tests/` | 218 tests — exit 0 (216 passed + 2 `xfail` documentés) | — |
 | `archives/` | Code historique — ne pas modifier | [FOLDER_SUMMARY.md](archives/FOLDER_SUMMARY.md) |
 
 ---
@@ -79,8 +79,8 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 - **Dernière version déposée sur Zenodo** : **V4.0.0** (2026-05-02, DOI de version
   `10.5281/zenodo.19986042`). **V5 et V6 ne sont pas déposées.**
 - **Branche active** : `main`
-- **Tests** : 214 collectés (212 passed + 2 `xfail` dans `test_adversarial.py`, dont 7 pour `mem4ristor.v7` opt-in et 5 pour P4 STNO/RC/NGSpice), `pytest` exit 0
-- **Module V7 opt-in & validation P4** : `src/mem4ristor/v7.py` (`docs/V7_HOMEOSTATIC_ARCHITECTURE.md`) et validation physique STNO/RC/NGSpice `2N2222` (`docs/P4_PHYSICAL_VALIDATION.md`), strictement isolés du cœur V6
+- **Tests** : 218 collectés (216 passed + 2 `xfail` dans `test_adversarial.py`, dont 7 pour `mem4ristor.v7` opt-in, 5 pour P4 STNO/RC/NGSpice et 4 pour P5 Colonne B & arXiv PDF), `pytest` exit 0
+- **Module V7 opt-in, validation P4 & P5 arXiv** : `src/mem4ristor/v7.py` (`docs/V7_HOMEOSTATIC_ARCHITECTURE.md`), validation physique STNO/RC/NGSpice `2N2222` (`docs/P4_PHYSICAL_VALIDATION.md`) et applications ciblées Colonne B + manuscrit arXiv 14 p (`docs/P5_APPLICATIONS_AND_ARXIV.md`, `docs/papers/arxiv_submission/mem4ristor_arxiv.pdf`), strictement isolés du cœur V6
 - **Guardians** : **77/77 claims** (`preprint_guardian.py`) · **76/76 ancres** · **0 valeur morte** (`tex_guardian.py`, 33/33 sources, N4 32/32)
 - **DOI** : 10.5281/zenodo.18620596 — *concept DOI*, résout toujours vers la dernière version déposée
 - **GitHub** : https://github.com/cafe-virtuel/Mem4ristor

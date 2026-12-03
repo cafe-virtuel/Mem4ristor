@@ -323,7 +323,8 @@ mieux**.
 
 ## 4. Ce qui n'a jamais été testé
 
-- Un **vrai transformer** (le pont vers les grands modèles s'arrête avant la dernière marche)
+- Un **vrai transformer** (le pont vers les grands modèles s'arrête avant la dernière marche — *en Colonne B exploratoire le 03/12/2026 via `p35` : sur un débat d'embeddings `BA(20,3)` face à `60–80 %` d'agents piégés, `V7_Homeo_Debate` préserve `100 %` la vérité minoritaire contre `0–10 %` en débat standard, mais ne bat pas la moyenne vectorielle aveugle sur contrôle sain `0,633` vs `1,000` : il faut un vérificateur/juge en aval ; pas encore testé sur vrais LLM textuels*)
+- Des **graphes hétérophiles réels** (*exploratoire Colonne B `p34` cSBM synthétique le 03/12/2026 : après centrage des features ReLU, `Mem4GNN_Signed` bascule sans paramètre de `u = 0,877` à `h=0,05` jusqu'à `u = 0,026` à `h=0,90` et bat `GCN_Res` `0,7825` vs `0,4300` à `h=0,05`, mais sur-amplifie au-delà de `L >= 16` et reste derrière l'attention apprise `FAGCN_Learned` ; benchmarks réels `Texas`/`Wisconsin`/`Actor` restants*)
 - Un **backtest sur données réelles** — celui de juillet est **synthétique**
 - Le **circuit électrique réel** de couplage (le canal de Romera)
 - Le **micromagnétisme complet** (mumax3 — nécessite CUDA, reporté à une session en personne)
