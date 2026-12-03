@@ -43,12 +43,16 @@ découpage en classes — c'est le résultat **le moins attaquable** du papier.
 
 📁 `figures/b4_ablation_summary.csv` (Cohen d = 9,3796) · `experiments/b4_ablation_robustness.py` · claim **C18**
 
+> 🔄 **MISES À JOUR (26/11 & 03/12/2026) :**
+> - **A1 (`p17`/`p19`, 26/11) :** geler `u` *haut* (`0.997`) désynchronise autant que FULL (`0.003` vs `0.002` ; `0.015` vs `0.014` sur graphe figé). L'ablation isole donc le **régime de couplage** atteint sans réglage manuel par `u`.
+> - **`p28` (`experiments/antigravity_audit_20261203/p28_dissection_ablation.csv`, 03/12) :** l'ablation tient aussi sur graphes figés à vrai moyennage avec gain fixe $g=4$ (`+0.0222` vs `+0.6777`, et `+0.0018` sans `dw_learning`). En revanche, si l'on code **littéralement** l'Éq. (6) du preprint ($g=1$), `FROZEN_LOW` tombe à `+0.1086`.
+
 ### 1.2 Ce n'est pas une impression : c'est re-testé automatiquement
 
-**22 valeurs publiées** — dans le papier ou dans le registre des claims — sont recalculées depuis
-leurs données à **chaque commit** et comparées à ce qui est écrit : **22/22 au 06/08/2026**.
-Depuis le 30/07, un **second** contrôle compare le *texte publié* à ses sources (13 ancrages,
-registre des valeurs remplacées, audit des scripts cités) ; il est **bloquant** depuis le 31/07.
+**67 valeurs publiées** — dans le papier ou dans le registre des claims — sont recalculées depuis
+leurs données à **chaque commit** et comparées à ce qui est écrit : **67/67 au 03/12/2026** (22 claims initiaux + 45 ajoutés en novembre 2026).
+Depuis le 30/07, un **second** contrôle compare le *texte publié* à ses sources (**66 ancrages**,
+registre des valeurs remplacées, audit des scripts cités — **23/23 sources**, **27/27 producteurs CSV**) ; il est **bloquant** depuis le 31/07.
 Très peu de laboratoires ont cet appareil.
 
 ⚠️ **Et il a une limite qu'on a payée pour connaître.** Jusqu'au 06/08, un claim ne pouvait
@@ -92,6 +96,15 @@ hypothèse initiale est plus crédible qu'un projet qui n'en trouve jamais.
 > reste vivant (publié : mort dans 60 à 80 % des cas). Non corrigé dans le papier à ce jour.
 >
 > 📁 `experiments/fable_audit_20261111/` (`d1`, `d2`, `d5`, `RAPPORT.md`) · `preprint.tex` §sec:lambda2
+
+> 🔄 **MISE À JOUR DU 03/12/2026 — dissection de `k_harm` et de `dw_learning` (`p28`/`p30`, 10 graines).**
+> L'Éq. (6) du papier écrit $\bar{v}_{\mathcal{N}} - v_i$, mais `topology.py` (`degree_linear`) injecte en réalité
+> un facteur multiplicatif exact **$k_{\mathrm{harm}}$** (erreur $\le 3{,}55 \times 10^{-15}$). À gain fixé $g=4$,
+> la *dead zone* disparaît à tout degré $k=4 \to 40$ (**0,0 % morts**), alors qu'à degré fixé $k=4$, monter le
+> gain $g=2 \to 15$ la reproduit (`0 % → 40 % → 100 %`). Le vrai coupable est la pompe unidirectionnelle
+> `dw_learning` (`lambda_intrinsic = 0.05`) : coupée (`0.0`), BA $m=1\dots 10$ reste à **0,0 % morts**, et
+> l'allumage en couplage répulsif pur obéit au théorème en $\lambda_{\max}(\tilde{L})$ à **0,033 %** près (`p30`).
+> 📁 `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` (`p28`, `p30`)
 
 ### 1.4 La prédiction falsifiable — la force la plus sous-estimée du projet
 
@@ -250,6 +263,7 @@ s'y établit seul.
 | Ça **explore mieux** | Le réseau ne visite que **~24 configurations** sur 300 lectures. Il est quasi immobile | `p15c`, 28/07 |
 | Le doute bat un **horizon fixe** | Non : réservoir à budget fixe **1,00** contre doute **0,90** | B5b, 27/07 |
 | **Lire la topologie coûte** | **Mort** — n'a pas répliqué (0 fois sur 2) | B7, 26/07 |
+| **Paper B (échappement analogique SPICE)** | **Réfuté** : le circuit figeait `u = 0.05` sans stimulus ; son jumeau numérique reproduit `1,41 / 4,36 / 4,41 bits` | `p23`, 27/11 |
 
 **Ce qui RESTE en colonne B, et c'est étroit mais réel** : le doute sait **quand trancher** quand
 converger tôt mène à la mauvaise réponse. Sur cette tâche précise, il obtient **0,83** contre
@@ -313,7 +327,9 @@ mieux**.
 - Un **backtest sur données réelles** — celui de juillet est **synthétique**
 - Le **circuit électrique réel** de couplage (le canal de Romera)
 - Le **micromagnétisme complet** (mumax3 — nécessite CUDA, reporté à une session en personne)
-- La **théorie analytique** du seuil de degré ≈ 6
+- La **théorie analytique** du seuil de degré ≈ 6 *(remplacé le 03/12/2026 par la question de `dw_learning` ; l'allumage répulsif sans plasticité est résolu en $\lambda_{\max}(\tilde{L})$ dans `p30`)*
+- Le **doute homéostatique par co-mouvement** en régime V7/STNO *(POC validé 5/5 critères sur 10 graines × BA $m=3,5$ en non stationnaire dans `p29`, 03/12/2026 ; reste à tester sur STNO et face aux baselines RC)*
+- Un **vrai circuit SPICE à $u_i(t)$ dynamique** exploitant la paire différentielle / cellule de Gilbert pour $\tanh(\pi(0{,}5 - u))$ *(avec protocole à 3 bras)*
 
 ---
 

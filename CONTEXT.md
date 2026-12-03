@@ -8,7 +8,7 @@
 
 ## Le modèle en 3 phrases
 
-Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœud possède une variable de **doute u ∈ [0,1]** qui module dynamiquement la polarité de son couplage avec ses voisins. Quand u ≈ 0 ou u ≈ 1, le nœud est "hérétique" — il pousse activement contre le consensus, empêchant l'effondrement synchrone. La connectivité du réseau détermine si ce mécanisme peut fonctionner : au-delà d'un certain **degré de couplage** (degré harmonique k_harm ≈ 6), le réseau entre dans une **dead zone** où aucune entrée ne réactive la diversité. Le phénomène est réel ; sa cause n'est **pas** spectrale — sur graphes figés, un anneau à 8 voisins meurt de plus en plus quand on l'agrandit alors que son λ₂ s'effondre (preuve refaite le 11/11/2026 ; l'ancienne tournait sur un graphe recâblé). La séparation en λ₂ ≈ 2.31 observée sur le jeu initial (BA/ER) est une frontière **corrélationnelle** : λ₂ y covarie avec le degré.
+Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœud possède une variable de **doute u ∈ [0,1]** qui module dynamiquement la polarité de son couplage avec ses voisins. En parallèle, une fraction fixe (15 %) de nœuds dits « hérétiques » reçoit le stimulus externe avec polarité inversée (-I_stim), empêchant l'effondrement synchrone sous forçage (ils sont inactifs à I_stim=0, cf. `p24`). La connectivité du réseau détermine si ce mécanisme peut fonctionner : au-delà d'un certain **degré de couplage** (degré harmonique k_harm ≈ 6), le réseau entre dans une **dead zone** où aucune entrée ne réactive la diversité. Le phénomène est réel ; sa cause n'est **pas** spectrale — sur graphes figés, un anneau à 8 voisins meurt de plus en plus quand on l'agrandit alors que son λ₂ s'effondre (preuve refaite le 11/11/2026 ; l'ancienne tournait sur un graphe recâblé). La séparation en λ₂ ≈ 2.31 observée sur le jeu initial (BA/ER) est une frontière **corrélationnelle** : λ₂ y covarie avec le degré. *(Mise à jour 03/12/2026 : `experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py` montre que dans le code actuel la frontière en k_harm provient du facteur multiplicatif k_harm de `topology.py` combiné à la plasticité `dw_learning`, plutôt que d'un échantillonnage en champ moyen.)*
 
 ---
 
@@ -17,10 +17,10 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 | Terme | Définition |
 |-------|------------|
 | **u** | Variable de doute constitutionnel ∈ [0,1]. Module la polarité du couplage. Le mécanisme central du modèle. |
-| **Hérétique** | Nœud avec u ≈ 0 ou u ≈ 1. S'oppose activement au consensus local. Ratio typique : 15%. |
-| **Dead zone** | Régime BA m≥5 où H_cog ≈ 0 quelle que soit l'entrée. Gouvernée par le **degré de couplage** (k_harm ≈ 6) via un mécanisme d'échantillonnage en champ moyen — **pas** par λ₂. L'ancien nom « dead zone *spectrale* » est abandonné : il nommait une cause réfutée. |
+| **Hérétique** | Nœud recevant le stimulus externe avec polarité inversée (`-I_stim`), indépendamment de `u`. Ratio typique : 15 %. Inactif si `I_stim = 0` (`p24`). |
+| **Dead zone** | Régime BA m≥5 où H_cog ≈ 0 quelle que soit l'entrée. Gouvernée par le **degré de couplage** (k_harm ≈ 6) dans le code actuel (`p28` montre l'implication du gain `k_harm` et de `dw_learning`) — **pas** par λ₂. L'ancien nom « dead zone *spectrale* » est abandonné : il nommait une cause réfutée. |
 | **FULL** | Configuration normale — u dynamique actif. |
-| **FROZEN_U** | Ablation — u gelé à sa valeur initiale. Sert de baseline. Corrélation moyenne entre trajectoires : 0.007 (FULL) → 0.658 (FROZEN_U), séparation complète sur 30 graines. |
+| **FROZEN_U** | Ablation — u gelé à sa valeur initiale. Geler `u` bas (`0.05`) synchronise le réseau (`0.007 → 0.658`, séparation complète sur 30 graines), mais geler `u` haut désynchronise autant que FULL (`p17`/`p19`) : l'ablation isole le régime de couplage réglé par `u`. |
 | **H_cog** | Entropie cognitive (5 bins) — mesure la diversité des états. H_cog > 0 = réseau fonctionnel. |
 | **H_cont** | Entropie continue (100 bins) — mesure plus fine, utile pour comparaisons cross-conditions. |
 | **Levitating Sigmoid** | `w(u) = tanh(π(0.5−u)) + δ`. Remplace la fonction linéaire (1−2u) — élimine la singularité à u=0.5. |
@@ -37,7 +37,7 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 | 1 | **Dead zone** — un seuil de **degré de couplage** sépare réseaux fonctionnels et morts (k_harm ≈ 6) ; la séparation en λ₂ ≈ 2.31 du jeu initial est **corrélationnelle**, pas causale | graphes figés : anneau k=8 mort à 3 % → 97 % (N=100→400) pendant que λ₂ s'effondre ; k=6 : 0 % ; k=10 : 97-100 % | `experiments/fable_audit_20261111/` (11/11 — l'ancienne preuve tournait sur graphe recâblé) |
 | 2 | **Intelligence topologique** — dans FULL, les hubs ont des trajectoires plus structurées que la périphérie (`FROZEN_U` : corrélation nulle, \|r\| ≤ 0.04) | V6.0.0 : r=−0.221 (p=6.2e-7, `lz_tail` BA m=3 I=0.3) et r=−0.324 (p=1.1e-13, BA m=5 I=0) ; r=−0.716 pré-01/05 (amplifié par l'ancien rewiring non conservatif) | `experiments/lz_per_node.py` (versionné le 19/10) |
 | 3 | ⚫ **RÉFUTÉ — Transition événementielle** (voir la note sous ce tableau) | 0/9 configurations positives au rejeu | `experiments/event_phase_transition_rerun_20260711.py` (versionné le 05/08) |
-| 4 | **Chimère — classe distincte** — R=0.141 (Mem4ristor) vs R=0.766 (Abrams-Strogatz 2004), rejoué au bit près | Deux mécanismes séparables | `experiments/reviewer2_chimera_comparison.py` (versionné le 19/10) |
+| 4 | **Régime distinct d'Abrams–Strogatz** (aucune chimère revendiquée, corrigé le 27/11/2026) — R=0.141 (Mem4ristor) vs R=0.766 (Abrams-Strogatz 2004), rejoué au bit près | Deux mécanismes séparables | `experiments/reviewer2_chimera_comparison.py` (versionné le 19/10) |
 | 5 | **u = filtre anti-synchronisation** — bloquer u transforme le réseau en meute synchronisée | corrélation 0.007 → 0.658, séparation complète (Cohen d ≈ 9, 30 graines) | `p2_sigma_social_ablation.py` |
 
 > ⚫ **Finding 3 — RÉFUTÉ le 11/07/2026.** Le résultat d'avril — *« forcer un nœud périphérique
@@ -64,27 +64,28 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
 | `experiments/` | 69 scripts d'expérience classés par tier (1=finding, 2=validation, 3=robustesse) | [FOLDER_SUMMARY.md](experiments/FOLDER_SUMMARY.md) |
 | `docs/` | preprint.tex (Paper 1), paper_2/, results_compendium/ | [FOLDER_SUMMARY.md](docs/FOLDER_SUMMARY.md) |
 | `figures/` | Outputs CSV + PNG générés par experiments/ | [FOLDER_SUMMARY.md](figures/FOLDER_SUMMARY.md) |
-| `tests/` | 169 tests — exit 0 (167 passed + 2 `xfail` documentés) | — |
+| `tests/` | 197 tests — exit 0 (195 passed + 2 `xfail` documentés) | — |
 | `archives/` | Code historique — ne pas modifier | [FOLDER_SUMMARY.md](archives/FOLDER_SUMMARY.md) |
 
 ---
 
-## État actuel (2026-10-19)
+## État actuel (2026-12-03)
 
 > Ce bloc datait du 2026-05-02 et était faux sur six lignes (version, branche, tests, DOI,
 > statut de publication, jalon). Corrigé le 02/08/2026 — audit externe B8, valeurs revérifiées
-> le 19/10/2026. **Source de vérité en cas de doute : `PROJECT_STATUS.md`.**
+> le 19/10/2026 puis le 03/12/2026. **Source de vérité en cas de doute : `PROJECT_STATUS.md`.**
 
 - **Version du code** : V6.0.0 (`VERSION`, `pyproject.toml`)
 - **Dernière version déposée sur Zenodo** : **V4.0.0** (2026-05-02, DOI de version
   `10.5281/zenodo.19986042`). **V5 et V6 ne sont pas déposées.**
 - **Branche active** : `main`
-- **Tests** : 169 collectés (167 passed + 2 `xfail` documentés dans `test_adversarial.py`), `pytest` exit 0
+- **Tests** : 197 collectés (195 passed + 2 `xfail` documentés dans `test_adversarial.py`), `pytest` exit 0
+- **Guardians** : **67/67 claims** (`preprint_guardian.py`) · **66/66 ancres** · **0 valeur morte** (`tex_guardian.py`)
 - **DOI** : 10.5281/zenodo.18620596 — *concept DOI*, résout toujours vers la dernière version déposée
 - **GitHub** : https://github.com/cafe-virtuel/Mem4ristor
 - **Papiers** : preprint **non soumis et non publié sur Zenodo**
-  (`docs/papers/preprint/preprint.tex` → 28 p) · paper_2 en préparation · paper_B (hardware) en préparation
-- **Prochain jalon** : voir `PROJECT_STATUS.md` §0
+  (`docs/papers/preprint/preprint.tex` → 28 p) · paper_2 en préparation · paper_B (hardware) supplanté (revendication centrale réfutée le 27/11/2026 par `experiments/p23_spice_digital_twin.py`)
+- **Prochain jalon** : voir `PROJECT_STATUS.md` §0-audit-bis et §0quater
 
 ---
 

@@ -58,7 +58,7 @@ python tools/preprint_guardian.py
 python tools/tex_guardian.py
 ```
 
-All tests and all 22 automated claim checks should pass with exit code 0.
+All tests and all 67 automated claim checks should pass with exit code 0.
 
 ---
 
@@ -84,7 +84,7 @@ Mem4ristor/
     fss_lz_sweep.py             -- Table 6 adaptive D / LZ regime sweep (C19, C22)
     spice_*.py                  -- SPICE validation scripts (C11, C20, C21)
   tools/
-    preprint_guardian.py        -- Automated CSV-to-claim verifier (22/22 claims)
+    preprint_guardian.py        -- Automated CSV-to-claim verifier (67/67 claims)
     tex_guardian.py             -- Automated LaTeX-to-CSV anchor & dead-value verifier
   tests/
     test_scientific_regression.py

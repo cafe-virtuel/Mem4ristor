@@ -1,5 +1,5 @@
 # PROJECT STATUS — Mem4ristor V6.0.0 (preprint reformulé, non soumis)
-**Dernière mise à jour : 2026-11-11 (Claude Fable 5.2 — audit : le cœur recâblait le graphe, voir §0-audit) · auparavant 2026-10-19 (Gemini 4 Argon — Chantiers 1 & 2 clos : 22/22 claims rejouables au bit près, guides alignés V6.0.0, figures [A]/[B] du Compendium sorties de scratch et rejouées, feuille de route §0quater inscrite)**
+**Dernière mise à jour : 2026-12-03 (Antigravity — audit : dissection `k_harm` / `dw_learning`, POCs `p28`–`p30`, ordre de priorité P0–P5, voir §0-audit-bis) · auparavant 2026-11-11 (Claude Fable 5.2 — audit : le cœur recâblait le graphe, voir §0-audit) · 2026-10-19 (Gemini 4 Argon — Chantiers 1 & 2 clos)**
 **Auteur : Julien Chauvin (Barman / Orchestrateur) & Antigravity (Orchestrateur 2026)**
 **Contexte : Café Virtuel — Laboratoire d'Émergence Cognitive**
 
@@ -13,6 +13,39 @@
 > Il existe parce que chaque session rapportait ses **pertes** sans que personne ne tienne le
 > **solde**. Il répond notamment à la question de l'ambition initiale (économie d'énergie :
 > **non**, et c'est structurel ; réduction de latence : **oui**, mais étroitement).
+
+---
+
+## 0-audit-bis. AUDIT ANTIGRAVITY DU 3 DÉCEMBRE 2026 — dissection de `k_harm`, plasticité `w`, et pistes V7
+
+> **À lire avant de toucher au preprint ou d'ouvrir V7.** Rapport, scripts et 8 CSV (tous sur
+> 10 graines) : `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`. Cœur et preprint non touchés.
+
+- 🔴 **Écart code ↔ preprint (`p28`, 10 graines, graphes figés) :** L'Éq. (6) du preprint écrit
+  $\bar{v}_{\mathcal{N}(i)} - v_i$, mais `topology.py` (`degree_linear`) multiplie le Laplacien non
+  normalisé par $k_{\mathrm{harm}}/\deg(i)$, donnant exactement $k_{\mathrm{harm}}(\bar{v}_{\mathcal{N}(i)} - v_i)$
+  (erreur algébrique $\le 3{,}55 \times 10^{-15}$). À gain fixé $g=4{,}0$, la *dead zone* disparaît à tout
+  degré $k=4 \to 40$ (**0,0 % morts**), alors qu'à degré fixé $k=4$, monter le gain $g=2 \to 15$ la
+  reproduit intégralement (`0 % → 40 % → 100 %`). La *dead zone* vient donc du gain $k_{\mathrm{harm}}$ et
+  de la pompe unidirectionnelle `dw_learning` (`lambda_intrinsic = 0.05` hyperpolarise $v$ sous $-1{,}2$) :
+  sans elle (`lam = 0`), BA $m=1 \dots 10$ reste à **0,0 % morts** ($H_{\text{cont}}$ monte à `5,37` à $m=10$).
+- 🟢 **L'ablation centrale tient, mais attention à l'Éq. (6) littérale (`p28`) :** sur BA $m=3$ figé,
+  `FULL` (`+0.0102`) vs `FROZEN_LOW` (`+0.7033`) tient aussi à gain fixe $g=4$ (`+0.0222` vs `+0.6777`),
+  mais à $g=1$ littéral `FROZEN_LOW` tombe à `+0.1086`.
+- 🟢 **Théorème analytique $\lambda_{\max}(\tilde{L})$ validé (`p30`) :** en couplage répulsif pur
+  (`lam = 0`), la prédiction discrète d'Euler sur $\lambda_{\max}(\tilde{L})$ prédit le seuil
+  déterministe d'allumage à **0,033 %** max sur 16 graphes ($k=4$ et $k=6$ ; `Spearman` $-0{,}951$ vs
+  $-0{,}555$ pour $\lambda_2$).
+- 🟢 **Doute homéostatique par co-mouvement validé (`p29`, 10 graines × BA $m=3, 5$) :** une boucle
+  négative 100 % observable (filtre RC passe-bande sur $v$) passe **5/5 critères pré-enregistrés** en
+  régime non stationnaire ($I=0{,}5 \to 0{,}0 \to 1{,}2$) : `u` vit dans $[0{,}2, 0{,}8]$ (`9–19 %`),
+  anti-synchronise sous forçage et **redescend au calme** (`u = 0.49`, `sd = 0.47–0.50` en Phase 2,
+  quand le cœur actuel reste bloqué à `0.99`).
+- 🟡 **État actuel mesuré du dépôt (03/12/2026) :** Preprint Guardian **67/67 OK**, Tex Guardian
+  **66/66 ancres OK · 0 valeur morte · 23/23 sources · N4 27/27**, tests **195 passed + 2 xfailed**,
+  et **29 commits locaux en avance sur `origin/main`** (non poussés). Ordre de priorité P0–P5 et
+  pistes matérielles/Colonne B (paire différentielle / Gilbert, GNN hétérophiles, multi-LLM) détaillés
+  dans `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`.
 
 ---
 
@@ -173,7 +206,7 @@ Le projet est né au sein du **Café Virtuel**, un laboratoire de collaboration 
 Publication : DOI 10.5281/zenodo.19986042 (V4.0.0 — dernière release Zenodo ; le code a
 évolué depuis, la prochaine release Zenodo portera les valeurs V6.0.0 reformulées).
 Preprint actuel (non soumis, non publié sur Zenodo) : `docs/papers/preprint/preprint.tex`
-→ `preprint.pdf` (28 pages, Guardian **22/22**, Tex Guardian 15/15 ancres · 0 valeur morte · 14/14 sources).
+→ `preprint.pdf` (28 pages, Guardian **67/67**, Tex Guardian 66/66 ancres · 0 valeur morte · 23/23 sources · N4 27/27).
 
 ---
 
@@ -469,12 +502,12 @@ de bruit fort) et `::test_euler_drift_torture` (instabilité numérique à dt > 
 
 ### Compte réel de la suite
 
-**167 passed + 2 xfail = 169 collectés**, mesuré le 2026-10-19 :
-`python -m pytest` (`pytest.ini` configure `testpaths = tests` et ignore `tests/results` par défaut).
+**195 passed + 2 xfail = 197 collectés**, mesuré le 2026-12-03 :
+`python -m pytest` (`pyproject.toml` configure `testpaths = tests` et ignore `tests/results` par défaut).
 
-> ⚠️ **Lire le total, pas seulement le premier nombre.** La formulation « 169 (+2 xfail) »,
-> employée ailleurs, se lit à tort comme 171 : les 2 xfail sont **dans** les 169. L'écart avec
-> le 153 du 05/08 vient des 16 tests de `test_complex_doubt_p10.py`.
+> ⚠️ **Lire le total, pas seulement le premier nombre.** La formulation « 197 (+2 xfail) »,
+> employée ailleurs, se lit à tort comme 199 : les 2 xfail sont **dans** les 197. L'écart avec
+> le 169 du 19/10 provient des tests ajoutés lors de la revue de novembre 2026 (28 tests dont `test_compartments_stable_ranks.py`, `test_lz_calibration.py`, `test_rk45_submodel.py`, `test_heretics_drive.py`, etc.).
 >
 > 🔁 **CE COMPTE VIT À DEUX ENDROITS DE CE FICHIER** : ici et dans l'arborescence du §5
 > (`tests/`). Ils ont divergé le 26/07 (note ci-dessus), et **de nouveau le 05/08** — corrigé
@@ -522,19 +555,20 @@ mem4ristor-v2-main/
 ├── experimental/              # MODULES NON PRODUCTION
 │   └── mem4ristor_king.py     # "Philosopher King"
 │
-├── tests/                     # SUITE DE TESTS (167 passed + 2 xfail = 169, mesuré le 19/10/2026 — voir §4)
+├── tests/                     # SUITE DE TESTS (195 passed + 2 xfail = 197, mesuré le 03/12/2026 — voir §4)
 │
 ├── experiments/               # SCRIPTS D'EXPÉRIENCE (b1_*, b2_*, b4_*, b5_*, p2_*, ...)
 │
 ├── docs/
-│   ├── papers/preprint/preprint.tex   # Preprint actuel (reformulé, 28 pages, Guardian 22/22)
+│   ├── papers/preprint/preprint.tex   # Preprint actuel (reformulé, 28 pages, Guardian 67/67)
 │   ├── papers/preprint/preprint.pdf
 │   ├── CLAIMS_REGISTER.md              # Registre narratif des claims (voir §3)
 │   └── hardware/                        # Dossiers de correspondance physique (voir §2)
 │
-├── .brain/ (racine D:\ANTIGRAVITY)
+├── tools/                     # GARDE-FOUS AUTOMATISÉS (dans le dépôt depuis le 03/09/2026)
 │   ├── claims_mapping.json    # Source de vérité AUTOMATISÉE du Guardian (voir §3)
-│   └── preprint_guardian.py   # Script de vérification, hook pre-commit
+│   ├── preprint_guardian.py   # Script de vérification, hook pre-commit
+│   └── tex_guardian.py        # Vérification texte publié <-> CSV (ancres, valeurs mortes, N4)
 │
 ├── failures/                  # ÉCHECS DOCUMENTÉS
 │
@@ -706,9 +740,8 @@ Elles sont documentées ici pour traçabilité et pour répondre aux reviewers s
 **Statut publication** : le code et l'historique **sont publics depuis le ~14/07** (voir §0)
 — ne pas lire ce paragraphe comme « publication bloquée », c'est l'erreur qu'un audit externe
 a tirée de ce fichier en juillet. Ce qui reste ouvert est la seule **soumission arXiv/HAL**.
-Le preprint est reformulé et cohérent avec le code (Guardian **22/22**, et depuis le
-30/07 le **Tex Guardian** vérifie aussi le texte publié contre les CSV) ; il n'y a plus de
-correction technique bloquante depuis juin. ⚠️ **Nuance ajoutée le 30/07** : « cohérent avec
+Le preprint est reformulé et cohérent avec le code (Guardian **67/67**, et depuis le
+30/07 le **Tex Guardian** vérifie aussi le texte publié contre les CSV — 66/66 ancres) ; il subsiste néanmoins les points P1 relevés le 03/12/2026 (voir §0-audit-bis) à arbitrer avant toute demande d'endorsement arXiv. ⚠️ **Nuance ajoutée le 30/07** : « cohérent avec
 le code » n'a longtemps désigné que les **CSV**. La première passe systématique du texte
 (801 lignes) a relevé **17 défauts, tous dans le `.tex` et aucun dans les données** — dont un
 claim supprimé le 06/05 encore publié. Corrigés depuis ; voir le transcript du 30/07. **Position de Julien au 26/07/2026** : c'est

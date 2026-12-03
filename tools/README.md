@@ -17,7 +17,7 @@ pip install -r requirements.txt && pip install -e .
 python tools/preprint_guardian.py
 ```
 
-Sortie attendue : `Claims verifiees : 22 / OK : 22 / BLOQUEES : 0`.
+Sortie attendue : `Claims verifiees : 67 / OK : 67 / BLOQUEES : 0`.
 Le code de retour est **non nul** si un seul chiffre publié ne correspond plus à ses données.
 
 ---
@@ -26,13 +26,13 @@ Le code de retour est **non nul** si un seul chiffre publié ne correspond plus 
 
 ### `preprint_guardian.py` — le chiffre publié vient-il bien du CSV ?
 
-Pour chacun des **22 claims** décrits dans [`../docs/CLAIMS_REGISTER.md`](../docs/CLAIMS_REGISTER.md),
+Pour chacun des **67 claims** (22 claims historiques décrits dans [`../docs/CLAIMS_REGISTER.md`](../docs/CLAIMS_REGISTER.md) + 45 ajoutés lors des audits de novembre 2026),
 il ouvre le CSV de `figures/`, recalcule la valeur, et la compare à ce qui est écrit dans le
 preprint, avec la tolérance déclarée dans `claims_mapping.json`.
 
 | commande | ce qu'elle fait |
 |---|---|
-| `python tools/preprint_guardian.py` | vérifie les 22 claims, rapport détaillé |
+| `python tools/preprint_guardian.py` | vérifie les 67 claims, rapport détaillé |
 | `... --fast` | idem, sortie courte |
 | `... --claim C18` | un seul claim |
 | `... --self-test` | **contrôle positif** — voir plus bas |
@@ -86,10 +86,9 @@ il porte aussi, en clair, les notes des corrections passées.
 ## Ce que cet appareil ne fait pas
 
 Il mesure la **reproductibilité**, pas la **justesse scientifique**. Il garantit qu'un chiffre
-publié vient bien de ses données ; il ne dit rien de la pertinence de la grandeur mesurée. Un
-exemple ouvert et documenté : la calibration de la complexité LZ
-(cf. `docs/audits/2026-08-02/`) — les comparaisons à durée constante tiennent, les seuils
-absolus sont en cours de révision.
+publié vient bien de ses données ; il ne dit rien de la pertinence de la grandeur mesurée. La calibration
+de la complexité LZ (initialement ouverte dans `docs/audits/2026-08-02/`) a depuis été mesurée le
+27/11/2026 par `experiments/p21_lz_calibration.py` (claims `C36–C44` : indice relatif sans ancre absolue).
 
 Deux limites connues, écrites parce qu'elles ont été payées :
 
@@ -106,4 +105,4 @@ Deux limites connues, écrites parce qu'elles ont été payées :
 
 `requirements.txt` ne pose que des versions **planchers**. Les chiffres publiés ont été produits
 avec numpy 2.2.6 / scipy 1.16.3 / pandas 2.3.1. Les garde-fous ont été rejoués le 3 septembre
-2026 avec numpy 2.5.2 / scipy 1.18.1 / pandas 3.0.5 : **22/22 dans les deux environnements**.
+2026 avec numpy 2.5.2 / scipy 1.18.1 / pandas 3.0.5 : **22/22 dans les deux environnements** — puis **67/67 claims et 66/66 ancres** vérifiés au 3 décembre 2026.
