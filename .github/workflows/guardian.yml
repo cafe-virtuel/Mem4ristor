@@ -17,7 +17,7 @@ on:
 
 jobs:
   guardian:
-    name: 67 claims verifies contre leurs donnees
+    name: 77 claims verifies contre leurs donnees
     runs-on: ubuntu-latest
 
     steps:

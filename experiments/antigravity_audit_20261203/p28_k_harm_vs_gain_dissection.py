@@ -35,6 +35,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+FIGURES = ROOT / "figures"
 sys.path.insert(0, str(ROOT / "src"))
 
 from mem4ristor.core import Mem4Network  # noqa: E402
@@ -51,15 +52,20 @@ DEAD_THRESHOLD = 0.10
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        for r in rows:
-            w.writerow({
-                k: (f"{v:.8g}" if isinstance(v, float) else v)
-                for k, v in r.items()
-            })
+    targets = [path]
+    fig_path = FIGURES / path.name
+    if fig_path != path:
+        targets.append(fig_path)
+    for out_path in targets:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with out_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            for r in rows:
+                w.writerow({
+                    k: (f"{v:.8g}" if isinstance(v, float) else v)
+                    for k, v in r.items()
+                })
 
 
 def part1_algebra() -> list[dict]:

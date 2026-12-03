@@ -96,9 +96,9 @@
     "colonne": "mi_mean",
     "expected": 1.7118,
     "tolerance": 0.05,
-    "unit": "nats",
+    "unit": "bits",
     "statut": "OK",
-    "note": "Ajoute 2026-06-12, mis a jour apres montee a 10 seeds. Avec C08 : ratio lattice 2.85x. BA m=3 : FULL 0.4875, FROZEN 1.6625 -> 3.41x (cite dans le preprint, pas mappe separement)."
+    "note": "Ajoute 2026-06-12, mis a jour apres montee a 10 seeds (unite corrigee en bits le 2026-12-03 : metrics.py utilise np.log2). Avec C08 : ratio lattice 2.85x. BA m=3 : FULL 0.4875, FROZEN 1.6625 -> 3.41x (cite dans le preprint, pas mappe separement)."
   },
   "C09": {
     "description": "ART hard H_min_post vs V4",
@@ -853,5 +853,115 @@
     "unit": "bits",
     "statut": "OK",
     "note": "Ajoute 2026-11-28 (restes de l'avis Qwen, B8). Produit par experiments/p27_dt_convergence_table1.py. Remplace l'affirmation « systematic sweep, 20,000 steps, transient ~500 steps, std ~0.016 » : ce balayage n'a jamais existe (fusion de LIMIT-04 de mars, anciens bins, et de dt_sensitivity.py du 27/04, temps fixe), et les deux precedent le bruit Euler-Maruyama du 1er mai."
+  },
+  "C68": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- H_cog sur Random-Regular k=40 a gain fixe g=4 (pas de dead zone)",
+    "csv": "p28_dissection_2x2.csv",
+    "row_filter": {"arm": "sweep_degree_fixed_gain", "param_k_or_m": "40", "gain_g": "4"},
+    "colonne": "H_cog_mean",
+    "expected": 0.644509,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C69": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- H_cog sur BA m=25 a gain fixe g=4 (k_harm=32.93, 0% dead)",
+    "csv": "p28_dissection_2x2.csv",
+    "row_filter": {"arm": "ba_true_mean_g4", "param_k_or_m": "25", "gain_g": "4"},
+    "colonne": "H_cog_mean",
+    "expected": 0.648321,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C70": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- fraction morte sur RR k=4 a gain g=8 (transition par gain seul)",
+    "csv": "p28_dissection_2x2.csv",
+    "row_filter": {"arm": "sweep_gain_fixed_degree", "param_k_or_m": "4", "gain_g": "8"},
+    "colonne": "dead_frac",
+    "expected": 0.4,
+    "tolerance": 0.05,
+    "unit": "frac",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C71": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- fraction morte sur RR k=4 a gain g=10 (dead zone complete par gain)",
+    "csv": "p28_dissection_2x2.csv",
+    "row_filter": {"arm": "sweep_gain_fixed_degree", "param_k_or_m": "4", "gain_g": "10"},
+    "colonne": "dead_frac",
+    "expected": 1.0,
+    "tolerance": 0.05,
+    "unit": "frac",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C72": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- H_cont BA m=10 sans plasticite (lambda_intrinsic=0)",
+    "csv": "p28_dissection_ba.csv",
+    "row_filter": {"lambda_intrinsic": "0", "m": "10"},
+    "colonne": "H_cont_mean",
+    "expected": 5.366225,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C73": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- amplitude temporelle BA m=10 sans plasticite (lambda_intrinsic=0)",
+    "csv": "p28_dissection_ba.csv",
+    "row_filter": {"lambda_intrinsic": "0", "m": "10"},
+    "colonne": "amp_t_mean",
+    "expected": 1.700467,
+    "tolerance": 0.05,
+    "unit": "amp_t",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C74": {
+    "description": "sec:lambda2 (dissection p28, graphe fige) -- H_cont BA m=10 avec plasticite par defaut (lambda_intrinsic=0.05)",
+    "csv": "p28_dissection_ba.csv",
+    "row_filter": {"lambda_intrinsic": "0.05", "m": "10"},
+    "colonne": "H_cont_mean",
+    "expected": 2.673141,
+    "tolerance": 0.05,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C75": {
+    "description": "sec:lambda2 (dissection p28, anneau k=8 N=400) -- H_cog a D_eff fixe (0.015), suppression du biais 1/sqrt(N)",
+    "csv": "p28_dissection_d5.csv",
+    "row_filter": {"mode": "fixed_Deff", "N": "400"},
+    "colonne": "H_cog_mean",
+    "expected": 0.306090,
+    "tolerance": 0.02,
+    "unit": "bits",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C76": {
+    "description": "sec:lambda2 (dissection p28, ablation BA m=3 figee) -- synchronie FROZEN_LOW sous Eq. 6 litterale (gain g=1)",
+    "csv": "p28_dissection_ablation.csv",
+    "row_filter": {"variant": "true_Eq6_g1_lam005", "arm": "FROZEN_LOW"},
+    "colonne": "sync_mean",
+    "expected": 0.108605,
+    "tolerance": 0.02,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
+  },
+  "C77": {
+    "description": "sec:lambda2 (dissection p28, ablation BA m=3 figee) -- synchronie FROZEN_LOW sous moyennage a gain g=4",
+    "csv": "p28_dissection_ablation.csv",
+    "row_filter": {"variant": "true_Eq6_g4_lam005", "arm": "FROZEN_LOW"},
+    "colonne": "sync_mean",
+    "expected": 0.677710,
+    "tolerance": 0.02,
+    "unit": "sync",
+    "statut": "OK",
+    "note": "Ajoute 2026-12-03 (preprint V6.0.1, dissection p28). Produit par experiments/antigravity_audit_20261203/p28_k_harm_vs_gain_dissection.py."
   }
 }

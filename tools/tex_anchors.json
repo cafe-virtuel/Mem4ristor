@@ -155,16 +155,36 @@
     {"id": "alpha-crit-hopf",  "claim": "C06", "value": "0.296", "context": "Hopf bifurcation",
      "note": "alpha_crit. CSV: 0.2955."},
     {"id": "ablations-vs-benchmarks", "claim": "C14", "value": "0.002", "context": "Table~\\ref{tab:ablations}), the lattice being",
-     "note": "Legende de tab:benchmarks : le renvoi a la valeur BA m=3 (0.002 +/- 0.009) qui justifie que le lattice soit le choix conservateur. Ancre le lien entre les deux tableaux, celui-la meme qui manquait quand ils se contredisaient. Remplace l'ancienne ancre 'bench-lattice-sync', dont le contexte ('lattice value') a disparu avec la reecriture de la legende le 30/07."}
+     "note": "Legende de tab:benchmarks : le renvoi a la valeur BA m=3 (0.002 +/- 0.009) qui justifie que le lattice soit le choix conservateur. Ancre le lien entre les deux tableaux, celui-la meme qui manquait quand ils se contredisaient. Remplace l'ancienne ancre 'bench-lattice-sync', dont le contexte ('lattice value') a disparu avec la reecriture de la legende le 30/07."},
+    {"id": "p28-rr-k40-hcog", "claim": "C68", "value": "0.64", "context": "at $k = 40$, $0/10$ dead runs with $H_{\\text{cog}} = 0.64$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-ba-m25-hcog", "claim": "C69", "value": "0.65", "context": "with $H_{\\text{cog}} = 0.65$ at $m=25, g=4$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-rr-k4-g8-dead", "claim": "C70", "value": "0.40", "context": "dead fraction $0.40$ at $g = 8$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-rr-k4-g10-dead", "claim": "C71", "value": "1.00", "context": "and $1.00$ at $g = 10$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-ba-m10-nolam-hcont", "claim": "C72", "value": "5.37", "context": "to $5.37$ bits ($\\lambda_{\\text{learn}} = 0$)",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-ba-m10-nolam-ampt", "claim": "C73", "value": "1.70", "context": "amplitude jumps from $0.029$ to $1.70$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-ba-m10-lam-hcont", "claim": "C74", "value": "2.67", "context": "rises from $2.67$ bits ($\\lambda_{\\text{learn}} = 0.05$)",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-d5-n400-fixed-deff", "claim": "C75", "value": "0.31", "context": "($H_{\\text{cog}} = 0.31$ at $N = 400$)",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-abl-g1-frozen", "claim": "C76", "value": "0.109", "context": "reduces \\texttt{FROZEN\\_LOW} synchrony to $0.109$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."},
+    {"id": "p28-abl-g4-frozen", "claim": "C77", "value": "0.678", "context": "restores the complete separation ($0.022$ vs.\\ $0.678$",
+     "note": "Ajoute 2026-12-03 (V6.0.1, sec:lambda2 dissection p28)."}
   ],
 
   "dettes_ouvertes": [
     {"value": "0.658", "claim": "C15",
      "motif": "PAS une derive : vient d'un AUTRE harnais. p2_sigma_social_ablation.csv (set de graines canonique, 5000 pas) donne FROZEN_U=0.658187, tandis que C15/tab:ablations vient de ablation_coordination.py (graines 0-9, 3000 pas) et donne 0.696680. Les deux chiffres sont exacts chez eux. LE DEFAUT RESTANT EST DE PROSE : le preprint ne dit nulle part qu'il cite deux harnais differents. Acquitte ici pour ne pas masquer le vrai probleme derriere une fausse alerte numerique.",
-     "dette": "OUVERTE au 2026-07-30 — nommer le harnais a chaque citation, ou unifier les protocoles."},
+     "dette": "RESOLUE en V6.0.1 (2026-12-03) — les deux harnais sont desormais nommes explicitement a chaque citation dans Abstract, Intro, §4, §4.2, Conclusion et Limitations."},
     {"value": "0.007", "claim": "C14",
      "motif": "Meme raison : p2_sigma_social_ablation.csv donne FULL=0.007211 (5000 pas, graines canoniques) contre 0.002312 pour C14 (3000 pas, graines 0-9). Exact chez lui.",
-     "dette": "OUVERTE au 2026-07-30 — idem."}
+     "dette": "RESOLUE en V6.0.1 (2026-12-03) — idem."}
   ],
 
   "non_ancres_connus": [

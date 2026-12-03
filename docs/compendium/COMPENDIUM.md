@@ -61,9 +61,9 @@ les commits, toutes les erreurs, tous les revirements sont publics.
 |--|--|
 | ⏱ Durée | 13 mois de travail actif (août 2025 → septembre 2026) |
 | ✅ Tests automatisés | **197 collectés, 0 échec** (195 passés + 2 `xfail` documentés) |
-| 🔒 Valeurs publiées sous garde-fou | **67 claims, 67/67 vérifiées** (et **66/66 ancres** LaTeX) à chaque commit *et* en CI publique |
-| 🔁 Rejouables depuis un clone neuf | **22 des 22** claims initiaux rejoués le 19/10 (`0.000e+00`, §9) ; **67/67** vérifiés au 03/12 |
-| 📄 Papiers | 1 preprint **ni soumis ni déposé en V6** · paper_2 en préparation · paper_B (hardware) supplanté (27/11/2026) |
+| 🔒 Valeurs publiées sous garde-fou | **77 claims, 77/77 vérifiées** (et **76/76 ancres** LaTeX) à chaque commit *et* en CI publique |
+| 🔁 Rejouables depuis un clone neuf | **22 des 22** claims initiaux rejoués le 19/10 (`0.000e+00`, §9) ; **77/77** vérifiés au 03/12 |
+| 📄 Papiers | 1 preprint **V6.0.1 aligné (32 p), ni soumis ni déposé** · paper_2 en préparation · paper_B (hardware) supplanté (27/11/2026) |
 | 🔖 DOI Zenodo | [10.5281/zenodo.18620596](https://doi.org/10.5281/zenodo.18620596) *(dernier dépôt : V4.0.0)* |
 | 💰 Financement | 0 € institutionnel |
 

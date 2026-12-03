@@ -49,10 +49,10 @@ découpage en classes — c'est le résultat **le moins attaquable** du papier.
 
 ### 1.2 Ce n'est pas une impression : c'est re-testé automatiquement
 
-**67 valeurs publiées** — dans le papier ou dans le registre des claims — sont recalculées depuis
-leurs données à **chaque commit** et comparées à ce qui est écrit : **67/67 au 03/12/2026** (22 claims initiaux + 45 ajoutés en novembre 2026).
-Depuis le 30/07, un **second** contrôle compare le *texte publié* à ses sources (**66 ancrages**,
-registre des valeurs remplacées, audit des scripts cités — **23/23 sources**, **27/27 producteurs CSV**) ; il est **bloquant** depuis le 31/07.
+**77 valeurs publiées** — dans le papier ou dans le registre des claims — sont recalculées depuis
+leurs données à **chaque commit** et comparées à ce qui est écrit : **77/77 au 03/12/2026** (22 claims initiaux + 45 ajoutés en novembre 2026 + 10 ancrant la dissection `p28` en V6.0.1).
+Depuis le 30/07, un **second** contrôle compare le *texte publié* à ses sources (**76 ancrages**,
+registre des valeurs remplacées, audit des scripts cités — **33/33 sources**, **32/32 producteurs CSV**) ; il est **bloquant** depuis le 31/07.
 Très peu de laboratoires ont cet appareil.
 
 ⚠️ **Et il a une limite qu'on a payée pour connaître.** Jusqu'au 06/08, un claim ne pouvait
@@ -104,7 +104,7 @@ hypothèse initiale est plus crédible qu'un projet qui n'en trouve jamais.
 > gain $g=2 \to 15$ la reproduit (`0 % → 40 % → 100 %`). Le vrai coupable est la pompe unidirectionnelle
 > `dw_learning` (`lambda_intrinsic = 0.05`) : coupée (`0.0`), BA $m=1\dots 10$ reste à **0,0 % morts**, et
 > l'allumage en couplage répulsif pur obéit au théorème en $\lambda_{\max}(\tilde{L})$ à **0,033 %** près (`p30`).
-> 📁 `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` (`p28`, `p30`)
+> 📁 `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` (`p28`, `p30`) · intégré dans `preprint.tex` **V6.0.1** (03/12/2026) : Éq. (6)/(10), Annexes A/C et §4.5–§7 alignés sur le code sans modifier `src/mem4ristor/`.
 
 ### 1.4 La prédiction falsifiable — la force la plus sous-estimée du projet
 

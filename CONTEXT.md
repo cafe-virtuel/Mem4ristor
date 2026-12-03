@@ -80,11 +80,11 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
   `10.5281/zenodo.19986042`). **V5 et V6 ne sont pas déposées.**
 - **Branche active** : `main`
 - **Tests** : 197 collectés (195 passed + 2 `xfail` documentés dans `test_adversarial.py`), `pytest` exit 0
-- **Guardians** : **67/67 claims** (`preprint_guardian.py`) · **66/66 ancres** · **0 valeur morte** (`tex_guardian.py`)
+- **Guardians** : **77/77 claims** (`preprint_guardian.py`) · **76/76 ancres** · **0 valeur morte** (`tex_guardian.py`, 33/33 sources, N4 32/32)
 - **DOI** : 10.5281/zenodo.18620596 — *concept DOI*, résout toujours vers la dernière version déposée
 - **GitHub** : https://github.com/cafe-virtuel/Mem4ristor
-- **Papiers** : preprint **non soumis et non publié sur Zenodo**
-  (`docs/papers/preprint/preprint.tex` → 28 p) · paper_2 en préparation · paper_B (hardware) supplanté (revendication centrale réfutée le 27/11/2026 par `experiments/p23_spice_digital_twin.py`)
+- **Papiers** : preprint **V6.0.1 aligné sur le code, non soumis et non publié sur Zenodo**
+  (`docs/papers/preprint/preprint.tex` → 32 p) · paper_2 en préparation · paper_B (hardware) supplanté (revendication centrale réfutée le 27/11/2026 par `experiments/p23_spice_digital_twin.py`)
 - **Prochain jalon** : voir `PROJECT_STATUS.md` §0-audit-bis et §0quater
 
 ---

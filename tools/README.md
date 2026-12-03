@@ -17,7 +17,7 @@ pip install -r requirements.txt && pip install -e .
 python tools/preprint_guardian.py
 ```
 
-Sortie attendue : `Claims verifiees : 67 / OK : 67 / BLOQUEES : 0`.
+Sortie attendue : `Claims verifiees : 77 / OK : 77 / BLOQUEES : 0`.
 Le code de retour est **non nul** si un seul chiffre publié ne correspond plus à ses données.
 
 ---
@@ -26,13 +26,13 @@ Le code de retour est **non nul** si un seul chiffre publié ne correspond plus 
 
 ### `preprint_guardian.py` — le chiffre publié vient-il bien du CSV ?
 
-Pour chacun des **67 claims** (22 claims historiques décrits dans [`../docs/CLAIMS_REGISTER.md`](../docs/CLAIMS_REGISTER.md) + 45 ajoutés lors des audits de novembre 2026),
+Pour chacun des **77 claims** (22 claims historiques décrits dans [`../docs/CLAIMS_REGISTER.md`](../docs/CLAIMS_REGISTER.md) + 45 ajoutés en novembre 2026 + 10 pour `p28` en V6.0.1),
 il ouvre le CSV de `figures/`, recalcule la valeur, et la compare à ce qui est écrit dans le
 preprint, avec la tolérance déclarée dans `claims_mapping.json`.
 
 | commande | ce qu'elle fait |
 |---|---|
-| `python tools/preprint_guardian.py` | vérifie les 67 claims, rapport détaillé |
+| `python tools/preprint_guardian.py` | vérifie les 77 claims, rapport détaillé |
 | `... --fast` | idem, sortie courte |
 | `... --claim C18` | un seul claim |
 | `... --self-test` | **contrôle positif** — voir plus bas |

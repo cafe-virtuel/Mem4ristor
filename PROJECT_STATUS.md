@@ -1,5 +1,5 @@
-# PROJECT STATUS — Mem4ristor V6.0.0 (preprint reformulé, non soumis)
-**Dernière mise à jour : 2026-12-03 (Antigravity — audit : dissection `k_harm` / `dw_learning`, POCs `p28`–`p30`, ordre de priorité P0–P5, voir §0-audit-bis) · auparavant 2026-11-11 (Claude Fable 5.2 — audit : le cœur recâblait le graphe, voir §0-audit) · 2026-10-19 (Gemini 4 Argon — Chantiers 1 & 2 clos)**
+# PROJECT STATUS — Mem4ristor V6.0.1 (preprint aligné sur le code, non soumis)
+**Dernière mise à jour : 2026-12-03 (Antigravity — P0 hygiène/push + P1 Preprint V6.0.1 aligné sur le code/p28 et recompilé 32 p., voir §0-audit-bis) · auparavant 2026-11-11 (Claude Fable 5.2) · 2026-10-19 (Gemini 4 Argon)**
 **Auteur : Julien Chauvin (Barman / Orchestrateur) & Antigravity (Orchestrateur 2026)**
 **Contexte : Café Virtuel — Laboratoire d'Émergence Cognitive**
 
@@ -41,11 +41,9 @@
   régime non stationnaire ($I=0{,}5 \to 0{,}0 \to 1{,}2$) : `u` vit dans $[0{,}2, 0{,}8]$ (`9–19 %`),
   anti-synchronise sous forçage et **redescend au calme** (`u = 0.49`, `sd = 0.47–0.50` en Phase 2,
   quand le cœur actuel reste bloqué à `0.99`).
-- 🟡 **État actuel mesuré du dépôt (03/12/2026) :** Preprint Guardian **67/67 OK**, Tex Guardian
-  **66/66 ancres OK · 0 valeur morte · 23/23 sources · N4 27/27**, tests **195 passed + 2 xfailed**,
-  et **29 commits locaux en avance sur `origin/main`** (non poussés). Ordre de priorité P0–P5 et
-  pistes matérielles/Colonne B (paire différentielle / Gilbert, GNN hétérophiles, multi-LLM) détaillés
-  dans `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`.
+- 🟡 **État actuel mesuré du dépôt (03/12/2026 — post P0+P1 V6.0.1) :**
+  - **Preprint V6.0.1 recompilé (`docs/papers/preprint/preprint.pdf`, 32 pages)** : 9 corrections locales (date, contradictions A1/B5, unités `bits`, nom d'entropie spatiale, Éq. 11 scalaire, complexité rewiring, ART, Annexes A & C, distinction explicite des 2 harnais d'ablation `0.007→0.658` vs `0.002→0.697`) **+** réécriture honnête et alignée sur le code pour Éq. (6)/(10), `k_harm` et la dissection `p28` (`C68`–`C77`).
+  - Preprint Guardian **77/77 OK**, Tex Guardian **76/76 ancres OK · 0 valeur morte · 33/33 sources · N4 32/32**, tests **195 passed + 2 xfailed** (`pytest` exit 0). Ordre de priorité P2–P5 et pistes (`p29`, `p30`, paire différentielle / Gilbert, GNN hétérophiles, multi-LLM) dans `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`.
 
 ---
 
