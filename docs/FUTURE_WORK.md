@@ -1470,10 +1470,13 @@ laisser hors du dépôt reviendrait à la perdre. 🧩
 1. **P0 — Hygiène & clôture V6 ✅ fait (03/12/2026) :** 31 commits poussés sur `origin/main` (`ff9c861`), `CONTEXT.md`/`PROJECT_STATUS.md`/`BILAN`/`tools/README.md`/`.github/workflows/guardian.yml` synchronisés, `demo_chimera_output.png` rangé.
 2. **P1 — Nettoyage & arbitrage éditorial de `preprint.tex` ✅ fait (`8aa805c`, V6.0.1, 32 p.) :** 9 corrections locales + alignement complet de Éq. (6)/(10), §4.5, Discussion, Conclusion et Annexes A/C sur la dissection `p28` (`77/77` claims, `76/76` ancres).
 3. **P2 — Théorème analytique en $\lambda_{\max}(\tilde{L})$ ✅ fait (03/12/2026) :** démonstration formelle (similitude $D^{-1/2} L_{\mathrm{sym}} D^{1/2}$ + Hopf continu + Neimark–Sacker Euler discret fermé) dans `docs/THEOREM_LAMBDA_MAX.md` ; validée par `experiments/p30_lambda_max_theorem.py` à **`0,0009 %`** sur 25 graphes réguliers & hétérogènes (`Star`, `BA`, `ER`, `WS`, `Spearman = -1,0000`) et sur le moteur réel V6 `Mem4Network(degree_linear)` (`14/14` accords exacts de signe, `max|err_gamma| = 4,66e-10`) ; figure `figures/p30_lambda_max_theorem.png` ; 5 tests unitaires dans `tests/test_lambda_max_theorem.py`.
-4. **P3 — Doute homéostatique par co-mouvement (V7) ✅ POC validé (`p29`) :** branche opt-in basée sur la
-   corrélation locale de bandes passantes RC sur $v(t)$ — passe **5/5 critères pré-enregistrés** sur
-   BA $m=3$ et $m=5$ en régime non stationnaire ($I=0{,}5 \to 0 \to 1{,}2$) sans saturer à $u=1$. À tester
-   ensuite sur le modèle STNO (`B6`, invariance d'échelle) et face aux baselines RC.
+4. **P3 — Doute homéostatique par co-mouvement (V7) ✅ Implémenté en module opt-in isolé (`src/mem4ristor/v7.py`) :**
+   `HomeostaticMem4Network` combine le découplage spectral du gain ($lv = g(W_{\text{mean}}v - v)$) et le
+   détecteur passe-bande RC causal de co-mouvement `local_r` (`docs/V7_HOMEOSTATIC_ARCHITECTURE.md`, 7 tests
+   dans `tests/test_v7_homeostatic.py`). Benchmark `experiments/p31_v7_homeostatic_benchmark.py` : passe **4/4
+   critères P29** sur `BA_m3`, `BA_m5`, `BA_m10` et `Ring_k8`, reste invariant d'échelle (`0,9870–0,9874`
+   pour $S \in [0{,}1, 100]$), et supprime l'effondrement / excès Euler sur BA dense $m=1..20$. Reste à
+   tester sur le modèle STNO (`B6`) et face aux baselines RC.
 5. **P4 — Cellule de Gilbert / paire différentielle SPICE & breadboard (< 30 €) 💭 :** exploiter le fait
    que $\tanh(\pi(0{,}5 - u))$ est nativement la loi d'une paire différentielle à 2 transistors pour bâtir
    un vrai netlist NGSpice 16 nœuds à $u_i(t)$ dynamique (protocole à 3 bras), puis une maquette physique.

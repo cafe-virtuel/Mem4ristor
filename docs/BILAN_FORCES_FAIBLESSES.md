@@ -328,7 +328,7 @@ mieux**.
 - Le **circuit électrique réel** de couplage (le canal de Romera)
 - Le **micromagnétisme complet** (mumax3 — nécessite CUDA, reporté à une session en personne)
 - La **théorie analytique** du seuil de degré ≈ 6 *(remplacé le 03/12/2026 par la question de `dw_learning` ; l'allumage répulsif sans plasticité est résolu en $\lambda_{\max}(\tilde{L})$ dans `p30`)*
-- Le **doute homéostatique par co-mouvement** en régime V7/STNO *(POC validé 5/5 critères sur 10 graines × BA $m=3,5$ en non stationnaire dans `p29`, 03/12/2026 ; reste à tester sur STNO et face aux baselines RC)*
+- Le **doute homéostatique par co-mouvement** sur substrat STNO `B6` et face aux baselines RC *(architecture V7 opt-in implémentée et isolée dans `src/mem4ristor/v7.py` + `tests/test_v7_homeostatic.py`, benchmark `p31` validé 4/4 critères sur `BA_m3, BA_m5, BA_m10, Ring_k8` et survie dense `BA m=1..20` ; reste à tester sur le modèle STNO `B6` et en comparaison directe contre les filtres RC passifs)*
 - Un **vrai circuit SPICE à $u_i(t)$ dynamique** exploitant la paire différentielle / cellule de Gilbert pour $\tanh(\pi(0{,}5 - u))$ *(avec protocole à 3 bras)*
 
 ---
