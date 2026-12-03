@@ -1459,3 +1459,32 @@ laisser hors du dépôt reviendrait à la perdre. 🧩
   (cadré) et un premier B6 (proposition falsifiable) — mais la simulation physique
   réelle (LLG, SPICE) reste à faire avant que B2 soit clos.
 - C1 dépend de A5 (métrique continue).
+
+---
+
+## F. Pistes issues de l'audit Antigravity (2026-12-03)
+
+> Source : `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md` + scripts `p28`, `p29`, `p30`
+> (tous vérifiés sur 10 graines, cœur et preprint intacts).
+
+1. **P0 — Hygiène & clôture V6 ✅ prêt :** pousser les 29 commits locaux sur `origin/main` ; mettre à
+   jour `CONTEXT.md` (corriger la définition des hérétiques L11/L20), `PROJECT_STATUS.md`, `tools/README.md`
+   et `.github/workflows/guardian.yml` (67 claims, 195+2 tests) ; ranger `demo_chimera_output.png`.
+2. **P1 — Nettoyage & arbitrage éditorial de `preprint.tex` 🔜 :** corriger les 8 contradictions/erreurs
+   résiduelles (L196, L287 bits vs nats, L350, terminologie "spectral entropy", L618 ART, L384, Annexes A/C,
+   date L30) et trancher l'écart Éq. (6) ↔ `topology.py` démontré par `p28_k_harm_vs_gain_dissection.py`
+   (la *dead zone* provient du gain $k_{\mathrm{harm}}$ et de `dw_learning`, pas d'un échantillonnage en
+   champ moyen ; `0 %` de morts sur BA $m=1\dots 10$ quand `lambda_intrinsic = 0`).
+3. **P2 — Théorème analytique en $\lambda_{\max}(\tilde{L})$ ✅ POC validé (`p30`) :** formaliser la
+   bifurcation d'allumage par répulsion pure en fonction de la bipartitude $\lambda_{\max}(\tilde{L})$
+   (écart max **0,033 %** contre Euler sur 16 graphes $k=4, 6$).
+4. **P3 — Doute homéostatique par co-mouvement (V7) ✅ POC validé (`p29`) :** branche opt-in basée sur la
+   corrélation locale de bandes passantes RC sur $v(t)$ — passe **5/5 critères pré-enregistrés** sur
+   BA $m=3$ et $m=5$ en régime non stationnaire ($I=0{,}5 \to 0 \to 1{,}2$) sans saturer à $u=1$. À tester
+   ensuite sur le modèle STNO (`B6`, invariance d'échelle) et face aux baselines RC.
+5. **P4 — Cellule de Gilbert / paire différentielle SPICE & breadboard (< 30 €) 💭 :** exploiter le fait
+   que $\tanh(\pi(0{,}5 - u))$ est nativement la loi d'une paire différentielle à 2 transistors pour bâtir
+   un vrai netlist NGSpice 16 nœuds à $u_i(t)$ dynamique (protocole à 3 bras), puis une maquette physique.
+6. **P5 — Colonne B ciblée & condensation arXiv 💭 :** tester le doute homéostatique sur GNN hétérophiles
+   (anti-oversmoothing) et débat multi-LLM (anti-sycophantie), et condenser le manuscrit principal (28 p →
+   12–15 p) avant demande d'*endorsement* arXiv (`nlin.AO` / `cs.NE`).
