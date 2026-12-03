@@ -1475,11 +1475,10 @@ laisser hors du dépôt reviendrait à la perdre. 🧩
    détecteur passe-bande RC causal de co-mouvement `local_r` (`docs/V7_HOMEOSTATIC_ARCHITECTURE.md`, 7 tests
    dans `tests/test_v7_homeostatic.py`). Benchmark `experiments/p31_v7_homeostatic_benchmark.py` : passe **4/4
    critères P29** sur `BA_m3`, `BA_m5`, `BA_m10` et `Ring_k8`, reste invariant d'échelle (`0,9870–0,9874`
-   pour $S \in [0{,}1, 100]$), et supprime l'effondrement / excès Euler sur BA dense $m=1..20$. Reste à
-   tester sur le modèle STNO (`B6`) et face aux baselines RC.
-5. **P4 — Cellule de Gilbert / paire différentielle SPICE & breadboard (< 30 €) 💭 :** exploiter le fait
-   que $\tanh(\pi(0{,}5 - u))$ est nativement la loi d'une paire différentielle à 2 transistors pour bâtir
-   un vrai netlist NGSpice 16 nœuds à $u_i(t)$ dynamique (protocole à 3 bras), puis une maquette physique.
+   pour $S \in [0{,}1, 100]$), et supprime l'effondrement / excès Euler sur BA dense $m=1..20$.
+5. **P4 — Validation physique STNO `B6`, baselines RC et circuit NGSpice 46 `2N2222` ✅ fait (`p32`, `p33`, [`docs/P4_PHYSICAL_VALIDATION.md`](./P4_PHYSICAL_VALIDATION.md)) :**
+   - *STNO `B6` (`p32`) :* à gain capteur nul (`gain_u = 1`), `V7_RF` lève la barrière du facteur 41 ($d = +5{,}59$ à $+8{,}56$ sur BA $m=3$, $+2{,}31$ à $+3{,}57$ sur grille, vs $d \approx 0$ pour `V6_RAW`) et évite le verrouillage `u = 1` en non stationnaire. Face aux baselines RC : `LEAKY_RC_FLUX` conserve l'avantage en 1D (`1,000` vs `V7_DOUBT_LV = 0,925`), tandis que sur réseau non stationnaire `RC_AMP_PASSIVE` échoue `1/4` face à V7 (`4/4`).
+   - *Silicium NGSpice 46 (`p33`) :* cellule de Gilbert à 6 BJT `2N2222` à $R^2 = 0{,}99999$ (`NRMSE = 0,08 %`, `367,5 µW` basse conso, dérive thermique `10–50 °C`) et réseau 16 nœuds BA ($m=3$) à 32 BJT `2N2222` + passe-bande RC passif + suiveurs `E_UBUF` validé sur 3 bras face à Python V7 (`-69,3 %` sur `sd_x` P2), avec BOM breadboard < 30 €. Suite matérielle ouverte : maquette physique soudée / oscillateurs réels.
 6. **P5 — Colonne B ciblée & condensation arXiv 💭 :** tester le doute homéostatique sur GNN hétérophiles
    (anti-oversmoothing) et débat multi-LLM (anti-sycophantie), et condenser le manuscrit principal (28 p →
    12–15 p) avant demande d'*endorsement* arXiv (`nlin.AO` / `cs.NE`).

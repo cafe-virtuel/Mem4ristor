@@ -328,8 +328,8 @@ mieux**.
 - Le **circuit électrique réel** de couplage (le canal de Romera)
 - Le **micromagnétisme complet** (mumax3 — nécessite CUDA, reporté à une session en personne)
 - La **théorie analytique** du seuil de degré ≈ 6 *(remplacé le 03/12/2026 par la question de `dw_learning` ; l'allumage répulsif sans plasticité est résolu en $\lambda_{\max}(\tilde{L})$ dans `p30`)*
-- Le **doute homéostatique par co-mouvement** sur substrat STNO `B6` et face aux baselines RC *(architecture V7 opt-in implémentée et isolée dans `src/mem4ristor/v7.py` + `tests/test_v7_homeostatic.py`, benchmark `p31` validé 4/4 critères sur `BA_m3, BA_m5, BA_m10, Ring_k8` et survie dense `BA m=1..20` ; reste à tester sur le modèle STNO `B6` et en comparaison directe contre les filtres RC passifs)*
-- Un **vrai circuit SPICE à $u_i(t)$ dynamique** exploitant la paire différentielle / cellule de Gilbert pour $\tanh(\pi(0{,}5 - u))$ *(avec protocole à 3 bras)*
+- Le **doute homéostatique par co-mouvement** sur substrat STNO `B6` et face aux baselines RC *(P3 + P4-A faits le 03/12/2026 dans `src/mem4ristor/v7.py`, `p31`, `p32` : `V7_RF` lève la barrière du facteur 41 à gain capteur nul avec $d = +5{,}59$ à $+8{,}56$ sur BA $m=3$ ; sur 1D trompeur, `LEAKY_RC_FLUX` reste à `1,000` vs `V7_DOUBT_LV = 0,925`, mais sur réseau non stationnaire `BA_m3` les contrôleurs RC d'amplitude échouent `1/4` face à V7 `4/4` ; reste le couplage électrique réel type Romera / micromagnétisme `mumax3`)*
+- Un **circuit SPICE réel à $u_i(t)$ dynamique** exploitant la paire différentielle / cellule de Gilbert `2N2222` *(P4-B fait le 03/12/2026 dans `experiments/p33_spice_gilbert_v7.py` sous NGSpice 46 : cellule 6 BJT $R^2 = 0{,}99999$, `367,5 µW` basse conso, et réseau 16 nœuds à 32 BJT `2N2222` + RC passe-bande + suiveurs `E_UBUF` validé sur protocole à 3 bras face au jumeau Python ; reste la maquette physique sur breadboard)*
 
 ---
 

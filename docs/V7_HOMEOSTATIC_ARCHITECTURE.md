@@ -143,8 +143,10 @@ Le choix `r_target` matérialise un compromis explicite : augmenter `r_target` d
 
 ---
 
-## 5. Limites connues et prochaines étapes (P4–P5)
+## 5. Validation physique P4 et prochaines étapes (P5)
 
-- **Substrat physique STNO (`B6`) :** le régulateur V7 n'a pas encore été intégré ni mesuré sur le modèle d'oscillateurs spin-torque (`B6`) ni comparé face aux baselines passives RC / filtre exponentiel sur tâches d'arrêt optimal.
-- **Baselines temporelles :** sur la réduction du coût de décision seule, les filtres RC passifs restent à évaluer en parallèle comme contrôle loyal (cf. [`BILAN_FORCES_FAIBLESSES.md`](./BILAN_FORCES_FAIBLESSES.md) §3).
-- **Matériel SPICE / P4 :** la réalisation analogique de $\tanh(\pi(0{,}5 - u))$ par paire différentielle / cellule de Gilbert à $u_i(t)$ dynamique (ou en amont de P4) reste une suite expérimentale ouverte.
+- **Validation physique réalisée dans P4 ([`P4_PHYSICAL_VALIDATION.md`](./P4_PHYSICAL_VALIDATION.md), `p32` & `p33`) :**
+  - **Substrat STNO `B6` (`p32`) :** à gain capteur nul (`gain_u = 1`), `V7_RF` lève la barrière du facteur 41 ($d = +5{,}59$ à $+8{,}56$ sur BA $m=3$, $+2{,}31$ à $+3{,}57$ sur grille, contre $d \approx 0$ pour `V6_RAW`).
+  - **Baselines RC passives (`p32`) :** `LEAKY_RC_FLUX` conserve `1,000` en 1D scalaire (vs `V7_DOUBT_LV = 0,925`), mais sur réseau non stationnaire `BA_m3` un contrôleur RC passif d'amplitude échoue `1/4` contre `4/4` pour V7.
+  - **NGSpice 46 BJT `2N2222` (`p33`) :** cellule de Gilbert 6 BJT à $R^2 = 0{,}99999$ (`367,5 µW` basse conso) et réseau 16 nœuds à 32 BJT `2N2222` + RC passe-bande + suiveurs `E_UBUF` validé sur protocole à 3 bras (`-69,3 %` sur `sd_x` P2 vs `SPICE_FROZEN_HIGH`), avec nomenclature breadboard < 30 €.
+- **Suites ouvertes (P5) :** GNN hétérophiles, régulation anti-sycophantie multi-LLM, maquette breadboard physique et condensation du manuscrit arXiv.

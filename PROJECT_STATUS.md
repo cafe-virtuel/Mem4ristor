@@ -41,11 +41,12 @@
   régime non stationnaire ($I=0{,}5 \to 0{,}0 \to 1{,}2$) : `u` vit dans $[0{,}2, 0{,}8]$ (`9–19 %`),
   anti-synchronise sous forçage et **redescend au calme** (`u = 0.49`, `sd = 0.47–0.50` en Phase 2,
   quand le cœur actuel reste bloqué à `0.99`).
-- 🟡 **État actuel mesuré du dépôt (03/12/2026 — post P0+P1 V6.0.1 + P2 $\lambda_{\max}$ + P3 V7 opt-in) :**
+- 🟡 **État actuel mesuré du dépôt (03/12/2026 — post P0+P1 V6.0.1 + P2 $\lambda_{\max}$ + P3 V7 opt-in + P4 validation physique) :**
   - **Preprint V6.0.1 recompilé (`docs/papers/preprint/preprint.pdf`, 32 pages)** : 9 corrections locales (date, contradictions A1/B5, unités `bits`, nom d'entropie spatiale, Éq. 11 scalaire, complexité rewiring, ART, Annexes A & C, distinction explicite des 2 harnais d'ablation `0.007→0.658` vs `0.002→0.697`) **+** réécriture honnête et alignée sur le code pour Éq. (6)/(10), `k_harm` et la dissection `p28` (`C68`–`C77`).
   - **P2 — Théorème analytique en $\lambda_{\max}(\tilde{L})$ démontré et généralisé (`docs/THEOREM_LAMBDA_MAX.md`) :** formule fermée Hopf + Euler discret vérifiée à **`0,0009 %`** sur 25 graphes réguliers et hétérogènes (`Star`, `BA`, `ER`, `WS`, `Spearman = -1,0000`) et sur le moteur réel V6 `Mem4Network(degree_linear)` (`14/14` accords exacts de signe, erreur max `4,66e-10` sur $\gamma_{\text{meas}}$) ; figure `figures/p30_lambda_max_theorem.png` et 5 tests unitaires (`tests/test_lambda_max_theorem.py`).
   - **P3 — Module V7 opt-in homéostatique isolé (`src/mem4ristor/v7.py`, `docs/V7_HOMEOSTATIC_ARCHITECTURE.md`) :** `HomeostaticMem4Network` (gain découplé du degré + détecteur passe-bande causal `local_r` invariant d'échelle) laisse V6 intact (`__version__ = "6.0.0"`), passe **4/4 critères P29** sur `BA_m3`, `BA_m5`, `BA_m10` et `Ring_k8` (`p31`, `sd_x` P2 réduit de `-52,4 %` à `-63,5 %` vs `frozen_high`), survit sans zone morte ni excès Euler sur `BA m=1..20` (`3,47–4,26 bits`, `10/10` borné) là où V6 `degree_linear` sature à `u=1` et chute (`2,24 bits` à `m=20, I=0`), avec 7 tests dédiés (`tests/test_v7_homeostatic.py`).
-  - Preprint Guardian **77/77 OK**, Tex Guardian **76/76 ancres OK · 0 valeur morte · 33/33 sources · N4 32/32**, tests **207 passed + 2 xfailed = 209** (`pytest` exit 0). Ordre de priorité P4–P5 et pistes (`p29`, paire différentielle / Gilbert, GNN hétérophiles, multi-LLM) dans `experiments/antigravity_audit_20261203/RAPPORT_2026-12-03.md`.
+  - **P4 — Validation physique STNO `B6`, baselines RC passives & circuit NGSpice 46 `2N2222` (`docs/P4_PHYSICAL_VALIDATION.md`, `p32`, `p33`) :** sur STNO Slavin–Tiberkevich (`N=100`, 10 graines) à **gain capteur nul (`gain_u = 1`)**, `V7_RF` lève la barrière du facteur 41 ($d = +5{,}59$ à $+8{,}56$ sur BA $m=3$, $+2{,}31$ à $+3{,}57$ sur grille, contre $d \approx 0$ pour `V6_RAW`) ; sur tâche 1D trompeuse, `LEAKY_RC_FLUX` conserve l'avantage (`1,000` vs `V7_DOUBT_LV = 0,925`), mais sur réseau non stationnaire `BA_m3`, un contrôleur RC passif d'amplitude échoue `1/4` (`sd_x = 1,246–1,339`) face à V7 (`4/4 PASS`, `sd_x = 0,492`). Côté silicium NGSpice 46 : cellule de Gilbert à 6 BJT `2N2222` à **$R^2 = 0{,}99999$** (`NRMSE = 0,08 %`, `367,5 µW` basse conso) et réseau 16 nœuds BA ($m=3$) à 32 BJT `2N2222` + RC passe-bande + suiveurs `E_UBUF` reproduisant Python V7 (`-69,3 %` sur `sd_x` P2) ; 5 tests dédiés (`tests/test_p4_physical_validation.py`).
+  - Preprint Guardian **77/77 OK**, Tex Guardian **76/76 ancres OK · 0 valeur morte · 33/33 sources · N4 32/32**, tests **212 passed + 2 xfailed = 214** (`pytest` exit 0). Ordre de priorité P5 (GNN hétérophiles, multi-LLM, condensation arXiv) dans `docs/FUTURE_WORK.md`.
 
 ---
 
@@ -502,7 +503,7 @@ de bruit fort) et `::test_euler_drift_torture` (instabilité numérique à dt > 
 
 ### Compte réel de la suite
 
-**207 passed + 2 xfail = 209 collectés**, mesuré le 2026-12-03 :
+**212 passed + 2 xfail = 214 collectés**, mesuré le 2026-12-03 :
 `python -m pytest` (`pyproject.toml` configure `testpaths = tests` et ignore `tests/results` par défaut).
 
 > ⚠️ **Lire le total, pas seulement le premier nombre.** La formulation « 197 (+2 xfail) »,
@@ -555,7 +556,7 @@ mem4ristor-v2-main/
 ├── experimental/              # MODULES NON PRODUCTION
 │   └── mem4ristor_king.py     # "Philosopher King"
 │
-├── tests/                     # SUITE DE TESTS (207 passed + 2 xfail = 209, mesuré le 03/12/2026 — voir §4)
+├── tests/                     # SUITE DE TESTS (212 passed + 2 xfail = 214, mesuré le 03/12/2026 — voir §4)
 │
 ├── experiments/               # SCRIPTS D'EXPÉRIENCE (b1_*, b2_*, b4_*, b5_*, p2_*, ...)
 │

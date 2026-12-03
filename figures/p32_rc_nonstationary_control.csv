@@ -1,0 +1,8 @@
+controller,k_rc,P1_sync,P1_u,P2_u,P3_u,P2_sd_x,P1_H_cont,G1,G2,G3,G4,gates_passed
+frozen_low,0.0,0.93682,0.05,0.05,0.05,0.12595,3.27127,False,False,False,False,0
+frozen_high,0.0,0.23264,0.99,0.99,0.99,1.338,4.73869,True,False,False,False,1
+v7_homeo,0.0,0.45607,0.84813,0.48583,0.77178,0.49223,4.67746,True,True,True,True,4
+rc_amp_k0.5,0.5,0.46437,0.86624,0.89294,0.85404,1.2455,4.75688,True,False,False,False,1
+rc_amp_k1.0,1.0,0.24183,0.97563,0.99269,0.87918,1.33864,4.77244,True,False,False,False,1
+rc_amp_k2.0,2.0,0.22696,0.99969,0.99983,0.97738,1.32942,4.7549,True,False,False,False,1
+rc_amp_k4.0,4.0,0.228,1.0,1.0,0.99983,1.33646,4.75163,True,False,False,False,1
