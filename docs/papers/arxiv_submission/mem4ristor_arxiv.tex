@@ -11,7 +11,7 @@
 \usepackage{xcolor}
 \setlength{\emergencystretch}{3em}
 
-\geometry{margin=2.0cm}
+\geometry{margin=1.9cm}
 
 \hypersetup{
     colorlinks=true,
@@ -30,13 +30,13 @@ and Exploratory Applications Beyond Consensus}
     \small{Repository: \url{https://github.com/cafe-virtuel/Mem4ristor}}
 }
 
-\date{3 December 2026}
+\date{4 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Coupled nonlinear networks generically synchronize or quench into low-diversity states unless protected by tuned structural heterogeneity. We present and analyze \emph{Mem4ristor}, a FitzHugh--Nagumo (FHN) network architecture in which a per-node scalar state variable---doubt $u_i \in [0, 1]$---smoothly switches the coupling kernel $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$ ($\delta = 0.01$) from attractive ($u_i < 0.5$) to repulsive ($u_i > 0.5$). Combined with a minority fraction $\eta = 0.15$ of \emph{heretic} nodes receiving inverted drive, the V6 baseline sustains trajectory independence on regular lattices ($H_{\mathrm{stable}} = 4.09 \pm 0.19$ bits, pairwise synchrony $\bar{r} = 0.036 \pm 0.023$), with causal ablation on Barab\'asi--Albert (BA, $m=3$) graphs separating low-pinned attraction ($\bar{r} = 0.697$) from self-organized repulsion ($\bar{r} = 0.002$; Cohen's $d = 9.38$ over 30 seeds). Dissecting V6's dense-graph ``dead zone'' shows that collapse is caused not by algebraic connectivity $\lambda_2$, but by an unintended $k_{\mathrm{harm}}$ loop-gain multiplier in mean-preserving Laplacian weights paired with one-sided intrinsic plasticity ($\lambda_{\mathrm{learn}} = 0.05$). Removing this artifact yields: (1)~an exact closed-form discrete-Euler Neimark--Sacker ignition theorem in $\lambda_{\max}(\tilde{L})$ ($\sigma_{\mathrm{Euler}}(0.05) = 0.105522$, onset period $T_{\mathrm{NS}} = 455.76$ steps), verified to $0.0009\%$ max error across 25 regular and heterogeneous graphs ($\mathrm{Spearman} = -1.0000$) and $14/14$ real V6 networks ($\le 4.66\times 10^{-10}$); (2)~an opt-in homeostatic V7 controller pairing gain-decoupled neighborhood averaging ($g = 4.0$) with a scale-invariant causal double-RC bandpass co-movement correlator ($r_{\mathrm{loc},i}$), passing $4/4$ non-stationary tracking gates across four topologies ($-52.4\%$ to $-63.5\%$ quiet dispersion), sustaining $3.47$--$3.78$ bits ($I=0$) and $3.95$--$4.26$ bits ($I=0.5$) across BA $m=1\dots 20$, and breaking the factor-41 sensor-gain barrier on Slavin--Tiberkevich spin-torque nano-oscillators (STNOs) at zero amplifier gain ($d = +5.59$ to $+8.56$ on BA $m=3$); and (3)~transistor-level NGSpice~46 validation demonstrating a 6-BJT \texttt{2N2222} Gilbert cell ($R^2 = 0.99999$, $\mathrm{NRMSE} = 0.08\%$, $367.5\,\mu\text{W}$) and a 16-node 32-BJT circuit with passive RC bandpass filters closely tracking Python V7 ($-69.3\%$ resting dispersion). Fair passive RC controls and exploratory Column-B studies on contextual Stochastic Block Model (cSBM) GNNs and multi-agent debate traps establish precise operational boundaries for when spatial signed co-movement helps and when simpler methods prevail.
+Coupled nonlinear networks generically synchronize or quench into low-diversity states unless protected by tuned structural heterogeneity. We present and analyze \emph{Mem4ristor}, a FitzHugh--Nagumo (FHN) network architecture in which a per-node scalar state variable---doubt $u_i \in [0, 1]$---smoothly switches the coupling kernel $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$ ($\delta = 0.01$) from attractive ($u_i < 0.5$) to repulsive ($u_i > 0.5$). Combined with a minority fraction $\eta = 0.15$ of \emph{heretic} nodes receiving inverted drive, the V6 baseline sustains trajectory independence on regular lattices ($H_{\mathrm{stable}} = 4.09 \pm 0.19$ bits, pairwise synchrony $\bar{r} = 0.036 \pm 0.023$), with causal ablation on Barab\'asi--Albert (BA, $m=3$) graphs separating low-pinned attraction ($\bar{r} = 0.697$) from self-organized repulsion ($\bar{r} = 0.002$; Cohen's $d = 9.38$ over 30 seeds). Dissecting V6's dense-graph ``dead zone'' shows that collapse is caused not by algebraic connectivity $\lambda_2$, but by an unintended $k_{\mathrm{harm}}$ loop-gain multiplier in mean-preserving Laplacian weights paired with one-sided intrinsic plasticity ($\lambda_{\mathrm{learn}} = 0.05$). Removing this artifact yields: (1)~an exact closed-form discrete-Euler Neimark--Sacker ignition theorem in $\lambda_{\max}(\tilde{L})$ ($\sigma_{\mathrm{Euler}}(0.05) = 0.105522$, onset period $T_{\mathrm{NS}} = 455.76$ steps), verified to $0.0009\%$ max error across 25 regular and heterogeneous graphs ($\mathrm{Spearman} = -1.0000$) and $14/14$ real V6 networks ($\le 4.66\times 10^{-10}$); (2)~an opt-in homeostatic V7 controller pairing gain-decoupled neighborhood averaging ($g = 4.0$) with a scale-invariant causal double-RC bandpass co-movement correlator ($r_{\mathrm{loc},i}$), passing $4/4$ non-stationary tracking gates across four topologies ($-52.4\%$ to $-63.5\%$ quiet dispersion), sustaining $3.47$--$3.78$ bits ($I=0$) and $3.95$--$4.26$ bits ($I=0.5$) across BA $m=1\dots 20$, and breaking the factor-41 sensor-gain barrier on Slavin--Tiberkevich spin-torque nano-oscillators (STNOs) at zero amplifier gain ($d = +5.59$ to $+8.56$ on BA $m=3$); and (3)~transistor-level NGSpice~46 validation demonstrating a 6-BJT \texttt{2N2222} Gilbert cell ($R^2 = 0.99999$, $\mathrm{NRMSE} = 0.08\%$, $367.5\,\mu\text{W}$) and a 16-node 32-BJT circuit with passive RC bandpass filters closely tracking Python V7 ($-69.3\%$ resting dispersion). Fair passive RC controls and exploratory Column-B studies on synthetic contextual Stochastic Block Models (\texttt{p34}), 8 real-world heterophilic and homophilic benchmark graphs (\texttt{p36}), and multi-agent debate traps (\texttt{p35}) establish precise operational boundaries for when spatial signed co-movement helps and when simpler methods prevail.
 \end{abstract}
 
 % ============================================================================
@@ -51,7 +51,7 @@ This manuscript consolidates the dynamical theory, opt-in homeostatic formulatio
   \item A formal, closed-form discrete-Euler ignition theorem in $\lambda_{\max}(\tilde{L})$ solving the repulsive onset condition across arbitrary undirected graphs (Section~\ref{sec:theorem}).
   \item The isolated opt-in V7 homeostatic architecture (\texttt{src/mem4ristor/v7.py}) decoupling coupling gain from degree and replacing unnormalized $|\mathcal{L}v_i|$ with causal bandpass co-movement $r_{\mathrm{loc},i}$ (Section~\ref{sec:v7}).
   \item Physical validation across Slavin--Tiberkevich STNO auto-oscillators, fair passive RC controls, and real \texttt{2N2222} BJT hardware circuits in NGSpice~46 (Section~\ref{sec:p4_phys}).
-  \item Exploratory Column-B tests on cSBM heterophilic graph propagation (\texttt{p34}) and anti-sycophancy embedding debates (\texttt{p35}), together with an explicit accounting of negative controls and open falsifiable predictions (Sections~\ref{sec:col_b}--\ref{sec:limitations}).
+  \item Exploratory Column-B tests on synthetic cSBM (\texttt{p34}) and 8 real-world heterophilic/homophilic graphs (\texttt{p36}) together with anti-sycophancy embedding debates (\texttt{p35}), plus negative controls and open falsifiable predictions (Sections~\ref{sec:col_b}--\ref{sec:limitations}).
 \end{enumerate}
 
 % ============================================================================
@@ -206,7 +206,7 @@ At default V6 constants ($N=100, u_0=0.99, \Delta t = 0.05$), the isolated equil
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{../../../figures/p30_lambda_max_theorem.png}
+\includegraphics[width=0.68\textwidth]{../../../figures/p30_lambda_max_theorem.png}
 \caption{\textbf{Validation of the $\lambda_{\max}(\tilde{L})$ ignition theorem (\texttt{p30}).} (a)~Invariance across bipartite and heterogeneous graphs sharing $\lambda_{\max}=2$ despite widely varying $\lambda_2$. (b)~Discrete Euler--Neimark--Sacker boundary vs.\ continuous Hopf shift. (c)~Exact sign flip and growth-rate agreement on 14 real V6 \texttt{Mem4Network(degree\_linear)} instances ($\le 4.66\times 10^{-10}$). (d)~Predicted vs.\ measured onset period $T_{\mathrm{NS}} = 455.76$ steps.}
 \label{fig:theorem}
 \end{figure}
@@ -229,7 +229,7 @@ To remove both remaining flaws of V6---(i)~unbounded $k_{\mathrm{harm}}$ instabi
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{../../../figures/p31_v7_homeostatic_benchmark.png}
+\includegraphics[width=0.68\textwidth]{../../../figures/p31_v7_homeostatic_benchmark.png}
 \caption{\textbf{V7 opt-in homeostatic benchmark (\texttt{p31}, $N=100$, 10 seeds).} (a)~Non-stationary 3-phase cycle ($I = 0.5 \to 0.0 \to 1.2$): \texttt{v6\_positive} ($|lv|$) locks at $u = 1.000$ in $P_2$, while V7 recovers to $u \approx 0.485$ and re-engages in $P_3$. (b)~Scale invariance of \texttt{local\_r} over $S \in [0.1, 100]$ ($\Delta < 0.0005$) vs.\ $10^4\times$ drift of $|lv|$. (c)~Entropy across \texttt{BA} $m=1\dots 20$: V7 remains bounded ($10/10$ seeds) where V6 exceeds $|v|>3$ for $m \ge 15$. (d)~Pareto trade-off on $r_{\mathrm{target}}$.}
 \label{fig:v7_bench}
 \end{figure}
@@ -292,7 +292,7 @@ To guard against overclaiming, \texttt{p32} compares V7 directly against simple 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{../../../figures/p32_v7_stno_and_rc.png}
+\includegraphics[width=0.68\textwidth]{../../../figures/p32_v7_stno_and_rc.png}
 \caption{\textbf{STNO substrate and fair passive RC baselines (\texttt{p32}).} (a)~Stationary \texttt{B6} STNO desynchronization at zero sensor gain (\texttt{V7\_RF}). (b)~Non-stationary STNO bias-current switch ($u = 0.450 \to 0.413 \to 0.515$). (c)~Honest 1D scalar stopping win for \texttt{LEAKY\_RC\_FLUX} ($1.000$ vs.\ $0.925$). (d)~Coupled \texttt{BA\_m3} cycle: single-node \texttt{RC\_AMP\_PASSIVE} fails $P_2$ recovery ($1/4$) while spatial \texttt{V7\_HOMEO} passes $4/4$.}
 \label{fig:p4_rc}
 \end{figure}
@@ -321,18 +321,18 @@ Second, a full 16-node \texttt{BA} ($m=3$, 3 heretics, matched \texttt{PWL} nois
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{../../../figures/p33_spice_gilbert_v7.png}
+\includegraphics[width=0.68\textwidth]{../../../figures/p33_spice_gilbert_v7.png}
 \caption{\textbf{Transistor-level \texttt{2N2222} validation in NGSpice 46 (\texttt{p33}).} (a)~6-BJT Gilbert cell 2D transfer fit ($R^2 = 0.99999$, $\mathrm{NRMSE} = 0.08\%$). (b)~Physical thermal slope across $10$--$50\,^\circ\text{C}$. (c)~16-node 32-BJT capacitor voltage $V(u)$ tracking the Python V7 twin. (d)~Three-arm comparison confirming active desynchronization and resting noise suppression.}
 \label{fig:spice_p4}
 \end{figure}
 
 % ============================================================================
-\section{Exploratory Column-B Applications (P5)}
+\section{Exploratory Column-B Applications (P5--P6)}
 \label{sec:col_b}
 
-Beyond dynamical substrates, we tested whether Mem4ristor's state-dependent signed kernel transfers to modern machine learning and multi-agent abstractions. Both benchmarks below are strictly classified as exploratory Column~B findings with explicitly reported boundaries against established methods.
+Beyond dynamical substrates, we tested whether Mem4ristor's state-dependent signed kernel transfers to modern machine learning and multi-agent abstractions. All benchmarks below are strictly classified as exploratory Column~B findings with explicitly reported boundaries against established methods.
 
-\subsection{Heterophilic Graph Propagation (\texttt{p34}, Synthetic cSBM)}
+\subsection{Heterophilic Graph Propagation: Synthetic cSBM (\texttt{p34}) and Real Graphs (\texttt{p36})}
 \label{sec:p34_gnn}
 
 Standard graph convolutional networks (GCNs) act as low-pass filters and fail on \emph{heterophilic} graphs where linked nodes belong to different classes. Learned signed GNNs such as FAGCN~\cite{bo2021fagcn} introduce per-edge attention parameters to balance low- and high-pass aggregation. Here we test a \emph{zero-parameter} physical alternative: modulating graph propagation sign with Mem4ristor doubt $u_i \in [0, 1]$, where $w(u_i) = \tanh(\pi(0.5 - u_i)) + \delta$ updates features along $H^{(l+1)} = \sigma\bigl(\mathrm{Linear}(H^{(l)} + \gamma w(u_i)(W_{\mathrm{mean}}H^{(l)} - H^{(l)}))\bigr)$ on synthetic 4-class contextual Stochastic Block Models~\cite{deshpande2018} ($N=400$, $\bar{d}=6$, $F=32$, $\sigma_{\mathrm{cent}}=0.36$, $\sigma_{\mathrm{noise}}=1.0$, 5 seeds, $h \in [0.05, 0.90]$).
@@ -368,10 +368,44 @@ At zero gating parameters, \texttt{Mem4GNN\_Signed} realizes clean sign duality:
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{../../../figures/p34_v7_heterophilic_gnn.png}
+\includegraphics[width=0.68\textwidth]{../../../figures/p34_v7_heterophilic_gnn.png}
 \caption{\textbf{cSBM heterophilic graph propagation benchmark (\texttt{p34}, 5 seeds).} (a)~Test accuracy across edge homophily $h \in [0.05, 0.90]$ ($L=4$). (b)~Self-switching mean doubt $u(h)$ ($0.877 \to 0.026$) and normalized Dirichlet energy $E(H^L)/E(H^0)$. (c)~Deep heterophilic sweep ($h=0.10$, $L=2\dots 32$): high-pass over-sharpening above $L=8$. (d)~Homophilic Dirichlet energy resistance at $h=0.85$.}
 \label{fig:p34_gnn}
 \end{figure}
+
+\paragraph{Validation on Eight Real-World Graphs (\texttt{p36}).}
+To verify whether zero-parameter sign duality holds beyond synthetic SBMs, we evaluated \texttt{Mem4GNN\_Signed} and an anchored extension \texttt{Mem4GNN\_Anchored} ($H^{(l+1)} = \mathrm{norm}((1-\beta)(H^{(l)} + \alpha w(u_i)(h_{\mathrm{nb},i} - H^{(l)})) + \beta H^{(0)})$, $\beta = 0.30$, still zero extra learned parameters) on 8 standard real benchmarks with zero per-dataset tuning ($L=4$, $d_h=64$, dropout $0.50$, sparse CSR aggregation, early stopping): WebKB (\texttt{texas}, \texttt{cornell}, \texttt{wisconsin}) and \texttt{actor} over 10 official Geom-GCN splits~\cite{pei2020geomgcn}, deduplicated \texttt{squirrel\_filtered} and \texttt{chameleon\_filtered} over 10 Platonov splits~\cite{platonov2023critical} eliminating duplicate-node leakage, and 10 stratified $48/32/20$ splits on \texttt{citeseer} and \texttt{cora}~\cite{shchur2018pitfalls} (Table~\ref{tab:real_gnn}, Figure~\ref{fig:p36_real_gnn}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Eight real-world graphs ordered by edge homophily $h_{\mathrm{edge}}$ (\texttt{p36}, $L=4$, 10 splits, matched param budget except \texttt{FAGCN} $+128$ params).}
+\label{tab:real_gnn}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Dataset ($h_{\mathrm{edge}}$)} & \texttt{MLP} & \texttt{GCN\_Pln} & \texttt{GCN\_Res} & \texttt{AntiSync} ($u$) & \texttt{Signed} ($u$) & \textbf{\texttt{Anchored} ($u$)} & \texttt{FAGCN} \\
+\midrule
+\texttt{texas} ($0.061$) & $\mathbf{0.8297}$ & $0.6568$ & $0.5784$ & $0.6487$ ($0.712$) & $0.6514$ ($0.622$) & $0.7054$ ($0.645$) & $0.7622$ \\
+\texttt{cornell} ($0.123$) & $\mathbf{0.7432}$ & $0.5297$ & $0.4243$ & $0.5730$ ($0.732$) & $0.5865$ ($0.506$) & $0.6460$ ($0.582$) & $0.7135$ \\
+\texttt{wisconsin} ($0.178$) & $\mathbf{0.8118}$ & $0.6177$ & $0.5177$ & $0.7216$ ($0.752$) & $0.7216$ ($0.498$) & $0.7824$ ($0.568$) & $0.7961$ \\
+\texttt{squirrel\_f} ($0.207$) & $0.3349$ & $\mathbf{0.3509}$ & $0.3448$ & $0.3411$ ($0.618$) & $0.3260$ ($0.338$) & $0.3260$ ($0.369$) & $0.3351$ \\
+\texttt{actor} ($0.217$) & $0.3457$ & $0.2603$ & $0.3015$ & $0.3349$ ($0.633$) & $\mathbf{0.3463}$ ($0.556$) & $0.3443$ ($0.556$) & $0.3447$ \\
+\texttt{chameleon\_f} ($0.236$) & $0.3264$ & $\mathbf{0.3744}$ & $0.3686$ & $0.2990$ ($0.703$) & $0.3413$ ($0.321$) & $0.3416$ ($0.300$) & $0.3376$ \\
+\texttt{citeseer} ($0.738$) & $0.7209$ & $0.7263$ & $0.7510$ & $0.5297$ ($0.622$) & $\mathbf{0.7576}$ ($0.040$) & $0.7558$ ($0.061$) & $0.7563$ \\
+\texttt{cora} ($0.810$) & $0.7304$ & $0.8357$ & $\mathbf{0.8678}$ & $0.4729$ ($0.691$) & $0.8672$ ($0.035$) & $0.8519$ ($0.049$) & $0.8573$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{../../../figures/p36_v7_real_heterophilic_gnn.png}
+\caption{\textbf{Eight real-world heterophilic and homophilic benchmark graphs (\texttt{p36}).} (a)~Test accuracy ordered by real edge homophily ($L=4$, 10 splits). (b)~Self-switching doubt $u(h)$ ($0.645 \to 0.049$), contrasting label- vs.\ representation-level correlation on filtered Wikipedia. (c)~Depth stability on \texttt{wisconsin} and \texttt{chameleon\_filtered}: anchoring cures deep over-sharpening ($0.7412$ vs.\ $0.4902$ \texttt{GCN\_Res} at $L=16$). (d)~Real homophilic control on \texttt{cora}.}
+\label{fig:p36_real_gnn}
+\end{figure}
+
+Three clear real-world findings emerge. First, zero-parameter initial-feature anchoring (\texttt{Mem4GNN\_Anchored}) cures \texttt{p34}'s deep over-sharpening: across $L = 1 \dots 16$ on \texttt{wisconsin} (5 splits), \texttt{Mem4GNN\_Anchored} maintains $0.7882 \to 0.7412$ ($+25.10\%$ over \texttt{GCN\_Res} $0.4902$ and $+20.00\%$ over unanchored \texttt{Mem4GNN\_Signed} $0.5412$ at $L=16$), and retains $0.8553$ on \texttt{cora} at $L=16$ (vs.\ \texttt{GCN\_Plain} $0.6409$), while improving WebKB accuracy over \texttt{GCN\_Res} by $+12.70\%$, $+22.16\%$, and $+26.47\%$ and ranking first on \texttt{citeseer} ($0.7576$ for \texttt{Mem4GNN\_Signed}, $u=0.040$). Naive V6 co-movement (\texttt{Mem4GNN\_AntiSync}) fails on real homophilic graphs ($0.5297$ on \texttt{citeseer}, $0.4729$ on \texttt{cora}). Second, matching Platonov et al.~\cite{platonov2023critical}, we record three negative boundaries: (i)~bag-of-words \texttt{MLP} remains highest on small WebKB ($0.8297 / 0.7432 / 0.8118$), (ii)~on leakage-free \texttt{squirrel\_filtered} and \texttt{chameleon\_filtered}, correlated local structure shifts $u$ downward ($0.30$--$0.37$) and plain smoothing (\texttt{GCN\_Plain}: $0.3509 / 0.3744$) slightly edges out all signed models, and (iii)~learned edge attention (\texttt{FAGCN\_Learned}) retains a $+1.4$ to $+6.8\%$ margin on WebKB.
 
 \subsection{Multi-Agent Anti-Sycophancy Embedding Debate (\texttt{p35})}
 \label{sec:p35_debate}
@@ -405,7 +439,7 @@ Table~\ref{tab:debate} and Figure~\ref{fig:p35_debate} demonstrate a sharp disti
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{../../../figures/p35_v7_anti_sycophancy_debate.png}
+\includegraphics[width=0.68\textwidth]{../../../figures/p35_v7_anti_sycophancy_debate.png}
 \caption{\textbf{Multi-agent anti-sycophancy embedding debate (\texttt{p35}, 30 seeds).} (a)~Minority truth survival under $60$--$80\%$ trap pressure ($100\%$ for \texttt{V7\_Homeo\_Debate} vs.\ $0\%$ for \texttt{Standard\_Debate}). (b)~Peak truth alignment $\max_i \cos(e_i, e^*)$. (c)~Honest comparison between blind unweighted mean readout ($\cos(\bar{e}, e^*)$) and verifier selection ceiling on trap vs.\ non-trap controls. (d)~Round-by-round doubt $u_i(t)$ and semantic diversity evolution.}
 \label{fig:p35_debate}
 \end{figure}
@@ -419,7 +453,7 @@ To preserve scientific precision, we record four boundaries established alongsid
 \begin{enumerate}
   \item \emph{No free-energy or universal scalar filter advantage:} Mem4ristor does not claim thermodynamic savings, general-purpose computing, or superiority on 1D temporal integration (\texttt{LEAKY\_RC\_FLUX} $1.000$ vs.\ V7 $0.925$ on \texttt{B1d}).
   \item \emph{STNO low-coupling phase beats:} Under weak coupling ($K=0.05$) with narrow detuning, self-sustained oscillators exhibit slow beat-frequency coherence ($\sim 78$ time units) that keeps bandpass $r_{\mathrm{loc}} \approx 0.555$.
-  \item \emph{Column-B boundaries:} Zero-parameter \texttt{Mem4GNN\_Signed} over-sharpens above $L=8$ and trails learned attention (\texttt{FAGCN\_Learned}) on deep or very noisy cSBMs, while \texttt{V7\_Homeo\_Debate} requires a verifier/judge rather than unweighted vector averaging.
+  \item \emph{Column-B boundaries:} Unanchored \texttt{Mem4GNN\_Signed} over-sharpens above $L=8$ (remedied at zero extra parameters by \texttt{Mem4GNN\_Anchored} on \texttt{wisconsin} and \texttt{cora}); on real graphs, \texttt{MLP} still leads WebKB and plain smoothing edges out signed propagation on deduplicated Wikipedia, while \texttt{V7\_Homeo\_Debate} requires a verifier/judge rather than unweighted vector averaging.
   \item \emph{Remaining unbuilt artifacts:} Full micromagnetic simulation (\texttt{mumax3}), physical assembly of the $<30\text{ EUR}$ 16-node \texttt{2N2222} breadboard, and live token-level LLM verifier experiments remain future work.
 \end{enumerate}
 
@@ -449,6 +483,9 @@ Dissecting the V6 engine revealed both why its original dense-graph regime faile
 \bibitem{gilbert1968} B.~Gilbert, A precise four-quadrant multiplier with subnanosecond response, \emph{IEEE J.\ Solid-State Circuits} \textbf{3}(4):365--373, 1968.
 \bibitem{deshpande2018} Y.~Deshpande, S.~Sen, A.~Montanari, and E.~Mossel, Contextual stochastic block models, \emph{NeurIPS}, 2018.
 \bibitem{bo2021fagcn} D.~Bo, X.~Wang, C.~Shi, and H.~Shen, Beyond low-frequency information in graph convolutional networks, \emph{AAAI}, 2021.
+\bibitem{pei2020geomgcn} H.~Pei, B.~Wei, K.C.-C.~Chang, Y.~Lei, and B.~Yang, Geom-GCN: Geometric graph convolutional networks, \emph{ICLR}, 2020.
+\bibitem{platonov2023critical} O.~Platonov, D.~Kuznedelev, M.~Diskin, A.~Babenko, and L.~Prokhorenkova, A critical look at the evaluation of GNNs under heterophily: Are we really making progress?, \emph{ICLR}, 2023.
+\bibitem{shchur2018pitfalls} O.~Shchur, M.~Mumme, A.~Bojchevski, and S.~G\"unnemann, Pitfalls of graph neural network evaluation, \emph{NeurIPS R2L Workshop}, 2018.
 \end{thebibliography}
 
 \end{document}
