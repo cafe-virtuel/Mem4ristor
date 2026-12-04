@@ -94,3 +94,6 @@ paper_B.pdf
 *.toc
 *.fls
 *.fdb_latexmk
+
+# Real graph benchmark cache (downloaded on demand by p36)
+data/real_graphs/
