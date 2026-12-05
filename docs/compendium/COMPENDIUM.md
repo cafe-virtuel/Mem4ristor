@@ -60,7 +60,7 @@ les commits, toutes les erreurs, tous les revirements sont publics.
 | | |
 |--|--|
 | ⏱ Durée | 13 mois de travail actif (août 2025 → septembre 2026) |
-| ✅ Tests automatisés | **222 collectés, 0 échec** (220 passés + 2 `xfail` documentés) |
+| ✅ Tests automatisés | **226 collectés, 0 échec** (224 passés + 2 `xfail` documentés) |
 | 🔒 Valeurs publiées sous garde-fou | **77 claims, 77/77 vérifiées** (et **76/76 ancres** LaTeX) à chaque commit *et* en CI publique |
 | 🔁 Rejouables depuis un clone neuf | **22 des 22** claims initiaux rejoués le 19/10 (`0.000e+00`, §9) ; **77/77** vérifiés au 03/12 |
 | 📄 Papiers | 1 preprint **V6.0.1 aligné (32 p), ni soumis ni déposé** · paper_2 en préparation · paper_B (hardware) supplanté (27/11/2026) |
