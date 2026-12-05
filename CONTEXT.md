@@ -80,7 +80,7 @@ Mem4ristor simule des réseaux de neurones FitzHugh-Nagumo (FHN) où chaque nœu
   `10.5281/zenodo.19986042`). **V5 et V6 ne sont pas déposées.**
 - **Branche active** : `main`
 - **Tests** : 226 collectés (224 passed + 2 `xfail` dans `test_adversarial.py`, dont 7 pour `mem4ristor.v7` opt-in, 5 pour P4 STNO/RC/NGSpice, 4 pour P5 arXiv & Colonne B, 4 pour P6 graphes réels, et 4 pour P7 débat LLM textuel + juge), `pytest` exit 0
-- **Module V7 opt-in, P4–P7** : `src/mem4ristor/v7.py` (`docs/V7_HOMEOSTATIC_ARCHITECTURE.md`), physique STNO/RC/NGSpice (`docs/P4_PHYSICAL_VALIDATION.md`), arXiv 14 p (`docs/P5_APPLICATIONS_AND_ARXIV.md`, `docs/papers/arxiv_submission/mem4ristor_arxiv.pdf`), 8 graphes réels (`docs/P6_REAL_HETEROPHILIC_GNN.md`) et débat réel Ollama Llama-3 + Qwen3 (`docs/P7_LLM_TEXTUAL_DEBATE_JUDGE.md`), strictement isolés du cœur V6
+- **Module V7 opt-in, P4–P7** : `src/mem4ristor/v7.py` (`docs/V7_HOMEOSTATIC_ARCHITECTURE.md`), physique STNO/RC/NGSpice (`docs/P4_PHYSICAL_VALIDATION.md`), arXiv 15 p (`docs/P5_APPLICATIONS_AND_ARXIV.md`, `docs/papers/arxiv_submission/mem4ristor_arxiv.pdf`), 8 graphes réels (`docs/P6_REAL_HETEROPHILIC_GNN.md`) et débat réel Ollama Llama-3 + Qwen3 (`docs/P7_LLM_TEXTUAL_DEBATE_JUDGE.md`), strictement isolés du cœur V6
 - **Guardians** : **77/77 claims** (`preprint_guardian.py`) · **76/76 ancres** · **0 valeur morte** (`tex_guardian.py`, 33/33 sources, N4 32/32)
 - **DOI** : 10.5281/zenodo.18620596 — *concept DOI*, résout toujours vers la dernière version déposée
 - **GitHub** : https://github.com/cafe-virtuel/Mem4ristor
