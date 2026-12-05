@@ -1,6 +1,7 @@
 # Théorème analytique en $\lambda_{\max}(\tilde{L})$ — Allumage oscillatoire par couplage répulsif
 
-> **Statut :** Démonstration formelle et validation complète (P2 / `p30`, 3 décembre 2026) — **sans modification du cœur V6 (`src/mem4ristor/`)**.
+> **Statut :** Démonstration formelle (P2 / `p30`, 3 décembre 2026) — **sans modification du cœur V6 (`src/mem4ristor/`)**.
+> **Portée (revue le 05/12/2026) :** résultat de **stabilité linéaire** pour un **modèle réduit** (doute figé à $u_0 > 0{,}5$, ni stimulus, ni bruit, ni plasticité) — calcul modal classique, dans l'esprit de la *master stability function* (Pecora & Carroll, PRL 1998). La « validation » de `p30` simule ce même modèle réduit depuis une perturbation de $10^{-6}$ le long du vecteur propre exact : l'écart de 0,0009 % est la résolution de la bissection et le Spearman de −1 en découle. C'est un **contrôle de cohérence** (algèbre, numérique, code), pas un test de la dynamique complète.
 > **Script reproductible :** [`experiments/p30_lambda_max_theorem.py`](../experiments/p30_lambda_max_theorem.py)
 > **Tests unitaires :** [`tests/test_lambda_max_theorem.py`](../tests/test_lambda_max_theorem.py) (`5/5 PASS`)
 > **Données & Figure :** [`figures/p30_theorem_graphs.csv`](../figures/p30_theorem_graphs.csv), [`figures/p30_theorem_v6_real.csv`](../figures/p30_theorem_v6_real.csv), [`figures/p30_theorem_dt_scaling.csv`](../figures/p30_theorem_dt_scaling.csv), [`figures/p30_theorem_stochastic.csv`](../figures/p30_theorem_stochastic.csv), [`figures/p30_lambda_max_theorem.png`](../figures/p30_lambda_max_theorem.png)

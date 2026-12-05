@@ -1,4 +1,6 @@
-# P4 — Validation Physique : STNO B6, Baselines RC Passives et Circuit BJT NGSpice 46 (`p32` & `p33`)
+# P4 — Simulations : STNO B6, Baselines RC Passives et Netlist Hybride BJT NGSpice 46 (`p32` & `p33`)
+
+> **Revu le 05/12/2026 (Claude).** Tout ce document porte sur des **simulations** ; aucun matériel n'a été construit. Le gain ×41 devient inutile **par construction** (corrélateur normalisé, invariant d'échelle), sans bruit de lecture modélisé. La netlist 16 nœuds est **hybride** : seuls les 32 BJT du noyau tanh sont au niveau transistor (voir §2.2).
 
 **Statut :** Validé et vérifié (`2026-12-03`).  
 **Isolation V6 :** Aucun fichier du cœur V6 (`dynamics.py`, `topology.py`, `core.py`, `config.yaml`, `metrics.py`, `__init__.py`, `VERSION`, `pyproject.toml`) ni [`preprint.tex`](./papers/preprint/preprint.tex) n'a été modifié.
@@ -11,7 +13,7 @@ Script reproductible : [`p32_v7_stno_b6_and_rc.py`](../experiments/p32_v7_stno_b
 
 ![P4-A STNO B6 et Baselines RC](../figures/p32_v7_stno_and_rc.png)
 
-### 1.1 STNO B6 stationnaire : levée de la barrière du facteur 41 sans gain (`p32_stno_b6_stationary.csv`)
+### 1.1 STNO B6 stationnaire : gain ×41 inutile par construction (`p32_stno_b6_stationary.csv`)
 
 Modèle complet d'auto-oscillateurs non-linéaires de Slavin–Tiberkevich ($N = 100$, $\Delta t = 0{,}005$, 10 graines canoniques, non-isochronicité $N_{\mathrm{nonlin}} \in \{0, 3, 10\}$). Gate de fidélité `B6_G0` vérifié à $N_{\mathrm{nonlin}}=0$ contre `b6_sensor_gain_threshold.py` (`V6_RAW`: `0,06082` BA / `0,06069` Lattice ; `V6_CALIB`: `0,50344` BA / `0,52520` Lattice).
 
@@ -47,7 +49,7 @@ Deux cycles à 3 phases de 6000 pas ont été mesurés sur 10 graines :
 
 ---
 
-## 2. P4-B — Validation NGSpice 46 au niveau transistor `2N2222` (`p33`)
+## 2. P4-B — Simulations NGSpice 46 avec modèles de transistors `2N2222` (`p33`)
 
 Script reproductible : [`p33_spice_gilbert_v7.py`](../experiments/p33_spice_gilbert_v7.py) exécuté sur `ngspice-46` (`ngspice_con.exe`).
 
@@ -64,6 +66,8 @@ Script reproductible : [`p33_spice_gilbert_v7.py`](../experiments/p33_spice_gilb
 
 Chaque nœud $i \in \{0\dots 15\}$ (3 nœuds hérétiques, bruit `PWL` apparié, 300 s) utilise une **vraie paire différentielle `2N2222`** (32 BJT au total, `100 µA`), un **vrai filtre passe-bande RC passif** (`100 kΩ / 5 µF` pour $\tau_f = 0{,}5\text{ s}$ et `1 MΩ / 5 µF` pour $\tau_s = 5{,}0\text{ s}$) et des **intégrateurs EMA RC passifs** (`1 MΩ / 2,5 µF`).
 
+> ⚠️ **Netlist hybride (constat du 05/12/2026, `p33_spice_gilbert_v7.py`).** Sont des **sources comportementales idéales** (`B`/`E`) : la dynamique FHN du nœud (`B_DV`, `B_DW`, termes cubique et tanh, intégrés sur des condensateurs de 1 F), le produit du noyau par le terme de voisinage, la moyenne des voisins (`B_BPNB`), la soustraction passe-bande (`B_BP`), les trois multiplieurs du corrélateur (`B_P`, `B_X2`, `B_Y2`), la division et la racine de $r_{\mathrm{loc}}$ (`B_RLOC`), la mise à jour du doute (`B_DU`), le stimulus et les suiveurs (`E_UBUF`). L'accord avec Python montre que **les mêmes équations s'intègrent pareil quand le noyau est calculé par des modèles de transistors** — pas que le contrôleur complet soit réalisable en transistors.
+
 | Backend & Bras | `P1 (I=0,5)` `sync` / `u` | `P2 (I=0,0)` `sync` / `u` / `sd_x` | `P3 (I=1,2)` `sync` / `u` / `sd_x` |
 |---|---|---|---|
 | `NGSpice_46` `SPICE_FROZEN_LOW` | `0,9314` / `0,0500` | `0,0608` / `0,0500` / `0,0874` | `0,9213` / `0,0500` / `0,8253` |
@@ -71,7 +75,7 @@ Chaque nœud $i \in \{0\dots 15\}$ (3 nœuds hérétiques, bruit `PWL` apparié,
 | **`NGSpice_46` `SPICE_DYNAMIC_V7`** | **`0,6018` / `0,9036`** | **`0,0057` / `0,5496` / `0,4050`** *(-69,3 %)* | **`0,4527` / `0,8734` / `1,2420`** |
 | `Python_V7` `PY_DYNAMIC_V7` *(jumeau)* | `0,6050` / `0,8983` | `-0,0226` / `0,5430` / `0,4292` | `0,4510` / `0,8865` / `1,2301` |
 
-- **Leçon matérielle découverte par SPICE :** sans suiveur de tension entre le condensateur mémoire `C_U` et le pont diviseur de base des `2N2222` (`VBIAS = 4 V`), un courant de fuite continu ($\sim 6{,}5\text{ mA}$) chargeait `C_U` jusqu'au rail. L'ajout d'un **suiveur AOP unitaire (`E_UBUF`, 1/4 `TL074`/`LM324` par nœud)** rétablit un accord quantitatif étroit entre le circuit NGSpice à 32 BJT et le modèle Python V7 sur les trois phases (`-69,3 %` de dispersion `sd_x` au repos P2 vs `SPICE_FROZEN_HIGH`).
+- **Leçon matérielle découverte par SPICE :** sans suiveur de tension entre le condensateur mémoire `C_U` et le pont diviseur de base des `2N2222` (`VBIAS = 4 V`), un courant de fuite continu ($\sim 6{,}5\text{ mA}$) chargeait `C_U` jusqu'au rail. L'ajout d'un **suiveur AOP unitaire (`E_UBUF`, 1/4 `TL074`/`LM324` par nœud)** rétablit un accord quantitatif étroit entre la netlist hybride NGSpice (32 BJT pour le noyau) et le modèle Python V7 sur les trois phases (`-69,3 %` de dispersion `sd_x` au repos P2 vs `SPICE_FROZEN_HIGH`).
 
 ---
 
@@ -81,3 +85,4 @@ Chaque nœud $i \in \{0\dots 15\}$ (3 nœuds hérétiques, bruit `PWL` apparié,
 - **Quad AOP suiveurs/sommateurs :** 8× `LM324N` ou `TL074CN` (32 AOP disponibles pour suiveurs `C_U`, soustracteurs passe-bande et générateurs FHN analogiques) ≈ `5 €`
 - **Passifs E12 (résistances 1 % `100 Ω`, `515 Ω` / `510 Ω`, `10 kΩ`, `100 kΩ`, `1 MΩ` + condensateurs film/céramique `2,2–5 µF`) :** assortiment standard ≈ `8 €`
 - **Multiplieurs/sommation et plaques d'essai (2× `830 pts` + fils) :** ≈ `8 €` — **Total indicatif : ~25 € HT (< 30 €)**.
+- ⚠️ **Limite (05/12/2026) :** cette nomenclature ne chiffre que les paires différentielles, les suiveurs et les passifs. Un montage réel devrait aussi réaliser en analogique ce qui est comportemental dans la netlist : le nœud FHN (cubique, tanh), les quatre multiplications par nœud, la division et la racine du corrélateur. Le total réel n'est pas estimé.

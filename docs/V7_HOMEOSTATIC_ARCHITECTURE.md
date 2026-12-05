@@ -41,7 +41,7 @@ g_c(u) = \frac{\sigma_{\mathrm{Euler}}(\Delta t)}{(-D_{\mathrm{eff}}\, u_f(u))\,
 $$
 
 - Sur les graphes Barabási–Albert pour $m \ge 2$ (`lambda_max <= 1,820`), $g_c(1{,}0) \ge 4{,}26 > 4{,}0$ : le gain par défaut $g = 4{,}0$ reste sous-critique même au plafond $u = 1$.
-- Pour une stabilité inconditionnelle sur **tout** graphe non orienté (y compris bipartis/arbres/étoiles où $\lambda_{\max}(\tilde{L}) = 2{,}0$) jusqu'à $u = 1{,}0$, il suffit de choisir $g < \sigma_{\mathrm{Euler}} / (-2 D_{\mathrm{eff}} u_f(1{,}0)) = 3{,}877$. En régime `homeostatic_comove` sur `BA m=1` ($\lambda_{\max} = 2{,}0$), $u$ reste régulé autour de $0{,}46$–$0{,}77$, maintenant $g_c(u) > 4{,}0$.
+- Pour la stabilité linéaire de l'état de repos homogène (modèle réduit : $I = 0$, sans bruit ni plasticité) sur **tout** graphe non orienté (y compris bipartis/arbres/étoiles où $\lambda_{\max}(\tilde{L}) = 2{,}0$) jusqu'à $u = 1{,}0$, il suffit de choisir $g < \sigma_{\mathrm{Euler}} / (-2 D_{\mathrm{eff}} u_f(1{,}0)) = 3{,}877$. En régime `homeostatic_comove` sur `BA m=1` ($\lambda_{\max} = 2{,}0$), $u$ reste régulé autour de $0{,}46$–$0{,}77$, maintenant $g_c(u) > 4{,}0$.
 
 ### 2.3 Détecteur de co-mouvement passe-bande invariant d'échelle
 
@@ -146,7 +146,7 @@ Le choix `r_target` matérialise un compromis explicite : augmenter `r_target` d
 ## 5. Validation physique P4 et prochaines étapes (P5)
 
 - **Validation physique réalisée dans P4 ([`P4_PHYSICAL_VALIDATION.md`](./P4_PHYSICAL_VALIDATION.md), `p32` & `p33`) :**
-  - **Substrat STNO `B6` (`p32`) :** à gain capteur nul (`gain_u = 1`), `V7_RF` lève la barrière du facteur 41 ($d = +5{,}59$ à $+8{,}56$ sur BA $m=3$, $+2{,}31$ à $+3{,}57$ sur grille, contre $d \approx 0$ pour `V6_RAW`).
+  - **Substrat STNO `B6` (`p32`) :** à gain capteur nul (`gain_u = 1`), `V7_RF` se passe du gain ×41 qu'exigeait V6 — par construction, son corrélateur étant invariant d'échelle, et sans bruit de lecture modélisé ($d = +5{,}59$ à $+8{,}56$ sur BA $m=3$, $+2{,}31$ à $+3{,}57$ sur grille, contre $d \approx 0$ pour `V6_RAW`).
   - **Baselines RC passives (`p32`) :** `LEAKY_RC_FLUX` conserve `1,000` en 1D scalaire (vs `V7_DOUBT_LV = 0,925`), mais sur réseau non stationnaire `BA_m3` un contrôleur RC passif d'amplitude échoue `1/4` contre `4/4` pour V7.
-  - **NGSpice 46 BJT `2N2222` (`p33`) :** cellule de Gilbert 6 BJT à $R^2 = 0{,}99999$ (`367,5 µW` basse conso) et réseau 16 nœuds à 32 BJT `2N2222` + RC passe-bande + suiveurs `E_UBUF` validé sur protocole à 3 bras (`-69,3 %` sur `sd_x` P2 vs `SPICE_FROZEN_HIGH`), avec nomenclature breadboard < 30 €.
+  - **NGSpice 46, simulation (`p33`) :** cellule de Gilbert 6 BJT à $R^2 = 0{,}99999$ (`367,5 µW` ; attendu par la physique de la paire différentielle) et netlist hybride 16 nœuds — 32 BJT `2N2222` pour le seul noyau tanh, FHN, multiplieurs et corrélateur en sources comportementales idéales — qui suit Python V7 sur le protocole à 3 bras (`-69,3 %` sur `sd_x` P2 vs `SPICE_FROZEN_HIGH`) ; la nomenclature « < 30 € » ne couvre que les paires, suiveurs et passifs.
 - **Suites ouvertes (P5) :** GNN hétérophiles, régulation anti-sycophantie multi-LLM, maquette breadboard physique et condensation du manuscrit arXiv.
